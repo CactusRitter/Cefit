@@ -1,0 +1,596 @@
+<resources>
+
+    <!-- Tabs and common words -->
+    <string name="tab_today">Today</string>
+    <string name="tab_food">Food</string>
+    <string name="tab_recipes">Recipes</string>
+    <string name="tab_gym">Gym</string>
+    <string name="tab_body">Body</string>
+    <string name="back">Back</string>
+    <string name="menu_open">Open menu</string>
+    <string name="settings">Settings</string>
+    <string name="save">Save</string>
+    <string name="done">Done</string>
+    <string name="delete">Delete</string>
+    <string name="now">now</string>
+    <string name="day_today">today</string>
+    <string name="day_yesterday">yesterday</string>
+    <string name="day_on">on %1$s</string>
+    <string name="day_today_title">Today</string>
+    <string name="day_yesterday_title">Yesterday</string>
+    <string name="length_minutes">%1$d min</string>
+    <string name="length_hours">%1$d h %2$02d min</string>
+    <string name="from_to">%1$s to %2$s</string>
+    <string name="from_hand">Written by you</string>
+    <string name="count_of">%1$d of %2$d</string>
+    <string name="kg">%1$s kg</string>
+    <string name="cm">%1$s cm</string>
+    <string name="km">%1$s km</string>
+    <string name="grams">%1$s g</string>
+    <string name="kcal">%1$s kcal</string>
+    <string name="kcal_of">%1$s of %2$s kcal</string>
+    <string name="protein_grams">%1$s g of protein</string>
+    <string name="protein_of">%1$s of %2$s g of protein</string>
+    <string name="kcal_only_known">Counts the meals that have calories written.</string>
+    <string name="kg_label">Kilos</string>
+    <string name="cm_label">Centimetres</string>
+    <string name="kcal_label">Calories</string>
+    <string name="protein_label">Protein (g)</string>
+
+    <!-- The two versions -->
+    <string name="version_calm">Calm</string>
+    <string name="version_numbers">With numbers</string>
+    <string name="version_title">How to see it</string>
+    <string name="version_row">Calm or with numbers</string>
+    <string name="version_calm_body">What you already have, without figures or goals</string>
+    <string name="version_numbers_body">Weight, calories and protein, everything counted</string>
+    <string name="version_same_data">The data is the same in both and nothing is lost when you change. Cefit never changes by itself.</string>
+    <string name="amounts_title">With numbers</string>
+    <string name="amounts_kcal">Calories in a day</string>
+    <string name="amounts_protein">Protein in a day</string>
+    <string name="amounts_gym">Gym in a week</string>
+    <string name="amounts_gym_label">Times</string>
+    <string name="amounts_none">Not set</string>
+    <string name="amounts_remove">Leave it unset</string>
+    <string name="amounts_note">If you set an amount, “With numbers” shows it next to what you have. If not, it only shows what you have.</string>
+
+    <!-- Today -->
+    <string name="welcome_title">Hello</string>
+    <string name="welcome_body">Cefit gathers what your watch, your scale and your gym app already write down. It only reads, and nothing leaves here unless you want it to.</string>
+    <string name="welcome_connect">Connect my data</string>
+    <string name="welcome_later">Not now</string>
+    <string name="keep_title">Keep it safe</string>
+    <string name="keep_body">If this device breaks or gets lost, a copy keeps everything. Choose a folder, for example in Drive, and one is made there by itself every day.</string>
+    <string name="keep_choose">Choose folder</string>
+    <string name="weight_yours">Your weight</string>
+    <string name="weight_peek">See the number</string>
+    <string name="weight_hide">Hide it</string>
+    <string name="weight_four_weeks">Looking at the last four weeks, not at today</string>
+    <string name="weight_week_average">This week’s average</string>
+    <string name="weight_months">The last few months</string>
+    <string name="way_down">It’s going down</string>
+    <string name="way_down_slow">It’s going down, slowly</string>
+    <string name="way_steady">You’re holding steady</string>
+    <string name="way_up_slow">These weeks it has gone up a little</string>
+    <string name="way_up">These weeks it has gone up</string>
+    <string name="way_unknown">Whenever you want to weigh yourself</string>
+    <string name="way_down_body">What you’ve lost, you’ve lost yourself.</string>
+    <string name="way_up_body">It happens, and it takes away nothing of what you’ve done.</string>
+    <string name="way_steady_body">Your weight has been the same for weeks. That is something you do, too.</string>
+    <string name="way_steady_after">This isn’t standing still: you are keeping what you’ve lost.</string>
+    <string name="way_unknown_body">With a few weigh-ins you’ll see here where it’s going. There’s no hurry.</string>
+    <string name="week_up_title">This week it went up a little</string>
+    <string name="week_up_open">It’s normal: see why</string>
+    <string name="week_up_body">It’s within the normal. The way is still the same.</string>
+    <string name="week_up_water">It’s usually water: a salty dinner, eating late or sore muscles from the gym. It goes away by itself in a few days.</string>
+    <string name="loss_story_title">It has happened to you before, and you still lost weight</string>
+    <string name="loss_story_body">From %1$s you lost %2$s kg in %3$d weeks. Along the way, your weight went up on %4$d of %5$d days.</string>
+    <string name="loss_story_down">down or the same</string>
+    <string name="loss_story_up">up</string>
+    <string name="steady_story_title">You’ve done it before</string>
+    <plurals name="steady_story_body">
+        <item quantity="one">From %1$s to %2$s you spent %3$d month at nearly the same weight. Keeping it takes as much as losing it.</item>
+        <item quantity="other">From %1$s to %2$s you spent %3$d months at nearly the same weight. Keeping it takes as much as losing it.</item>
+    </plurals>
+    <string name="what_now_title">What would suit you now?</string>
+    <string name="what_now_same">Go on like this for a while</string>
+    <string name="what_now_same_done">Fine. We go on like this.</string>
+    <string name="what_now_idea">One small idea</string>
+    <string name="what_now_idea_note">Only if you like it. Next week, another one if you want.</string>
+    <string name="what_now_rest">Not look at the weight this month</string>
+    <string name="what_now_rest_done">Done. It’s in “Body” if you want it back.</string>
+    <string name="weight_rests_title">The weight is resting</string>
+    <string name="weight_rests_body">You won’t see it until %1$s. It keeps being saved.</string>
+    <string name="weight_rests_undo">See it again</string>
+    <string name="done_title">Today you already have</string>
+    <string name="done_gym">Gym, %1$s</string>
+    <string name="done_walk">A walk, %1$s</string>
+    <string name="done_run">A run, %1$s</string>
+    <string name="done_bike">By bike, %1$s</string>
+    <string name="done_swim">Swimming, %1$s</string>
+    <string name="done_dance">Dancing, %1$s</string>
+    <string name="done_hike">A hike, %1$s</string>
+    <string name="done_stretch">Stretching, %1$s</string>
+    <string name="done_sport">Exercise, %1$s</string>
+    <string name="done_steps">You’ve walked a while</string>
+    <string name="done_steps_many">You’ve walked a lot</string>
+    <string name="steps_today">steps today</string>
+    <string name="night_good">A good night</string>
+    <string name="night_some">You’ve rested</string>
+    <string name="night_last">last night</string>
+    <string name="maybe_title">If you feel like it</string>
+    <string name="maybe_cooked">There’s food already made</string>
+    <string name="maybe_recipe">for dinner, if you fancy it</string>
+    <string name="maybe_gym">today or any other day</string>
+    <string name="rest_ask">I’m not up to anything today</string>
+    <string name="rest_title">OK. Today, rest.</string>
+    <string name="rest_body">There are days like this, and they don’t spoil anything. No suggestions and no notices until tomorrow.</string>
+    <string name="rest_dinners">Dinner without cooking</string>
+    <string name="rest_quick">ready in a moment</string>
+    <string name="rest_bed">Going to bed early is good too</string>
+    <string name="rest_bed_body">If you feel like it, nothing more</string>
+    <string name="rest_undo">Actually, I do feel like something</string>
+    <string name="reminder_channel">Write down your meals</string>
+    <string name="reminder_title">What did you eat today?</string>
+    <string name="reminder_text">If you feel like it: two taps and done.</string>
+
+    <!-- Food -->
+    <string name="log_title">What did you eat?</string>
+    <string name="log_edit">This plate</string>
+    <string name="log_add">+ Add</string>
+    <string name="log_recipe">Recipe</string>
+    <string name="log_photo">Photo</string>
+    <string name="log_search">Search</string>
+    <string name="log_search_hint">Search or write it</string>
+    <string name="log_new">Write down “%1$s”</string>
+    <string name="log_usual">The usual</string>
+    <string name="log_had">What did it have? (if you want)</string>
+    <string name="log_calm">No grams or calories. And if one day you write nothing, that’s fine.</string>
+    <string name="log_done">Written down</string>
+    <string name="log_changed">Changed</string>
+    <string name="photo_take">Take a photo</string>
+    <string name="photo_choose">Choose from the gallery</string>
+    <string name="photo_failed">That photo could not be opened</string>
+    <string name="tag_protein">Protein</string>
+    <string name="tag_veg">Vegetables</string>
+    <string name="tag_carb">Rice, pasta or bread</string>
+    <string name="tag_sweet">Something sweet</string>
+    <string name="tag_full">It filled me up</string>
+    <string name="dish_name">What was it?</string>
+    <string name="dish_unnamed">A plate</string>
+    <string name="dish_yogurt">Yogurt with fruit</string>
+    <string name="dish_eggs">Eggs on toast</string>
+    <string name="dish_salad">Tuna salad</string>
+    <string name="dish_chicken">Chicken with vegetables</string>
+    <string name="dish_pasta">Pasta</string>
+    <string name="dish_soup">Soup</string>
+    <string name="dish_rice">Rice with vegetables</string>
+    <string name="dish_lentils">Lentils</string>
+    <string name="dish_fish">Fish with vegetables</string>
+    <string name="dish_roast">Meat with potatoes</string>
+    <string name="dish_bread">Sandwich</string>
+    <string name="dish_fruit">Fruit</string>
+    <string name="dish_sweet">Something sweet</string>
+    <string name="week_this">This week</string>
+    <string name="week_last">Last week</string>
+    <string name="week_before">‹ Week before</string>
+    <string name="week_after">Week after ›</string>
+    <string name="food_empty_title">Your plates will show up here</string>
+    <string name="food_empty_body">A photo or two taps are enough. No weighing, no counting.</string>
+    <string name="food_calm">One day doesn’t change anything. What counts is what you eat most of the time.</string>
+    <string name="food_ideas">Ideas for dinner</string>
+    <plurals name="meals_count">
+        <item quantity="one">%1$d meal</item>
+        <item quantity="other">%1$d meals</item>
+    </plurals>
+    <string name="with_protein">with protein</string>
+    <string name="with_veg">with vegetables</string>
+
+    <!-- Recipes -->
+    <string name="recipes_empty_title">Your recipe book</string>
+    <string name="recipes_empty_body">Write the dishes you like to cook, or bring a book from a Cefit backup.</string>
+    <string name="recipes_bring">Bring a recipe book</string>
+    <string name="recipe_new">New recipe</string>
+    <string name="recipe_edit">Edit recipe</string>
+    <string name="recipe_delete">Delete recipe</string>
+    <string name="recipe_delete_body">It will be gone from your book. The meals you wrote down stay.</string>
+    <string name="recipe_name">Name</string>
+    <string name="recipe_minutes">Minutes</string>
+    <string name="recipe_portions">Portions</string>
+    <string name="recipe_ingredients">Ingredients, one per line</string>
+    <string name="recipe_steps">Steps</string>
+    <string name="recipe_quick">without cooking</string>
+    <string name="recipe_quick_title">For days without energy</string>
+    <string name="recipe_quick_body">It comes up when you’re not up to anything</string>
+    <string name="recipe_cooked">already made</string>
+    <plurals name="recipe_left">
+        <item quantity="one">%1$d portion left</item>
+        <item quantity="other">%1$d portions left</item>
+    </plurals>
+    <string name="recipe_eat">I’ve eaten it</string>
+    <string name="recipe_have">Portions already made</string>
+    <string name="recipe_have_body">In the fridge or the freezer</string>
+    <string name="shelf_all">All</string>
+    <string name="shelf_quick">Quick</string>
+    <string name="shelf_batch">For several days</string>
+    <string name="shelf_try">To try</string>
+    <string name="recipes_search_hint">A dish or an ingredient</string>
+    <string name="recipes_none">There’s none like that in your book.</string>
+    <string name="recipe_cook">Cook</string>
+    <string name="recipe_plan">Plan</string>
+    <string name="recipe_shop">Shop</string>
+    <string name="recipe_ingredients_title">Ingredients</string>
+    <string name="recipe_tick">Tick what you have at home, and “Shop” takes the rest to your list.</string>
+    <string name="recipe_made">You made it %1$s</string>
+    <string name="recipe_page">See it on %1$s</string>
+    <string name="recipe_note">A note for you</string>
+    <string name="recipe_steps_field">Steps, one per line</string>
+    <string name="recipe_why_hint">A line that starts with “>” is the reason for the step above it.</string>
+    <string name="recipe_try_body">You’d like to make it some day</string>
+    <string name="recipe_from_web">If it’s on a website, paste its address. Or, in the browser, share the page with Cefit.</string>
+    <string name="recipe_link">Address of the page</string>
+    <string name="recipe_fetch">Bring it</string>
+    <string name="share_recipe">Recipe for Cefit</string>
+    <string name="cook_step">Step %1$d of %2$d</string>
+    <string name="cook_back">Back</string>
+    <string name="cook_next">Next</string>
+    <string name="cook_finish">It’s ready</string>
+    <string name="cook_then">Then</string>
+    <string name="cook_why">Why</string>
+    <string name="cook_timer">Timer</string>
+    <string name="cook_timer_of">Timer of step %1$d</string>
+    <string name="cook_timer_done">Time’s up</string>
+    <string name="cook_timer_more">5 min more</string>
+    <string name="cook_start">Start</string>
+    <string name="cook_stop">Stop</string>
+    <string name="cook_channel">Kitchen timer</string>
+    <string name="cooked_title">Enjoy your meal!</string>
+    <string name="cooked_body">Cefit remembers that you made it.</string>
+    <string name="cooked_eat">I’m having a plate now</string>
+    <string name="cooked_left">Portions for another day</string>
+    <string name="cooked_saved">Saved</string>
+    <string name="web_opening">Opening %1$s…</string>
+    <string name="web_none_title">There’s no recipe there</string>
+    <string name="web_none_body">The page opened, but it doesn’t carry the recipe in a way Cefit can read.</string>
+    <string name="web_no_link">What you shared has no web address.</string>
+    <string name="web_offline_title">The page didn’t open</string>
+    <string name="web_offline_body">%1$s doesn’t answer, or there’s no connection right now.</string>
+    <string name="web_again">Try again</string>
+    <string name="web_by_hand">Write it myself</string>
+    <string name="web_how">In the browser: tap Share on the page of the recipe and choose Cefit.</string>
+    <string name="web_known">You already have it</string>
+    <string name="web_kept">It’s in your book</string>
+    <plurals name="web_ingredients">
+        <item quantity="one">%1$d ingredient</item>
+        <item quantity="other">%1$d ingredients</item>
+    </plurals>
+    <plurals name="web_steps">
+        <item quantity="one">%1$d step</item>
+        <item quantity="other">%1$d steps</item>
+    </plurals>
+    <string name="web_language">It’s in %1$s</string>
+    <string name="web_translate">Translate into %1$s</string>
+    <string name="web_translate_body">It’s translated on the phone itself; the recipe goes nowhere.</string>
+    <string name="web_translate_download">It’s translated on the phone itself. The first time it downloads the language, around 30 MB.</string>
+    <string name="web_translate_failed">It couldn’t be translated now. You can keep it as it is.</string>
+    <string name="web_translating">Translating…</string>
+    <string name="web_translated">Translated from %1$s on this phone. Check the amounts if something looks odd.</string>
+    <string name="plan_title">Plan and shopping</string>
+    <string name="plan_subtitle">The next days</string>
+    <string name="plan_door">Choose a few dinners and the list comes out by itself</string>
+    <string name="plan_free">Free</string>
+    <string name="plan_which_day">Which day?</string>
+    <string name="plan_saved">It’s in the plan</string>
+    <string name="plan_open">See the recipe</string>
+    <string name="plan_change">Change it</string>
+    <string name="plan_leave_free">Leave the day free</string>
+    <plurals name="plan_cook">
+        <item quantity="one">%1$d thing to cook, any day</item>
+        <item quantity="other">%1$d things to cook, any day</item>
+    </plurals>
+    <plurals name="plan_portions">
+        <item quantity="one">%1$d portion</item>
+        <item quantity="other">%1$d portions</item>
+    </plurals>
+    <string name="day_tomorrow_title">Tomorrow</string>
+    <string name="shop">Shopping</string>
+    <plurals name="shop_title">
+        <item quantity="one">Shopping · %1$d thing</item>
+        <item quantity="other">Shopping · %1$d things</item>
+    </plurals>
+    <plurals name="shop_count">
+        <item quantity="one">%1$d thing on the shopping list</item>
+        <item quantity="other">%1$d things on the shopping list</item>
+    </plurals>
+    <plurals name="shop_added">
+        <item quantity="one">%1$d thing on the list</item>
+        <item quantity="other">%1$d things on the list</item>
+    </plurals>
+    <string name="shop_from_plan">Put what the plan needs</string>
+    <string name="shop_send">Send</string>
+    <string name="shop_add">Add something</string>
+    <string name="shop_put">Add</string>
+    <string name="shop_clear">Remove what’s ticked</string>
+    <string name="maybe_planned">for dinner</string>
+
+    <!-- The week that ends -->
+    <string name="review_title">Your week</string>
+    <string name="review_door">What you’ve done these days</string>
+    <string name="review_headline">You’ve taken care of yourself, and it shows in small things</string>
+    <string name="review_quiet">A quiet week</string>
+    <string name="review_share">Share</string>
+    <plurals name="review_cooked">
+        <item quantity="one">You cooked %1$d recipe</item>
+        <item quantity="other">You cooked %1$d recipes</item>
+    </plurals>
+    <string name="review_cooked_first">%1$s, for the first time</string>
+    <plurals name="review_protein">
+        <item quantity="one">%1$d meal with protein</item>
+        <item quantity="other">%1$d meals with protein</item>
+    </plurals>
+    <plurals name="review_veg">
+        <item quantity="one">%1$d meal with vegetables</item>
+        <item quantity="other">%1$d meals with vegetables</item>
+    </plurals>
+    <string name="review_and_veg">and %1$d with vegetables</string>
+    <plurals name="review_meals">
+        <item quantity="one">%1$d meal written down</item>
+        <item quantity="other">%1$d meals written down</item>
+    </plurals>
+    <plurals name="review_nights">
+        <item quantity="one">%1$d night of seven hours</item>
+        <item quantity="other">%1$d nights of seven hours</item>
+    </plurals>
+    <string name="review_best_night">the best one, %1$s’s</string>
+    <string name="review_weight">your weight, looking at four weeks</string>
+    <string name="review_waist">%1$s cm less of waist</string>
+    <string name="review_idea_title">Would you like an idea for the next one?</string>
+    <string name="review_idea_body">Just one, and small. If not, the week is fine as it is.</string>
+    <string name="review_idea_no">No, it’s fine</string>
+    <string name="review_idea_yes">Yes, one</string>
+    <string name="review_no_idea">Then that’s it. The week is fine as it is.</string>
+
+    <!-- What shows when the data is put together -->
+    <string name="relations_title">What shows when it’s put together</string>
+    <string name="relations_days">looking at %1$d of your days</string>
+    <string name="relation_gym_bed_later">After the gym you fall asleep %1$d min later</string>
+    <string name="relation_gym_bed_earlier">After the gym you fall asleep %1$d min earlier</string>
+    <string name="relation_gym_bed_same">With or without the gym, you fall asleep at the same time</string>
+    <string name="relation_gym_sleep_more">After the gym you sleep %1$d min more</string>
+    <string name="relation_gym_sleep_same">With or without the gym, you sleep the same</string>
+    <string name="relation_walk_sleep_more">On days with more walking you sleep %1$d min more</string>
+    <string name="relation_walk_sleep_same">Whether you walk more or less, you sleep the same</string>
+    <string name="relation_sleep_steps_more">After a long night you walk %1$s steps more</string>
+    <string name="relation_sleep_steps_same">Whether you sleep more or less, you walk the same</string>
+    <string name="relation_walk_pulse_less">On days with more walking your heart sleeps calmer: %1$d beats less</string>
+    <string name="relation_walk_pulse_same">Whether you walk more or less, your pulse sleeps the same</string>
+
+    <!-- Gym -->
+    <string name="gym_empty_title">Your exercise will show up here</string>
+    <string name="gym_empty_body">From your watch and from Hevy, with every set.</string>
+    <string name="gym_whenever">Whenever suits you</string>
+    <plurals name="gym_sessions">
+        <item quantity="one">%1$d gym session</item>
+        <item quantity="other">%1$d gym sessions</item>
+    </plurals>
+    <string name="gym_this_week">gym this week</string>
+    <string name="gym_week_time">this week, %1$s</string>
+    <string name="gym_open_hevy">Open Hevy</string>
+    <string name="gym_other_exercise">Another exercise</string>
+    <string name="gym_last_time">Last time, %1$s kg · %2$s</string>
+    <string name="gym_last">Your last sessions</string>
+    <string name="gym_others">You also moved</string>
+    <string name="gym_four_weeks">in four weeks</string>
+    <string name="gym_average">on average</string>
+    <plurals name="sessions">
+        <item quantity="one">%1$d session</item>
+        <item quantity="other">%1$d sessions</item>
+    </plurals>
+    <plurals name="exercises">
+        <item quantity="one">%1$d exercise</item>
+        <item quantity="other">%1$d exercises</item>
+    </plurals>
+    <plurals name="reps">
+        <item quantity="one">%1$d rep</item>
+        <item quantity="other">%1$d reps</item>
+    </plurals>
+    <string name="set_warm">%1$s · warm-up</string>
+
+    <!-- Body -->
+    <string name="body_add">Write down</string>
+    <string name="body_note">The numbers are there for whenever you want them. There’s no goal or date here.</string>
+    <string name="two_months_down">In two months it has gone down</string>
+    <string name="two_months_steady">Two months holding steady</string>
+    <string name="two_months_up">In two months it has gone up a little</string>
+    <string name="than_last_week">than last week</string>
+    <string name="weight_empty">From your scale through Health Connect, or by hand with the “+” above.</string>
+    <string name="weight_range_empty">No weigh-ins in this time.</string>
+    <string name="weight_more">What it means</string>
+    <string name="range_month">1 month</string>
+    <string name="range_quarter">3 months</string>
+    <string name="range_year">1 year</string>
+    <string name="range_all">All</string>
+    <string name="weigh_title">My weight</string>
+    <string name="weigh_body">If the scale doesn’t send it by itself</string>
+    <string name="goal_yours">Your goal</string>
+    <string name="goal_remove">Remove it</string>
+    <string name="waist">Waist</string>
+    <string name="waist_empty">A tape measure tells what the scale doesn’t.</string>
+    <string name="waist_measure">Measure</string>
+    <string name="waist_measure_title">Measure my waist</string>
+    <string name="waist_how">At the height of the navel, breathing out, without pulling the tape.</string>
+    <string name="waist_less">%1$s cm less than on %2$s</string>
+    <string name="waist_measured">Measured %1$s</string>
+    <string name="waist_now">%1$s cm · %2$s</string>
+    <string name="scale_all">Everything on the scale</string>
+    <string name="scale_all_body">fat, water, muscle, bone, BMI…</string>
+    <string name="scale_title">The scale</string>
+    <string name="scale_month_ago">a month ago</string>
+    <string name="scale_weight">Weight</string>
+    <string name="scale_fat">Fat</string>
+    <string name="scale_water">Water</string>
+    <string name="scale_muscle">Muscle</string>
+    <string name="scale_bone">Bone</string>
+    <string name="scale_protein">Protein</string>
+    <string name="scale_visceral">Visceral fat</string>
+    <string name="scale_bmi">BMI</string>
+    <string name="scale_resting">Energy at rest</string>
+    <string name="scale_learned">Weight and fat reach the phone. Cefit works out the rest as your scale does: it learned it from your file.</string>
+    <string name="scale_teach">Water, muscle, bone…</string>
+    <string name="scale_teach_body">Bring your RENPHO file once and Cefit learns to work them out like your scale</string>
+    <string name="scale_note">They are data, not a mark.</string>
+    <string name="height">Your height</string>
+    <string name="height_why">Only for the BMI of the scale</string>
+    <string name="sleep">Sleep</string>
+    <string name="sleep_more">this week, more than last week</string>
+    <string name="sleep_week">Last 7 nights</string>
+    <string name="sleep_average">average %1$s</string>
+    <string name="sleep_note">One bad night is made up for by itself in the next ones.</string>
+    <string name="phase_deep">deep</string>
+    <string name="phase_light">light</string>
+    <string name="phase_rem">REM</string>
+    <plurals name="wakings">
+        <item quantity="one">%1$d waking</item>
+        <item quantity="other">%1$d wakings</item>
+    </plurals>
+    <string name="pulse">Pulse</string>
+    <string name="pulse_asleep">while you sleep</string>
+    <string name="pulse_asleep_number">%1$d beats while you sleep</string>
+    <string name="pulse_same">while you sleep, as in the last few weeks</string>
+    <string name="pulse_calmer">while you sleep, calmer than before</string>
+    <string name="pulse_livelier">while you sleep, a little livelier these days</string>
+    <string name="pulse_range">%1$d to %2$d</string>
+    <string name="pulse_range_today">beats today</string>
+    <string name="beats">beats per minute</string>
+    <string name="pulse_note">It changes with the heat, a cold, a late dinner or exercise. Cefit only shows it: it is not a doctor.</string>
+
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="settings_row_appearance_body">Light or dark, colour and glass</string>
+    <string name="settings_section_updates">Updates</string>
+    <string name="settings_section_diagnostics">Diagnostics</string>
+    <string name="settings_row_diagnostics_body">Activity log and last error</string>
+    <string name="see_title">What you want to see</string>
+    <string name="see_row">Number by number, and a notice if you want one</string>
+    <string name="see_for_calm">This is for the calm version. The one with numbers shows them all.</string>
+    <string name="see_today">In “Today”</string>
+    <string name="see_way">Where my weight is going</string>
+    <string name="see_way_body">In words, looking at four weeks</string>
+    <string name="see_number">My weight in numbers</string>
+    <string name="see_number_body">If not, only when you tap “See the number”</string>
+    <string name="see_food">In “Food”</string>
+    <string name="see_tags">What each plate had</string>
+    <string name="see_tags_body">Protein, vegetables…</string>
+    <string name="see_kcal">Calories</string>
+    <string name="see_kcal_body">Approximate, with no daily limit</string>
+    <string name="see_protein">Grams of protein</string>
+    <string name="see_protein_body">What adds up over the day</string>
+    <string name="see_maybe">If you ever feel like it</string>
+    <string name="see_goal">A weight goal</string>
+    <string name="see_goal_body">Only you see it, and it goes away with one tap</string>
+    <string name="see_reminder">Remind me to write</string>
+    <string name="see_reminder_body">One notice a day</string>
+    <string name="see_reminder_at">One notice a day, at %1$s. If you’ve already written something, it stays quiet.</string>
+    <string name="data_title">Where your data comes from</string>
+    <string name="data_menu">My data</string>
+    <string name="data_row">Health Connect, RENPHO and Hevy</string>
+    <string name="data_why">Android keeps there what your watch, your scale and your gym app write down. Cefit reads your weight, fat, steps, sleep, pulse and exercise. It writes nothing.</string>
+    <string name="data_missing">This device doesn’t have Health Connect.</string>
+    <string name="data_old">Health Connect needs an update on this device.</string>
+    <string name="data_reading">Reading…</string>
+    <string name="data_last">Read %1$s at %2$s</string>
+    <string name="data_some">You have allowed %1$d of %2$d kinds of data. What you leave out just doesn’t show.</string>
+    <string name="data_no_history">Without “past data”, Cefit only sees the last 30 days before you connected it.</string>
+    <string name="data_connect">Connect</string>
+    <string name="data_allow_more">Allow more</string>
+    <string name="data_read_now">Read now</string>
+    <string name="data_open">Open Health Connect</string>
+    <string name="data_install">Get Health Connect</string>
+    <string name="hevy_body">With your Hevy key (it comes with Hevy Pro), workouts from any phone and the ones you correct come in too.</string>
+    <string name="hevy_key">Your key</string>
+    <string name="hevy_where">Where it is</string>
+    <string name="hevy_forget">Forget the key</string>
+    <string name="hevy_first">Bringing your workouts, %1$s %%</string>
+    <string name="hevy_bad_key">Hevy doesn’t accept that key.</string>
+    <string name="hevy_offline">Hevy doesn’t answer now. Cefit will try again by itself.</string>
+    <string name="data_private">Everything stays on this device, unless you share it with your other ones: then it leaves locked.</string>
+    <string name="source_steps">Steps</string>
+    <string name="source_sleep">Sleep</string>
+    <string name="source_body">Several apps write this down. Cefit uses only one so as not to count twice: now, %1$s.</string>
+    <string name="source_auto">Automatic</string>
+    <string name="file_title">Bring a file</string>
+    <string name="file_body">What RENPHO Health and Hevy export (.csv), for what came before Health Connect. Bringing it again repeats nothing.</string>
+    <string name="file_pick">Choose file</string>
+    <plurals name="file_weights">
+        <item quantity="one">%1$d weigh-in, %2$s.</item>
+        <item quantity="other">%1$d weigh-ins, from %2$s to %3$s.</item>
+    </plurals>
+    <plurals name="file_workouts">
+        <item quantity="one">%1$d session, %2$s.</item>
+        <item quantity="other">%1$d sessions, from %2$s to %3$s.</item>
+    </plurals>
+    <string name="file_learned">Cefit has learned to work out the rest like your scale.</string>
+    <string name="file_empty">The file has nothing inside.</string>
+    <string name="file_unknown">That file isn’t from RENPHO Health or Hevy.</string>
+    <string name="backup">Backup</string>
+    <string name="backup_summary">Body, meals, recipes, plan and settings in a .zip</string>
+    <string name="backup_working">One moment…</string>
+    <string name="backup_create_title">What do you want to back up?</string>
+    <string name="backup_create_confirm">Create</string>
+    <string name="backup_restore_title">What do you want to restore?</string>
+    <string name="backup_restore_confirm">Restore</string>
+    <string name="backup_body">Weight, sleep and exercise</string>
+    <string name="backup_meals">Meals and their photos</string>
+    <string name="backup_recipes">Recipes</string>
+    <string name="backup_not_cefit">That file is not a Cefit backup.</string>
+    <string name="backup_too_new">That backup comes from a newer Cefit. Update the app to open it.</string>
+    <string name="backup_failed">Could not complete: %1$s</string>
+    <string name="backup_file">Cefit-backup-%1$s.zip</string>
+    <string name="backup_exported">Backup saved.</string>
+    <string name="backup_imported_body">Weight, sleep and exercise restored.</string>
+    <string name="backup_imported_meals">Meals restored: %1$d.</string>
+    <string name="backup_imported_recipes">Recipes restored: %1$d.</string>
+    <string name="backup_imported_plan">Plan and shopping restored.</string>
+    <string name="backup_imported_settings">Settings restored.</string>
+
+    <!-- One small idea at a time, only when asked for -->
+    <string-array name="ideas">
+        <item>A ten-minute walk after dinner</item>
+        <item>A glass of water while you cook</item>
+        <item>A handful of vegetables in the dinner you already make</item>
+        <item>Cook double one day, and rest another</item>
+        <item>Go to bed a quarter of an hour earlier</item>
+        <item>A yogurt or an egg at breakfast</item>
+        <item>Eat one meal a day without the phone</item>
+        <item>Get off one stop earlier</item>
+        <item>Fruit where you can see it</item>
+        <item>Put on music and dance to one song</item>
+    </string-array>
+
+    <!-- The same data on every device -->
+    <string name="share_title">Other devices</string>
+    <string name="share_row">One writes, the others show the same</string>
+    <string name="share_write_title">This device writes</string>
+    <string name="share_write_body">For the phone you carry with you, the one with your watch and your scale. Your other devices will show what this one has.</string>
+    <string name="share_write">Use this one</string>
+    <string name="share_read_title">This device only shows</string>
+    <string name="share_read_body">Scan the code shown by the device that writes. What is here now is set aside, and comes back if you ever leave.</string>
+    <string name="share_writes">This device writes</string>
+    <string name="share_writes_body">What you note down here reaches the others by itself.</string>
+    <string name="share_sending">Sending…</string>
+    <string name="share_sent">Sent %1$s at %2$s</string>
+    <string name="share_add">Add a device</string>
+    <string name="share_send_now">Send now</string>
+    <string name="share_stop">Stop sharing</string>
+    <string name="share_stop_body">What was sent is deleted from the server. Everything stays on this device, and the others stop getting news.</string>
+    <string name="share_scan_how">On it: Settings → Other devices → Scan the code. Whoever has this code can see your data, so show it only to your own devices.</string>
+    <string name="share_closed_title">Also with Cefit closed</string>
+    <string name="share_closed_body">If you allow reading in the background, your other devices stay up to date without opening Cefit here.</string>
+    <string name="share_allow">Allow</string>
+    <string name="share_reads">It shows what %1$s has</string>
+    <string name="share_reads_body">Things are noted down on that device; here you look at them.</string>
+    <string name="share_from_when">Sent from there %1$s at %2$s</string>
+    <string name="share_leave">Leave</string>
+    <string name="share_leave_body">This device goes back to what it had before.</string>
+    <string name="share_gone">The device that writes stopped sharing. What had arrived is still here.</string>
+</resources>

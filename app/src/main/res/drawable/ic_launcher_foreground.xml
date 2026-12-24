@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A heart whose line goes on as a ribbon, with the family's indigo → violet → coral gradient, plus the coral dot (as the other Ce apps). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ce icons: symbol centred at 54,54 and dot at 83,36.6 in all of them; scaled so round masks never cut the dot. -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.92"
+        android:scaleY="0.92"
+        android:translateX="-1.5"
+        android:translateY="1">
+        <path
+            android:pathData="M54,75 C40,66 29,57 29,46 C29,38.500 34.500,34 41,34 C46.500,34 51,37 54,42 C57,37 61.500,34 67,34 C70,34 72.500,35 74.600,36.700 M54,75 C66.500,67 77,58.500 78.800,49 M38,54 H46 L51,46 L57,61 L61,54 H67"
+            android:strokeWidth="5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="28"
+                    android:startY="35"
+                    android:endX="80"
+                    android:endY="72">
+                    <item android:offset="0" android:color="#FF4A4FD8" />
+                    <item android:offset="0.55" android:color="#FFB565D9" />
+                    <item android:offset="1" android:color="#FFF08C7A" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:fillColor="#FFF08C7A"
+            android:pathData="M83,36.6 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+    </group>
+</vector>

@@ -1,0 +1,16 @@
+# Cambios de Cefit
+
+## Sin publicar
+- **Primera parte (24-dic-2026).** Hoy, Comida, Recetas, Gimnasio y Cuerpo, con dos versiones: Tranquila (de serie) y Con números, mismos datos.
+- Lee de Health Connect peso, grasa, pasos, sueño, pulso y ejercicios (también lo anterior a 30 días), una sola fuente por dato y sin contar nada dos veces. No escribe nada.
+- El peso, con palabras y una cinta sin números, mirando cuatro semanas; el número, solo al tocarlo. Cuando sube o se queda quieto, se explica con la historia de cada uno.
+- «Hoy no estoy para nada»: quita sugerencias y avisos hasta mañana y ofrece cenas sin cocinar.
+- Apuntar la comida con dos toques o una foto, y «qué llevaba».
+- Trae los archivos de RENPHO Health y Hevy. Del primero aprende a calcular agua, músculo, hueso… como la báscula de cada uno.
+- Copia de seguridad (también automática), aviso diario opcional, seis diseños, español, inglés y alemán, tableta.
+- **Segunda parte (24-dic-2026).** Cocinar paso a paso con temporizador, recetas de internet compartiendo la página (y traducidas en el propio móvil), plan y lista de la compra, resumen de la semana, relaciones entre datos y Hevy con clave propia.
+- **Revisión del código (24-dic-2026).** Ya no se pierden noches antiguas ni quedan huecos tras semanas sin abrir la app; restaurar una copia en otro móvil suma en vez de borrar, y después se lee todo de nuevo; un archivo de comidas dañado no se lleva las fotos; una página que no se entiende lo dice en vez de quedarse abriendo.
+- **Guardado para siempre (24-dic-2026).** Cefit se queda con todo lo que lee aunque Health Connect se vacíe o se quite una app. Copia automática con las de los últimos 7 días y una de cada mes del último año; varios dispositivos pueden usar la misma carpeta sin borrarse las copias. Una tarjeta en Hoy lo ofrece una vez.
+- **Con datos reales (24-dic-2026).** Los pasos se leen aunque haya un registro raro (antes no llegaba ninguno), las curvas ya no se doblan hacia atrás con días sueltos, Hevy y el contador del móvil salen con su nombre, el peso solo se cree a la báscula, y una siesta larga (o inventada por el reloj) no pasa por la noche.
+- **Otros dispositivos (24-dic-2026).** Un dispositivo escribe y los demás enseñan lo mismo, solo para mirar: se añaden escaneando un código (o pegándolo). Todo va cifrado por un servidor propio y gratuito que no puede leerlo. Lo que tenía el dispositivo que enseña se guarda aparte y vuelve si se sale. Con permiso, el que escribe envía también con Cefit cerrada.
+- **Letra grande (24-dic-2026).** El subtítulo de la cabecera, los nombres de la barra y el botón de Hevy ya no se cortan ni se pisan.

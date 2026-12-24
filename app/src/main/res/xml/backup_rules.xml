@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same up to Android 11. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." requireFlags="clientSideEncryption" />
+    <include domain="file" path="." requireFlags="clientSideEncryption" />
+    <exclude domain="sharedpref" path="auto_backup.xml" />
+    <exclude domain="sharedpref" path="hevy_key.xml" />
+    <exclude domain="sharedpref" path="share_key.xml" />
+    <exclude domain="sharedpref" path="share.xml" />
+    <exclude domain="file" path="own-before-reading.zip" />
+    <exclude domain="sharedpref" path="hevy_sync.xml" />
+    <exclude domain="sharedpref" path="health_sync.xml" />
+    <exclude domain="sharedpref" path="cook_timer.xml" />
+</full-backup-content>
