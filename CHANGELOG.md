@@ -1,6 +1,8 @@
 # Cambios de Cefit
 
 ## Sin publicar
+
+## 1.0.0 — 2026-12-24
 - **Primera parte (24-dic-2026).** Hoy, Comida, Recetas, Gimnasio y Cuerpo, con dos versiones: Tranquila (de serie) y Con números, mismos datos.
 - Lee de Health Connect peso, grasa, pasos, sueño, pulso y ejercicios (también lo anterior a 30 días), una sola fuente por dato y sin contar nada dos veces. No escribe nada.
 - El peso, con palabras y una cinta sin números, mirando cuatro semanas; el número, solo al tocarlo. Cuando sube o se queda quieto, se explica con la historia de cada uno.

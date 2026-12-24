@@ -1,1 +1,8 @@
+## 1.0.0
+- Essen, Rezepte, Training und Körper an einem Ort. Cefit begleitet dich: keine Ziele, keine Serien, kein Schimpfen.
+- Zwei Ansichten mit denselben Daten: Ruhig und Mit Zahlen.
+- Liest Gewicht, Schlaf, Schritte und Übungen aus Health Connect und dein Training aus Hevy.
+- Koch Schritt für Schritt, hol dir Rezepte aus dem Internet und mach einen Plan mit Einkaufsliste.
+- Andere Geräte: Eines schreibt, die anderen zeigen dasselbe, verschlüsselt.
+
 ## 0.1.0

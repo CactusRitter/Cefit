@@ -1,1 +1,8 @@
+## 1.0.0
+- Comida, recetas, gimnasio y cuerpo en un solo sitio. Cefit acompaña: sin metas, sin rachas y sin regañar.
+- Dos formas de verlo, con los mismos datos: Tranquila y Con números.
+- Lee el peso, el sueño, los pasos y los ejercicios de Health Connect, y tus entrenamientos de Hevy.
+- Cocina paso a paso, trae recetas de internet y haz un plan y la lista de la compra.
+- Otros dispositivos: uno escribe y los demás enseñan lo mismo, cifrado.
+
 ## 0.1.0

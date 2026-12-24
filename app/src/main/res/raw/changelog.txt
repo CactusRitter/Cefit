@@ -1,1 +1,8 @@
+## 1.0.0
+- Food, recipes, gym and body in one place. Cefit keeps you company: no goals, no streaks, no scolding.
+- Two ways to see it, with the same data: Calm and With numbers.
+- Reads weight, sleep, steps and workouts from Health Connect, and your training from Hevy.
+- Cook step by step, bring recipes from the internet, and make a plan and a shopping list.
+- Other devices: one writes and the others show the same, encrypted.
+
 ## 0.1.0
