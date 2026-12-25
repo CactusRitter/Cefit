@@ -61,6 +61,7 @@ fun TodayTab(c: Now, nav: Nav, top: Dp) {
     val copies by AutoBackup.state.collectAsStateWithLifecycle()
     Cards(top) {
         card("update", wide = true) { UpdateBanner() }
+        card("hello", wide = true) { Hello(c, nav) }
         card("version", wide = true) { VersionSwitch(c) }
         if (!c.reads && !c.sync.connected && !c.settings.welcomed && c.body.raw.isEmpty) card("welcome") { Welcome(c, nav) }
         if (!c.reads && !resting && !copies.on && !c.settings.backupLater && !(c.body.raw.isEmpty && c.meals.isEmpty() && c.recipes.isEmpty())) card("keep") { KeepSafe(c, nav) }
@@ -162,7 +163,7 @@ private fun Amounts(c: Now, nav: Nav, say: Say) = Column(verticalArrangement = A
     val night = c.body.nights.lastOrNull()?.takeIf { it.day == c.today }
     val steps = c.body.steps[c.today]
     Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-        Stat(c.settings.weekGym?.let { stringResource(R.string.count_of, gym, it) } ?: say.whole(gym), stringResource(R.string.gym_this_week), Modifier.weight(1f), GymIcon) { nav.go(Tab.GYM) }
+        Stat(c.settings.weekGym?.let { stringResource(R.string.count_of, gym, it) } ?: say.whole(gym), stringResource(R.string.gym_this_week), Modifier.weight(1f), GymIcon) { nav.go(Tab.ACTIVITY) }
         if (night != null) Stat(say.length(night.asleep), stringResource(R.string.night_last), Modifier.weight(1f), MoonIcon) { nav.open("sleep") }
         else if (steps != null) Stat(say.whole(steps), stringResource(R.string.steps_today), Modifier.weight(1f), MoveIcon)
     }
@@ -192,7 +193,7 @@ fun kindDone(kind: Kind, length: String): String = stringResource(when (kind) {
 private fun doneToday(c: Now, nav: Nav, say: Say): List<Done> = buildList {
     c.body.workoutsOn(c.today).groupBy { it.kind }.forEach { (kind, list) ->
         val last: Workout = list.last()
-        add(Done(kindDone(kind, say.length(list.sumOf { it.minutes })), last.title ?: say.app(last.source), kindIcon(kind), if (last.exercises.isNotEmpty()) ({ nav.open("workout:${last.start}") }) else null))
+        add(Done(kindDone(kind, say.length(list.sumOf { it.minutes })), last.title ?: say.app(last.source), kindIcon(kind), { nav.open("workout:${last.start}") }))
     }
     val walked = c.body.workoutsOn(c.today).any { it.kind == Kind.WALK || it.kind == Kind.HIKE }
     val steps = c.body.steps[c.today] ?: 0
@@ -232,6 +233,6 @@ private fun maybe(c: Now, nav: Nav): List<@Composable () -> Unit> {
             else if (ready != null) Line(stringResource(R.string.maybe_cooked), recipe.name, { if (c.reads) nav.open("recipe:${recipe.id}") else nav.sheet { close -> LogSheet(close, recipe.dish()) } }) { PlateView(recipe.look, 46.dp) }
             else Line(recipe.name, stringResource(R.string.maybe_recipe), { nav.open("recipe:${recipe.id}") }) { PlateView(recipe.look, 46.dp) }
         }
-        if (goes) add { Line(stringResource(R.string.tab_gym), stringResource(R.string.maybe_gym), { nav.go(Tab.GYM) }) { Bubble(GymIcon) } }
+        if (goes) add { Line(stringResource(R.string.gym), stringResource(R.string.maybe_gym), { nav.go(Tab.ACTIVITY) }) { Bubble(GymIcon) } }
     }
 }

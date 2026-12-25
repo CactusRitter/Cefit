@@ -80,11 +80,11 @@ class DishesTest {
         assertEquals(LocalDateTime.of(2027, 1, 4, 21, 0), Reminder.next(LocalDateTime.of(2027, 1, 4, 20, 59), 21 * 60))
     }
 
-    /** As installed: the calm version and every number switched off. */
+    /** As installed: the calm version and no number of food or weight. The calories of the exercise do show: César asked for them (25-dic-2026). */
     @Test fun asInstalledThereAreNoNumbers() {
         val s = AppSettings()
         assertEquals(Version.CALM, s.version)
-        assertEquals(setOf(See.WEIGHT_WAY, See.PLATE_TAGS), s.see)
+        assertEquals(setOf(See.WEIGHT_WAY, See.PLATE_TAGS, See.EXERCISE_KCAL), s.see)
         assertFalse(s.goalOn); assertFalse(s.reminder)
         assertEquals(listOf(null, null, null), listOf(s.dayKcal, s.dayProtein, s.weekGym))
         See.entries.forEach { assertTrue("with numbers, all of them", s.copy(version = Version.NUMBERS).shows(it)) }

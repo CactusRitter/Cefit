@@ -51,7 +51,6 @@ import com.ce.kit.ui.CeUnderHeader
 import com.ce.kit.ui.DrawerRow
 import com.ce.kit.ui.DrawerSettingsButton
 import com.ce.kit.ui.GlassDrawerSheet
-import com.ce.kit.ui.LinkIcon
 import com.ce.kit.ui.SnackHost
 import com.ce.kit.ui.glass.GlassBackground
 import com.ce.kit.ui.glass.GlassIconButton
@@ -88,9 +87,9 @@ class Now(
 }
 
 enum class Tab(val title: Int) {
-    TODAY(R.string.tab_today), FOOD(R.string.tab_food), RECIPES(R.string.tab_recipes), GYM(R.string.tab_gym), BODY(R.string.tab_body);
+    TODAY(R.string.tab_today), FOOD(R.string.tab_food), RECIPES(R.string.tab_recipes), ACTIVITY(R.string.tab_activity), BODY(R.string.tab_body);
 
-    val icon: ImageVector get() = when (this) { TODAY -> HomeIcon; FOOD -> FoodIcon; RECIPES -> BookIcon; GYM -> GymIcon; BODY -> ScaleIcon }
+    val icon: ImageVector get() = when (this) { TODAY -> HomeIcon; FOOD -> FoodIcon; RECIPES -> BookIcon; ACTIVITY -> PulseIcon; BODY -> ScaleIcon }
 }
 
 /** How many pages can be one over another: the plan, a recipe of it, and cooking it. */
@@ -164,7 +163,7 @@ fun MainScreen(c: Now, asked: Asked?, onAnswered: () -> Unit, onSettings: (Strin
                     }
                     DrawerRow(PlanIcon, stringResource(R.string.plan_title), false, { close(); nav.open("plan") }, revealed = revealed, delayMillis = 6 * 22)
                     DrawerRow(HeartIcon, stringResource(R.string.review_title), false, { close(); nav.open("review") }, revealed = revealed, delayMillis = 7 * 22)
-                    DrawerRow(LinkIcon, stringResource(R.string.data_menu), false, { close(); onSettings(if (c.reads) SettingsRoute.SHARE else SettingsRoute.DATA) }, revealed = revealed, delayMillis = 8 * 22)
+                    DrawerRow(PersonIcon, stringResource(R.string.profile_title), false, { close(); onSettings(SettingsRoute.PROFILE) }, revealed = revealed, delayMillis = 8 * 22)
                 }
             },
             scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.3f),
@@ -199,7 +198,7 @@ fun MainScreen(c: Now, asked: Asked?, onAnswered: () -> Unit, onSettings: (Strin
                                         Tab.TODAY -> TodayTab(c, nav, top)
                                         Tab.FOOD -> FoodTab(c, nav, top, week)
                                         Tab.RECIPES -> RecipesTab(c, nav, top)
-                                        Tab.GYM -> GymTab(c, nav, top)
+                                        Tab.ACTIVITY -> ActivityTab(c, nav, top)
                                         Tab.BODY -> BodyTab(c, nav, top)
                                     }
                                 }
@@ -231,6 +230,7 @@ private fun PageFor(c: Now, nav: Nav, name: String) {
         "sleep" -> SleepPage(c, nav)
         "pulse" -> PulsePage(c, nav)
         "waist" -> WaistPage(c, nav)
+        "day" -> DayPage(c, nav, LocalDate.parse(id))
         "workout" -> WorkoutPage(c, nav, id.toLongOrNull() ?: 0)
         "recipe" -> RecipePage(c, nav, id)
         "cook" -> CookPage(c, nav, id.substringBefore(':'), id.substringAfter(':', "").toIntOrNull())
@@ -247,7 +247,7 @@ private fun subtitle(c: Now, tab: Tab, week: Int): String? {
         Tab.TODAY -> say.longDay(c.today)
         Tab.FOOD -> weekName(c.today, week, say)
         Tab.RECIPES -> null
-        Tab.GYM -> c.body.gym.lastOrNull()?.let { say.app(it.source) + " · " + say.near(it.start.day(), c.today) }
+        Tab.ACTIVITY -> c.body.workouts.lastOrNull()?.let { say.app(it.source) + " · " + say.near(it.start.day(), c.today) }
         Tab.BODY -> c.body.weights.lastOrNull()?.takeIf { !c.settings.weightRests(c.today) }?.let { say.app(it.source) + " · " + say.near(it.day, c.today) }
     }
 }
@@ -256,5 +256,5 @@ private fun addFor(tab: Tab, nav: Nav): Pair<Int, () -> Unit>? = when (tab) {
     Tab.TODAY, Tab.FOOD -> R.string.log_title to { nav.sheet { close -> LogSheet(close) } }
     Tab.RECIPES -> R.string.recipe_new to { nav.sheet { close -> RecipeSheet(null, close) } }
     Tab.BODY -> R.string.body_add to { nav.sheet { close -> BodyAddDialog(nav, close) } }
-    Tab.GYM -> null
+    Tab.ACTIVITY -> null
 }

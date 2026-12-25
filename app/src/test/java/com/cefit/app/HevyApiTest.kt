@@ -2,6 +2,8 @@ package com.cefit.app
 
 import com.cefit.app.hevy.HevyApi
 import com.cefit.app.hevy.HevyKeyException
+import com.cefit.app.think.Muscle
+import com.cefit.app.think.Works
 import java.io.IOException
 import java.time.Instant
 import kotlinx.coroutines.runBlocking
@@ -39,6 +41,12 @@ class HevyApiTest {
         val changes = api.changes(key, Instant.parse("2027-01-05T10:00:00Z"))
         assertEquals(listOf("New"), changes.updated.map { it.title }); assertEquals(listOf("a"), changes.deleted)
         assertTrue(server.takeRequest().path!!.contains("since=2027-01-05T09%3A50%3A00Z") )
+    }
+
+    @Test fun saysWhatEachExerciseWorks() = runBlocking {
+        answer("""{"page":1,"page_count":1,"exercise_templates":[{"id":"1","title":"Row","type":"weight_reps","primary_muscle_group":"upper_back","secondary_muscle_groups":["biceps","lats","other"],"is_custom":false},{"id":"2","title":"Treadmill","primary_muscle_group":"cardio","secondary_muscle_groups":[]}]}""")
+        assertEquals(mapOf("Row" to Works(Muscle.BACK, setOf(Muscle.BICEPS, Muscle.BACK)), "Treadmill" to Works(null)), api.muscles(key))
+        assertEquals("/v1/exercise_templates?page=1&pageSize=100", server.takeRequest().path)
     }
 
     @Test fun whatGoesWrongIsSaid() {

@@ -52,8 +52,8 @@ class HealthSync(context: Context, private val health: HealthConnect, private va
             val pulse = health.nightPulse(nights)
             if (pulse.isNotEmpty()) body.change { it.copy(nightPulse = it.nightPulse + pulse) }
             val read = listOf(fresh.weights, fresh.sleeps, fresh.workouts, fresh.steps, fresh.pulse).count { it != null }
-            // Fat goes with the weight and is not a reading of its own.
-            val asked = allowed.count { !it.endsWith("BODY_FAT") }
+            // Fat goes with the weight and calories with each session: they are not readings of their own.
+            val asked = allowed.count { !it.endsWith("BODY_FAT") && !it.endsWith("CALORIES_BURNED") }
             val now = System.currentTimeMillis()
             prefs.edit().putLong(LAST, now).apply { if (whole && read >= asked) putString(WHOLE, key) }.apply()
             _state.value = _state.value.copy(lastAt = now)
@@ -67,15 +67,48 @@ class HealthSync(context: Context, private val health: HealthConnect, private va
         }
     }
 
+    /**
+     * Pulse and calories of the sessions, once it is known which there are (Hevy's too). The last days every time, because the
+     * watch may arrive late; the rest once, from the newest back, some at each reading.
+     */
+    suspend fun efforts() = one.withLock {
+        try {
+            if (health.status() != HealthStatus.READY) return@withLock
+            val granted = health.granted().filter { it.endsWith("HEART_RATE") || it.endsWith("CALORIES_BURNED") || it == HealthConnect.HISTORY }
+            if (granted.none { it != HealthConnect.HISTORY }) return@withLock
+            // With something more allowed, all are looked at again.
+            val key = granted.sorted().joinToString()
+            if (prefs.getString(EFFORTS, null) != key) prefs.edit().putString(EFFORTS, key).remove(BACK_TO).apply()
+            val backTo = prefs.getLong(BACK_TO, Long.MAX_VALUE)
+            val recent = System.currentTimeMillis() - 3 * 86_400_000L
+            val known = body.state.value
+            val pending = Sources.workouts(known.workouts).filter { it.start < backTo || it.start > recent || it.start !in known.efforts }.sortedByDescending { it.start }.take(AT_ONCE)
+            if (pending.isEmpty()) return@withLock
+            val read = health.efforts(pending)
+            if (read.isEmpty()) return@withLock
+            body.efforts(read)
+            prefs.edit().putLong(BACK_TO, minOf(backTo, read.keys.min())).apply()
+            AppLog.i("health", "${read.size} sessions looked at, ${read.count { it.value.top > 0 }} with pulse, ${read.count { it.value.kcal != null }} with calories")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            AppLog.e("health", "the sessions could not be looked at", e)
+        }
+    }
+
     /** Puts back the body of a backup with [put]; the next reading is of everything, and only adds to what the backup brought. */
     suspend fun restoring(put: () -> Unit) = one.withLock {
-        prefs.edit().remove(WHOLE).putLong(KEPT, LocalDate.now().plusDays(1).toEpochDay()).commit()
+        prefs.edit().remove(WHOLE).remove(BACK_TO).putLong(KEPT, LocalDate.now().plusDays(1).toEpochDay()).commit()
         put()
     }
 
     private companion object {
         /** As far back as the relations between data look. */
         const val FIRST_NIGHTS = 120L
+        const val AT_ONCE = 200
+        const val EFFORTS = "efforts"
+        /** The start of the oldest session already looked at. */
+        const val BACK_TO = "efforts_back_to"
         const val KEPT = "kept"
         const val RECENT = 35L
         const val LAST = "last"

@@ -75,7 +75,21 @@ class HevySync(context: Context, private val api: HevyApi, private val body: Bod
             }
         }
         prefs.edit().putLong(LAST, now).apply()
+        muscles(key)
         _state.value = _state.value.copy(lastAt = now)
+    }
+
+    /** Asked for when there is an exercise it has not been asked about. Without it the workouts are just as good. */
+    private suspend fun muscles(key: String) {
+        val data = body.state.value
+        val names = data.workouts.flatMap { w -> w.exercises.map { it.name } }.toSet()
+        if ((names - data.muscles.keys - prefs.getStringSet(ASKED, null).orEmpty()).isEmpty()) return
+        try {
+            body.muscles(api.muscles(key).filterKeys { it in names })
+            prefs.edit().putStringSet(ASKED, names).apply()
+        } catch (e: IOException) {
+            AppLog.e("hevy", "the muscles could not be read", e)
+        }
     }
 
     private suspend fun reading(block: suspend () -> Unit) {
@@ -95,5 +109,6 @@ class HevySync(context: Context, private val api: HevyApi, private val body: Bod
     private companion object {
         const val ACCOUNT = "hevy"
         const val LAST = "last"
+        const val ASKED = "asked_muscles"
     }
 }

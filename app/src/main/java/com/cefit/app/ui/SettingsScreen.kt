@@ -104,6 +104,7 @@ import kotlinx.coroutines.withContext
 object SettingsRoute {
     const val MAIN = "main"
     const val APPEARANCE = "appearance"
+    const val PROFILE = "profile"
     const val VERSION = "version"
     const val SEE = "see"
     const val DATA = "data"
@@ -123,6 +124,7 @@ fun SettingsScreen(c: Now, start: String, onBack: () -> Unit) {
     val goBack = { if (route == SettingsRoute.MAIN || route == start) onBack() else route = SettingsRoute.MAIN }
     val title = stringResource(when (route) {
         SettingsRoute.APPEARANCE -> R.string.appearance
+        SettingsRoute.PROFILE -> R.string.profile_title
         SettingsRoute.VERSION -> R.string.version_title
         SettingsRoute.SEE -> R.string.see_title
         SettingsRoute.DATA -> R.string.data_title
@@ -135,17 +137,19 @@ fun SettingsScreen(c: Now, start: String, onBack: () -> Unit) {
     val repo = c.app.settings
     val backup = rememberBackupUi(c)
     var asked by remember { mutableStateOf<Question?>(null) }
+    var about by remember { mutableStateOf<ProfileAsk?>(null) }
     var stopping by remember { mutableStateOf(false) }
     CompositionLocalProvider(LocalNow provides c) {
         SettingsShell(
             route = route, title = title, depth = { if (it == SettingsRoute.MAIN) 0 else 1 }, onBack = goBack,
             dock = c.settings.settingsDock, onDock = repo::setSettingsDock,
-            overlay = { BackupDialogs(backup); AskDialog(asked) { asked = null }; StopSharingDialog(c, stopping) { stopping = false } },
-            modalOpen = backup.modalOpen || asked != null || stopping,
+            overlay = { BackupDialogs(backup); AskDialog(asked) { asked = null }; ProfileDialogs(c, about) { about = null }; StopSharingDialog(c, stopping) { stopping = false } },
+            modalOpen = backup.modalOpen || asked != null || about != null || stopping,
         ) { target ->
             when (target) {
                 SettingsRoute.MAIN -> MainPage(c) { route = it }
                 SettingsRoute.APPEARANCE -> AppearancePage(c)
+                SettingsRoute.PROFILE -> ProfilePage(c, { about = it }) { asked = Question(R.string.height, R.string.cm_label, c.settings.heightCm?.toDouble(), 100.0..230.0) { cm -> repo.setHeight(cm?.toInt()) } }
                 SettingsRoute.VERSION -> VersionPage(c) { asked = it }
                 SettingsRoute.SEE -> SeePage(c) { asked = it }
                 SettingsRoute.DATA -> DataPage(c)
@@ -165,6 +169,7 @@ private fun MainPage(c: Now, onRoute: (String) -> Unit) {
         appearance = Row(stringResource(R.string.appearance), stringResource(R.string.settings_row_appearance_body), SettingsRoute.APPEARANCE, PaletteIcon),
         backup = Row(stringResource(R.string.backup), stringResource(R.string.backup_summary), SettingsRoute.BACKUP, BackupIcon),
         own = listOfNotNull(
+            Row(stringResource(R.string.profile_title), stringResource(R.string.profile_row), SettingsRoute.PROFILE, PersonIcon),
             Row(stringResource(R.string.version_title), stringResource(R.string.version_row), SettingsRoute.VERSION, TwoIcon),
             Row(stringResource(R.string.see_title), stringResource(R.string.see_row), SettingsRoute.SEE, EyeIcon),
             Row(stringResource(R.string.data_title), stringResource(R.string.data_row), SettingsRoute.DATA, LinkIcon).takeIf { !c.reads },
@@ -254,6 +259,8 @@ private fun SeePage(c: Now, ask: (Question) -> Unit) {
     toggle(See.PLATE_TAGS, R.string.see_tags, R.string.see_tags_body)
     toggle(See.KCAL, R.string.see_kcal, R.string.see_kcal_body)
     toggle(See.PROTEIN, R.string.see_protein, R.string.see_protein_body)
+    BackdropTitle(stringResource(R.string.see_activity))
+    toggle(See.EXERCISE_KCAL, R.string.see_exercise_kcal, R.string.see_exercise_kcal_body)
     if (c.reads) return
     BackdropTitle(stringResource(R.string.see_maybe))
     val askGoal = { ask(Question(R.string.goal_yours, R.string.kg_label, c.settings.goalKg?.toDouble(), 30.0..300.0) { kg -> repo.setGoal(kg != null, kg?.toFloat()) }) }
@@ -278,7 +285,7 @@ private fun DataPage(c: Now) {
     val scope = rememberCoroutineScope()
     val res = LocalResources.current
     val context = LocalContext.current
-    val permissions = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) { app.settings.welcomed(); app.scope.launch { app.sync.run() } }
+    val permissions = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) { app.settings.welcomed(); app.scope.launch { app.read() } }
     SettingsCard {
         Text("Health Connect", style = MaterialTheme.typography.titleMedium)
         val sync = c.sync
@@ -294,7 +301,7 @@ private fun DataPage(c: Now) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val complete = sync.allowed == HealthConnect.kinds.size && sync.history
             if (sync.status == HealthStatus.READY && !complete) AccentButton(stringResource(if (sync.connected) R.string.data_allow_more else R.string.data_connect), { permissions.launch(app.health.wanted()) })
-            if (sync.connected) SoftButton(stringResource(R.string.data_read_now), { app.scope.launch { app.sync.run() } })
+            if (sync.connected) SoftButton(stringResource(R.string.data_read_now), { app.scope.launch { app.read() } })
             if (sync.connected || sync.status != HealthStatus.READY) SoftButton(stringResource(if (sync.status == HealthStatus.READY) R.string.data_open else R.string.data_install), app.health::openSettings)
         }
     }
@@ -302,12 +309,17 @@ private fun DataPage(c: Now) {
     // Only when there is something to choose.
     Source.entries.forEach { what ->
         val apps = c.body.sources[what].orEmpty()
+        // The steps this phone counts and those an older Android did have the same name: the last day of each tells them apart.
+        fun name(app: String): String {
+            val last = c.body.raw.steps[app]?.keys?.maxOrNull()
+            return if (what != Source.STEPS || last == null || apps.count { say.app(it) == say.app(app) } < 2) say.app(app) else say.app(app) + " · " + say.near(last, c.today)
+        }
         if (apps.size > 1) SettingsCard {
             Text(stringResource(if (what == Source.STEPS) R.string.source_steps else R.string.source_sleep), style = MaterialTheme.typography.titleSmall)
             Text(stringResource(R.string.source_body, say.app(apps.first())), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ChoiceChip(stringResource(R.string.source_auto), what !in c.settings.sources) { app.settings.setSource(what, null) }
-                apps.forEach { one -> ChoiceChip(say.app(one), c.settings.sources[what] == one) { app.settings.setSource(what, one) } }
+                apps.forEach { one -> ChoiceChip(name(one), c.settings.sources[what] == one) { app.settings.setSource(what, one) } }
             }
         }
     }
@@ -333,15 +345,7 @@ private fun DataPage(c: Now) {
         SoftButton(stringResource(R.string.file_pick), { file.launch(arrayOf("*/*")) })
         said?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
     }
-    SettingsCard {
-        Text(stringResource(R.string.height), style = MaterialTheme.typography.titleMedium)
-        var text by remember(c.settings.heightCm) { mutableStateOf(c.settings.heightCm?.toString().orEmpty()) }
-        GlassTextField(text, { new ->
-            text = new.filter(Char::isDigit).take(3)
-            text.toIntOrNull()?.takeIf { it in 100..230 }?.let(app.settings::setHeight)
-        }, label = stringResource(R.string.cm_label), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
-        Text(stringResource(R.string.height_why), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+
     Foot(stringResource(R.string.data_private))
 }
 
@@ -352,6 +356,8 @@ private fun HevyCard(c: Now) = SettingsCard {
     val context = LocalContext.current
     val hevy = c.hevy
     var key by remember { mutableStateOf("") }
+    // The box is only there for whoever is going to write in it.
+    var writing by rememberSaveable { mutableStateOf(false) }
     Text("Hevy", style = MaterialTheme.typography.titleMedium)
     val progress = hevy.progress
     Quiet(when {
@@ -364,11 +370,11 @@ private fun HevyCard(c: Now) = SettingsCard {
     })
     if (progress != null) GlassProgressBar(progress)
     val connect = { if (key.isNotBlank() && !hevy.reading) { val typed = key; c.app.scope.launch { c.app.hevy.connect(typed) } }; Unit }
-    if (!hevy.connected) GlassTextField(key, { key = it }, label = stringResource(R.string.hevy_key), singleLine = true, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { connect() }))
+    if (!hevy.connected && writing) GlassTextField(key, { key = it }, label = stringResource(R.string.hevy_key), singleLine = true, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { connect() }))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!hevy.connected) {
-            AccentButton(stringResource(R.string.data_connect), connect, enabled = key.isNotBlank() && !hevy.reading)
-            SoftButton(stringResource(R.string.hevy_where), { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://developers.hevy.com/api-key"))) } })
+            AccentButton(stringResource(R.string.data_connect), { if (writing) connect() else writing = true }, enabled = !writing || (key.isNotBlank() && !hevy.reading))
+            if (writing) SoftButton(stringResource(R.string.hevy_where), { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://developers.hevy.com/api-key"))) } })
         } else {
             SoftButton(stringResource(R.string.data_read_now), { c.app.scope.launch { c.app.hevy.run() } })
             SoftButton(stringResource(R.string.hevy_forget), c.app.hevy::forget)

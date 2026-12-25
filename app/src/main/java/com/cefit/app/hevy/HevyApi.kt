@@ -5,6 +5,8 @@ import com.cefit.app.data.From
 import com.cefit.app.data.Kind
 import com.cefit.app.data.SetDone
 import com.cefit.app.data.Workout
+import com.cefit.app.think.Muscles
+import com.cefit.app.think.Works
 import java.io.IOException
 import java.time.Instant
 import java.time.OffsetDateTime
@@ -31,29 +33,35 @@ data class HevyChanges(val updated: List<Workout>, val deleted: List<String>)
  */
 class HevyApi(private val http: OkHttpClient, private val base: HttpUrl = "https://api.hevyapp.com/".toHttpUrl(), private val pause: Long = 2_000) {
     /** How many workouts there are; the way to try a key. */
-    suspend fun count(key: String): Int = read { get(key, "count").getInt("workout_count") }
+    suspend fun count(key: String): Int = read { get(key, "v1/workouts/count").getInt("workout_count") }
 
     /** Every workout, with [progress] (0 to 1) after each page. */
     suspend fun all(key: String, progress: (Float) -> Unit = {}): List<Workout> =
-        pages(key, null, null, "workouts", progress).map(::workout).distinctBy { it.id }
+        pages(key, "v1/workouts", null, "workouts", progress).map(::workout).distinctBy { it.id }
 
     /** [since]: when it was last asked. A little earlier is asked for, so nothing falls between two readings; repeating is harmless. */
     suspend fun changes(key: String, since: Instant): HevyChanges {
         val updated = linkedMapOf<String, Workout>()
         val deleted = linkedSetOf<String>()
         // The newest come first: the first thing said of a workout is the last that happened to it.
-        for (e in pages(key, "events", since.minusSeconds(600).toString(), "events")) read {
+        for (e in pages(key, "v1/workouts/events", since.minusSeconds(600).toString(), "events")) read {
             if (e.optString("type") == "deleted") e.getString("id").let { if (it !in updated) deleted += it }
             else e.optJSONObject("workout")?.let { workout(it) }?.let { if (it.id !in deleted) updated.putIfAbsent(it.id!!, it) }
         }
         return HevyChanges(updated.values.toList(), deleted.toList())
     }
 
-    private suspend fun pages(key: String, path: String?, since: String?, field: String, progress: (Float) -> Unit = {}): List<JSONObject> {
+    /** What each exercise works, by its name; also those the person made. */
+    suspend fun muscles(key: String): Map<String, Works> = pages(key, "v1/exercise_templates", null, "exercise_templates", size = 100).associate { t ->
+        val help = t.optJSONArray("secondary_muscle_groups")
+        t.optString("title") to Works(Muscles.hevy(t.optString("primary_muscle_group")), List(help?.length() ?: 0) { help!!.optString(it) }.mapNotNull(Muscles::hevy).toSet())
+    }
+
+    private suspend fun pages(key: String, path: String, since: String?, field: String, progress: (Float) -> Unit = {}, size: Int = 10): List<JSONObject> {
         val found = mutableListOf<JSONObject>()
         var page = 1
         while (true) {
-            val answer = get(key, path, "page" to "$page", "pageSize" to "10", since?.let { "since" to it })
+            val answer = get(key, path, "page" to "$page", "pageSize" to "$size", since?.let { "since" to it })
             val count = read { answer.getInt("page_count") }
             // Without the list, the page is not taken for an empty one.
             val list = read { answer.getJSONArray(field) }
@@ -63,10 +71,10 @@ class HevyApi(private val http: OkHttpClient, private val base: HttpUrl = "https
         }
     }
 
-    private suspend fun get(key: String, path: String?, vararg query: Pair<String, String>?): JSONObject {
+    private suspend fun get(key: String, path: String, vararg query: Pair<String, String>?): JSONObject {
         // Whatever else was pasted by mistake is sent nowhere.
         if (!Regex("[A-Za-z0-9-]{16,100}").matches(key)) throw HevyKeyException()
-        val url = base.newBuilder().addPathSegments("v1/workouts").apply { path?.let(::addPathSegment); query.filterNotNull().forEach { addQueryParameter(it.first, it.second) } }.build()
+        val url = base.newBuilder().addPathSegments(path).apply { query.filterNotNull().forEach { addQueryParameter(it.first, it.second) } }.build()
         val request = Request.Builder().url(url).header("api-key", key).header("Accept", "application/json").build()
         for (attempt in 0..TRIES) {
             val (code, body) = runInterruptible(Dispatchers.IO) { http.newCall(request).execute().use { it.code to it.body.string() } }
@@ -74,7 +82,7 @@ class HevyApi(private val http: OkHttpClient, private val base: HttpUrl = "https
                 code in 200..299 -> return read { JSONObject(body) }
                 code == 401 || code == 403 -> throw HevyKeyException()
                 // Past the last page of an account without workouts.
-                code == 404 && path != "count" -> return JSONObject().put("page_count", 0).put("workouts", JSONArray()).put("events", JSONArray())
+                code == 404 && !path.endsWith("count") -> return JSONObject().put("page_count", 0).put("workouts", JSONArray()).put("events", JSONArray()).put("exercise_templates", JSONArray())
                 (code == 429 || code >= 500) && attempt < TRIES -> delay(pause shl attempt)
                 else -> throw IOException("Hevy answered $code")
             }

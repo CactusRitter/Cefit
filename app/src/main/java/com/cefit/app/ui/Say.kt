@@ -39,6 +39,8 @@ class Say(private val res: Resources, val locale: Locale, private val clock24: B
     /** "3 de enero", with the year when it is far away. */
     fun day(day: LocalDate, today: LocalDate): String = pattern(if (abs(ChronoUnit.DAYS.between(day, today)) < 180) "dMMMM" else "dMMMMy").format(day)
     fun fullDay(day: LocalDate): String = pattern("dMMMMy").format(day)
+    /** "3 nov" */
+    fun shortDay(day: LocalDate): String = pattern("dMMM").format(day)
     fun month(day: LocalDate): String = day.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)
     fun shortMonth(day: LocalDate): String = day.month.getDisplayName(TextStyle.SHORT_STANDALONE, locale)
     fun monthYear(day: LocalDate): String = pattern("MMMMy").format(day)

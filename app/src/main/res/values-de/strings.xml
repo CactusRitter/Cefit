@@ -4,7 +4,7 @@
     <string name="tab_today">Heute</string>
     <string name="tab_food">Essen</string>
     <string name="tab_recipes">Rezepte</string>
-    <string name="tab_gym">Training</string>
+    <string name="gym">Training</string>
     <string name="tab_body">Körper</string>
     <string name="back">Zurück</string>
     <string name="menu_open">Menü öffnen</string>
@@ -25,7 +25,6 @@
     <string name="count_of">%1$d von %2$d</string>
     <string name="kg">%1$s kg</string>
     <string name="cm">%1$s cm</string>
-    <string name="km">%1$s km</string>
     <string name="grams">%1$s g</string>
     <string name="kcal">%1$s kcal</string>
     <string name="kcal_of">%1$s von %2$s kcal</string>
@@ -367,34 +366,18 @@
 
     <!-- Gym -->
     <string name="gym_empty_title">Hier erscheint deine Bewegung</string>
-    <string name="gym_empty_body">Von deiner Uhr und aus Hevy, mit jedem Satz.</string>
-    <string name="gym_whenever">Wann es dir passt</string>
+    <string name="gym_empty_body">Von deiner Uhr und aus Hevy.</string>
     <plurals name="gym_sessions">
         <item quantity="one">%1$d Trainingseinheit</item>
         <item quantity="other">%1$d Trainingseinheiten</item>
     </plurals>
     <string name="gym_this_week">Training diese Woche</string>
-    <string name="gym_week_time">diese Woche, %1$s</string>
     <string name="gym_open_hevy">Hevy öffnen</string>
-    <string name="gym_other_exercise">Andere Übung</string>
-    <string name="gym_last_time">Letztes Mal %1$s kg · %2$s</string>
     <string name="gym_last">Deine letzten Einheiten</string>
-    <string name="gym_others">Außerdem in Bewegung</string>
-    <string name="gym_four_weeks">in vier Wochen</string>
-    <string name="gym_average">im Durchschnitt</string>
     <plurals name="sessions">
         <item quantity="one">%1$d Einheit</item>
         <item quantity="other">%1$d Einheiten</item>
     </plurals>
-    <plurals name="exercises">
-        <item quantity="one">%1$d Übung</item>
-        <item quantity="other">%1$d Übungen</item>
-    </plurals>
-    <plurals name="reps">
-        <item quantity="one">%1$d Wiederholung</item>
-        <item quantity="other">%1$d Wiederholungen</item>
-    </plurals>
-    <string name="set_warm">%1$s · Aufwärmen</string>
 
     <!-- Body -->
     <string name="body_add">Notieren</string>
@@ -439,7 +422,7 @@
     <string name="scale_teach">Wasser, Muskeln, Knochen…</string>
     <string name="scale_teach_body">Hol einmal deine RENPHO-Datei, dann rechnet Cefit wie deine Waage</string>
     <string name="scale_note">Das sind Daten, keine Note.</string>
-    <string name="height">Deine Größe</string>
+    <string name="height">Größe</string>
     <string name="height_why">Nur für den BMI der Waage</string>
     <string name="sleep">Schlaf</string>
     <string name="sleep_more">diese Woche mehr als letzte</string>
@@ -492,9 +475,8 @@
     <string name="see_reminder_body">Ein Hinweis am Tag</string>
     <string name="see_reminder_at">Ein Hinweis am Tag um %1$s. Wenn schon etwas notiert ist, bleibt er still.</string>
     <string name="data_title">Woher deine Daten kommen</string>
-    <string name="data_menu">Meine Daten</string>
     <string name="data_row">Health Connect, RENPHO und Hevy</string>
-    <string name="data_why">Dort bewahrt Android auf, was Uhr, Waage und Trainings-App notieren. Cefit liest Gewicht, Fett, Schritte, Schlaf, Puls und Bewegung. Es schreibt nichts.</string>
+    <string name="data_why">Dort bewahrt Android auf, was Uhr, Waage und Trainings-App notieren. Cefit liest Gewicht, Fett, Schritte, Schlaf, Puls, Bewegung und deren Kalorien. Es schreibt nichts.</string>
     <string name="data_missing">Dieses Gerät hat kein Health Connect.</string>
     <string name="data_old">Health Connect muss auf diesem Gerät aktualisiert werden.</string>
     <string name="data_reading">Wird gelesen…</string>
@@ -593,4 +575,73 @@
     <string name="share_leave">Beenden</string>
     <string name="share_leave_body">Dieses Gerät kehrt zu dem zurück, was es vorher hatte.</string>
     <string name="share_gone">Das Gerät, das schreibt, teilt nicht mehr. Was schon da war, bleibt hier.</string>
+
+    <!-- Actividad y «Sobre ti» -->
+    <string name="tab_activity">Aktivität</string>
+    <string name="other_exercise">Andere Bewegung</string>
+    <string name="month_before">Vorheriger Monat</string>
+    <string name="month_after">Nächster Monat</string>
+    <string name="about_kcal">~%1$s kcal</string>
+    <string name="weeks_title">Deine Wochen</string>
+    <string name="weeks_most">Die längste: %1$s Bewegung</string>
+    <string name="zone_gentle">Sanft</string>
+    <string name="zone_moderate">Mittel</string>
+    <string name="zone_strong">Intensiv</string>
+    <string name="zone_unseen">Ohne Puls</string>
+    <string name="zones_need_birthday">Mit deinem Geburtstag kann Cefit auch zeigen, wie lebhaft dein Herz war.</string>
+    <string name="zones_note">Die Zonen werden aus deinem Alter berechnet und sind ungefähr.</string>
+    <string name="birthday_add">Geburtstag eintragen</string>
+    <string name="muscles_title">Was du trainiert hast</string>
+    <string name="muscles_sets">Sätze. Ein Muskel, der nur mithilft, zählt halb.</string>
+    <string name="muscle_chest">Brust</string>
+    <string name="muscle_back">Rücken</string>
+    <string name="muscle_shoulders">Schultern</string>
+    <string name="muscle_biceps">Bizeps</string>
+    <string name="muscle_triceps">Trizeps</string>
+    <string name="muscle_forearms">Unterarme</string>
+    <string name="muscle_core">Bauch</string>
+    <string name="muscle_glutes">Gesäß</string>
+    <string name="muscle_legs">Beine</string>
+    <string name="session_length">Bewegung</string>
+    <string name="session_kcal">ungefähr</string>
+    <string name="session_exercises">Was du gemacht hast</string>
+    <string name="pulse_session">%1$d Schläge im Schnitt, bis zu %2$d</string>
+    <string name="profile_title">Über dich</string>
+    <string name="profile_row">Dein Name, dein Foto, dein Geburtstag und deine Größe</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_name_body">Wie soll Cefit dich nennen?</string>
+    <string name="birthday">Geburtstag</string>
+    <string name="birthday_body">Für die Zonen deines Pulses.</string>
+    <string name="date_day">Tag</string>
+    <string name="date_month">Monat</string>
+    <string name="date_year">Jahr</string>
+    <string name="portrait">Dein Foto</string>
+    <string name="portrait_add">Foto hinzufügen</string>
+    <string name="portrait_change">Foto ändern</string>
+    <string name="portrait_remove">Foto entfernen</string>
+    <string name="profile_note">Alles ist freiwillig. Der Geburtstag dient den Zonen deines Pulses, die Größe dem BMI der Waage.</string>
+    <string name="hello_morning">Guten Morgen</string>
+    <string name="hello_afternoon">Guten Tag</string>
+    <string name="hello_evening">Guten Abend</string>
+    <string name="hello_birthday">Alles Gute zum Geburtstag</string>
+    <string name="hello_name">%1$s, %2$s</string>
+    <string name="see_activity">In „Aktivität“</string>
+    <string name="see_exercise_kcal">Kalorien der Bewegung</string>
+    <string name="see_exercise_kcal_body">Was deine Uhr berechnet, ungefähr</string>
+    <plurals name="active_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <plurals name="sets">
+        <item quantity="one">%1$d Satz</item>
+        <item quantity="other">%1$d Sätze</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">%1$d Jahr</item>
+        <item quantity="other">%1$d Jahre</item>
+    </plurals>
+    <plurals name="muscles_when">
+        <item quantity="one">In einer Einheit am %2$s</item>
+        <item quantity="other">In deinen letzten %1$d Trainings seit dem %2$s</item>
+    </plurals>
 </resources>

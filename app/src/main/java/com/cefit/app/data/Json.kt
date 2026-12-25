@@ -1,7 +1,9 @@
 package com.cefit.app.data
 
+import com.cefit.app.think.Muscle
 import com.cefit.app.think.Part
 import com.cefit.app.think.ScaleFit
+import com.cefit.app.think.Works
 import java.time.LocalDate
 import org.json.JSONArray
 import org.json.JSONObject
@@ -35,6 +37,8 @@ internal object Json {
         .put("nightPulse", JSONObject().also { o -> b.nightPulse.forEach { (day, p) -> o.put(day.toString(), p) } })
         .put("waists", b.waists.json { JSONObject().put("day", it.day.toString()).put("cm", it.cm) })
         .put("fit", JSONObject().also { o -> b.fit?.planes?.forEach { (part, plane) -> o.put(part.name, JSONArray(plane)) } })
+        .put("efforts", JSONObject().also { o -> b.efforts.forEach { (start, e) -> o.put("$start", JSONObject().put("pulse", JSONArray(e.pulse)).put("top", e.top).putOpt("kcal", e.kcal)) } })
+        .put("muscles", JSONObject().also { o -> b.muscles.forEach { (name, w) -> o.put(name, JSONObject().putOpt("main", w.main?.name).put("help", JSONArray(w.help.map { it.name }))) } })
 
     fun body(o: JSONObject): BodyData = BodyData(
         weights = o.list("weights").map { WeighIn(it.getLong("at"), it.getDouble("kg"), it.doubleOrNull("fat"), it.getString("from")) },
@@ -52,7 +56,15 @@ internal object Json {
         fit = o.optJSONObject("fit")?.let { f ->
             Part.entries.mapNotNull { part -> f.optJSONArray(part.name)?.takeIf { it.length() == 3 }?.let { a -> part to List(3) { a.getDouble(it) } } }.toMap()
         }?.takeIf { it.isNotEmpty() }?.let(::ScaleFit),
+        efforts = o.optJSONObject("efforts")?.let { all ->
+            all.keys().asSequence().associate { start -> start.toLong() to all.getJSONObject(start).let { e -> Effort(e.optJSONArray("pulse")?.let { a -> List(a.length()) { a.getInt(it) } }.orEmpty(), e.optInt("top"), e.intOrNull("kcal")) } }
+        }.orEmpty(),
+        muscles = o.optJSONObject("muscles")?.let { all ->
+            all.keys().asSequence().associateWith { name -> all.getJSONObject(name).let { w -> Works(muscle(w.optString("main")), w.optJSONArray("help")?.let { a -> List(a.length()) { a.getString(it) } }.orEmpty().mapNotNull(::muscle).toSet()) } }
+        }.orEmpty(),
     )
+
+    private fun muscle(name: String) = Muscle.entries.firstOrNull { it.name == name }
 
     private fun set(s: SetDone) = JSONObject().putOpt("kg", s.kg).putOpt("reps", s.reps).putOpt("s", s.seconds).putOpt("m", s.meters).also { if (s.warmUp) it.put("warm", true) }
     private fun set(o: JSONObject) = SetDone(o.doubleOrNull("kg"), o.intOrNull("reps"), o.intOrNull("s"), o.doubleOrNull("m"), o.optBoolean("warm"))

@@ -4,7 +4,7 @@
     <string name="tab_today">Today</string>
     <string name="tab_food">Food</string>
     <string name="tab_recipes">Recipes</string>
-    <string name="tab_gym">Gym</string>
+    <string name="gym">Gym</string>
     <string name="tab_body">Body</string>
     <string name="back">Back</string>
     <string name="menu_open">Open menu</string>
@@ -25,7 +25,6 @@
     <string name="count_of">%1$d of %2$d</string>
     <string name="kg">%1$s kg</string>
     <string name="cm">%1$s cm</string>
-    <string name="km">%1$s km</string>
     <string name="grams">%1$s g</string>
     <string name="kcal">%1$s kcal</string>
     <string name="kcal_of">%1$s of %2$s kcal</string>
@@ -367,34 +366,18 @@
 
     <!-- Gym -->
     <string name="gym_empty_title">Your exercise will show up here</string>
-    <string name="gym_empty_body">From your watch and from Hevy, with every set.</string>
-    <string name="gym_whenever">Whenever suits you</string>
+    <string name="gym_empty_body">From your watch and from Hevy.</string>
     <plurals name="gym_sessions">
         <item quantity="one">%1$d gym session</item>
         <item quantity="other">%1$d gym sessions</item>
     </plurals>
     <string name="gym_this_week">gym this week</string>
-    <string name="gym_week_time">this week, %1$s</string>
     <string name="gym_open_hevy">Open Hevy</string>
-    <string name="gym_other_exercise">Another exercise</string>
-    <string name="gym_last_time">Last time, %1$s kg · %2$s</string>
     <string name="gym_last">Your last sessions</string>
-    <string name="gym_others">You also moved</string>
-    <string name="gym_four_weeks">in four weeks</string>
-    <string name="gym_average">on average</string>
     <plurals name="sessions">
         <item quantity="one">%1$d session</item>
         <item quantity="other">%1$d sessions</item>
     </plurals>
-    <plurals name="exercises">
-        <item quantity="one">%1$d exercise</item>
-        <item quantity="other">%1$d exercises</item>
-    </plurals>
-    <plurals name="reps">
-        <item quantity="one">%1$d rep</item>
-        <item quantity="other">%1$d reps</item>
-    </plurals>
-    <string name="set_warm">%1$s · warm-up</string>
 
     <!-- Body -->
     <string name="body_add">Write down</string>
@@ -439,7 +422,7 @@
     <string name="scale_teach">Water, muscle, bone…</string>
     <string name="scale_teach_body">Bring your RENPHO file once and Cefit learns to work them out like your scale</string>
     <string name="scale_note">They are data, not a mark.</string>
-    <string name="height">Your height</string>
+    <string name="height">Height</string>
     <string name="height_why">Only for the BMI of the scale</string>
     <string name="sleep">Sleep</string>
     <string name="sleep_more">this week, more than last week</string>
@@ -492,9 +475,8 @@
     <string name="see_reminder_body">One notice a day</string>
     <string name="see_reminder_at">One notice a day, at %1$s. If you’ve already written something, it stays quiet.</string>
     <string name="data_title">Where your data comes from</string>
-    <string name="data_menu">My data</string>
     <string name="data_row">Health Connect, RENPHO and Hevy</string>
-    <string name="data_why">Android keeps there what your watch, your scale and your gym app write down. Cefit reads your weight, fat, steps, sleep, pulse and exercise. It writes nothing.</string>
+    <string name="data_why">Android keeps there what your watch, your scale and your gym app write down. Cefit reads your weight, fat, steps, sleep, pulse, exercise and its calories. It writes nothing.</string>
     <string name="data_missing">This device doesn’t have Health Connect.</string>
     <string name="data_old">Health Connect needs an update on this device.</string>
     <string name="data_reading">Reading…</string>
@@ -593,4 +575,73 @@
     <string name="share_leave">Leave</string>
     <string name="share_leave_body">This device goes back to what it had before.</string>
     <string name="share_gone">The device that writes stopped sharing. What had arrived is still here.</string>
+
+    <!-- Actividad y «Sobre ti» -->
+    <string name="tab_activity">Activity</string>
+    <string name="other_exercise">Other exercise</string>
+    <string name="month_before">Previous month</string>
+    <string name="month_after">Next month</string>
+    <string name="about_kcal">~%1$s kcal</string>
+    <string name="weeks_title">Your weeks</string>
+    <string name="weeks_most">The longest one, %1$s of exercise</string>
+    <string name="zone_gentle">Gentle</string>
+    <string name="zone_moderate">Moderate</string>
+    <string name="zone_strong">Vigorous</string>
+    <string name="zone_unseen">No pulse</string>
+    <string name="zones_need_birthday">With your birthday, Cefit can also show how lively your heart was.</string>
+    <string name="zones_note">The zones are worked out from your age and are approximate.</string>
+    <string name="birthday_add">Add my birthday</string>
+    <string name="muscles_title">What you worked</string>
+    <string name="muscles_sets">Sets. A muscle that only helps counts half.</string>
+    <string name="muscle_chest">Chest</string>
+    <string name="muscle_back">Back</string>
+    <string name="muscle_shoulders">Shoulders</string>
+    <string name="muscle_biceps">Biceps</string>
+    <string name="muscle_triceps">Triceps</string>
+    <string name="muscle_forearms">Forearms</string>
+    <string name="muscle_core">Core</string>
+    <string name="muscle_glutes">Glutes</string>
+    <string name="muscle_legs">Legs</string>
+    <string name="session_length">of exercise</string>
+    <string name="session_kcal">approximate</string>
+    <string name="session_exercises">What you did</string>
+    <string name="pulse_session">%1$d beats on average, up to %2$d</string>
+    <string name="profile_title">About you</string>
+    <string name="profile_row">Your name, your photo, your birthday and your height</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_name_body">What would you like Cefit to call you?</string>
+    <string name="birthday">Birthday</string>
+    <string name="birthday_body">For the zones of your pulse.</string>
+    <string name="date_day">Day</string>
+    <string name="date_month">Month</string>
+    <string name="date_year">Year</string>
+    <string name="portrait">Your photo</string>
+    <string name="portrait_add">Add a photo</string>
+    <string name="portrait_change">Change the photo</string>
+    <string name="portrait_remove">Remove the photo</string>
+    <string name="profile_note">All of it is optional. Your birthday is for the zones of your pulse, and your height for the BMI of the scale.</string>
+    <string name="hello_morning">Good morning</string>
+    <string name="hello_afternoon">Good afternoon</string>
+    <string name="hello_evening">Good evening</string>
+    <string name="hello_birthday">Happy birthday</string>
+    <string name="hello_name">%1$s, %2$s</string>
+    <string name="see_activity">In “Activity”</string>
+    <string name="see_exercise_kcal">Calories of the exercise</string>
+    <string name="see_exercise_kcal_body">What your watch works out, approximate</string>
+    <plurals name="active_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="sets">
+        <item quantity="one">%1$d set</item>
+        <item quantity="other">%1$d sets</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">%1$d year old</item>
+        <item quantity="other">%1$d years old</item>
+    </plurals>
+    <plurals name="muscles_when">
+        <item quantity="one">In one session, on %2$s</item>
+        <item quantity="other">In your last %1$d gym sessions, since %2$s</item>
+    </plurals>
 </resources>

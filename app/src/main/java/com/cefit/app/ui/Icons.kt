@@ -23,6 +23,11 @@ val GymIcon: ImageVector by lazy { lineIcon("Gym", "M3 10v4M6 7v10M6 12h12M18 7v
 val ScaleIcon: ImageVector by lazy { lineIcon("Scale", "M4 5h16v15H4zM8 9a5.5 5.5 0 0 1 8 0l-2 2.5a2.6 2.6 0 0 0-4 0z") }
 val MoonIcon: ImageVector by lazy { lineIcon("Moon", "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z") }
 val HeartIcon: ImageVector by lazy { lineIcon("Heart", "M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z") }
+/** A heartbeat: exercise and what it does for the body. */
+val PulseIcon: ImageVector by lazy { lineIcon("Pulse", "M3 12h4l3-7 4 14 3-7h4") }
+val PersonIcon: ImageVector by lazy { lineIcon("Person", "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.500 20.500c.6-4 3.500-6 7.500-6s6.900 2 7.500 6") }
+val CakeIcon: ImageVector by lazy { lineIcon("Cake", "M4 20h16v-6a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3zM4 16c2.700 1.600 5.300 1.600 8 0s5.300-1.600 8 0M12 11V8M12 4.500v.01") }
+val HeightIcon: ImageVector by lazy { lineIcon("Height", "M12 3v18M8.500 6.500L12 3l3.500 3.500M8.500 17.500L12 21l3.500-3.500") }
 val MoveIcon: ImageVector by lazy { lineIcon("Move", "M4 20l5-6 4 3 7-10M20 12V7h-5") }
 val IdeaIcon: ImageVector by lazy { lineIcon("Idea", "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15h7v-1.100A6 6 0 0 0 12 3z") }
 val PotIcon: ImageVector by lazy { lineIcon("Pot", "M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 11h2M20 11h2M9 6V4M12 6V3M15 6V4") }

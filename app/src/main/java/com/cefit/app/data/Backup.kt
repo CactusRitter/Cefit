@@ -95,7 +95,7 @@ class Backup(private val app: CefitApp) {
     suspend fun signature(): String = withContext(Dispatchers.IO) {
         val digest = MessageDigest.getInstance("SHA-256")
         // Health Connect brings new steps all day long: they do not make another copy by themselves, what is written here does.
-        val body = app.body.state.value.copy(steps = emptyMap(), pulse = emptyMap(), nightPulse = emptyMap())
+        val body = app.body.state.value.copy(steps = emptyMap(), pulse = emptyMap(), nightPulse = emptyMap(), efforts = emptyMap(), muscles = emptyMap())
         listOf(Json.body(body), app.meals.export(), app.recipes.export(), app.plan.export()).forEach { digest.update(it.toString().toByteArray()) }
         // In a fixed order: Android gives the settings in whatever order it has them.
         val values = app.settings.exportValues()

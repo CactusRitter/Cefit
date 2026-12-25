@@ -42,7 +42,7 @@ class MealStore(private val context: Context, scope: CoroutineScope) :
     /** Keeps a small copy of a photo (a plate is shown small) and returns its name, or null if it cannot be read. */
     suspend fun keepPhoto(from: Uri): String? = withContext(Dispatchers.IO) {
         try {
-            val bitmap = decode(from)
+            val bitmap = readPhoto(context, from, SIDE)
             val name = UUID.randomUUID().toString() + ".jpg"
             File(photos, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 85, it) }
             name
@@ -52,19 +52,20 @@ class MealStore(private val context: Context, scope: CoroutineScope) :
         }
     }
 
-    private fun decode(from: Uri): Bitmap {
-        if (Build.VERSION.SDK_INT >= 28) return ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, from)) { decoder, info, _ ->
-            val scale = SIDE.toFloat() / minOf(info.size.width, info.size.height)
-            if (scale < 1) decoder.setTargetSize((info.size.width * scale).toInt(), (info.size.height * scale).toInt())
-            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-        }
-        @Suppress("DEPRECATION")
-        val whole = android.provider.MediaStore.Images.Media.getBitmap(context.contentResolver, from)
-        val scale = SIDE.toFloat() / minOf(whole.width, whole.height)
-        return if (scale < 1) Bitmap.createScaledBitmap(whole, (whole.width * scale).toInt(), (whole.height * scale).toInt(), true) else whole
-    }
-
     private companion object { const val SIDE = 640 }
+}
+
+/** The photo at [from], no bigger than [side] on its shorter side. */
+internal fun readPhoto(context: Context, from: Uri, side: Int): Bitmap {
+    if (Build.VERSION.SDK_INT >= 28) return ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, from)) { decoder, info, _ ->
+        val scale = side.toFloat() / minOf(info.size.width, info.size.height)
+        if (scale < 1) decoder.setTargetSize((info.size.width * scale).toInt(), (info.size.height * scale).toInt())
+        decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+    }
+    @Suppress("DEPRECATION")
+    val whole = android.provider.MediaStore.Images.Media.getBitmap(context.contentResolver, from)
+    val scale = side.toFloat() / minOf(whole.width, whole.height)
+    return if (scale < 1) Bitmap.createScaledBitmap(whole, (whole.width * scale).toInt(), (whole.height * scale).toInt(), true) else whole
 }
 
 class PlanStore(context: Context, scope: CoroutineScope) :

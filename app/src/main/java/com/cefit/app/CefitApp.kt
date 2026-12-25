@@ -75,7 +75,9 @@ class CefitApp : Application() {
     /** What is new in the other apps of this device: Health Connect and, with a key, Hevy. A mirror has nothing to read. */
     suspend fun read() {
         awaitReady()
-        if (!share.reads) coroutineScope { launch { sync.run() }; launch { hevy.run() } }
+        if (share.reads) return
+        coroutineScope { launch { sync.run() }; launch { hevy.run() } }
+        sync.efforts()
     }
 
     /** Everything new: from the other apps here, and to or from the other devices. */

@@ -6,6 +6,7 @@
 <uses-permission android:name="android.permission.health.WRITE_SLEEP"/>
 <uses-permission android:name="android.permission.health.WRITE_HEART_RATE"/>
 <uses-permission android:name="android.permission.health.WRITE_EXERCISE"/>
+<uses-permission android:name="android.permission.health.WRITE_TOTAL_CALORIES_BURNED"/>
 <application android:label="Siembra" android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault.DayNight">
 <activity android:name="com.ce.siembra.S" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
 <activity-alias android:name="com.ce.siembra.R" android:targetActivity="com.ce.siembra.S" android:exported="true" android:permission="android.permission.START_VIEW_PERMISSION_USAGE"><intent-filter><action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/><category android:name="android.intent.category.HEALTH_PERMISSIONS"/></intent-filter></activity-alias>

@@ -9,6 +9,7 @@ import com.cefit.app.think.Night
 import com.cefit.app.think.ScaleFit
 import com.cefit.app.think.Sources
 import com.cefit.app.think.Weights
+import com.cefit.app.think.Works
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
@@ -28,6 +29,10 @@ data class BodyData(
     val nightPulse: Map<LocalDate, Int> = emptyMap(),
     val waists: List<Waist> = emptyList(),
     val fit: ScaleFit? = null,
+    /** By the start of the session it belongs to. */
+    val efforts: Map<Long, Effort> = emptyMap(),
+    /** What each exercise works, as Hevy says it, by its name. */
+    val muscles: Map<String, Works> = emptyMap(),
 ) {
     val isEmpty: Boolean get() = weights.isEmpty() && sleeps.isEmpty() && workouts.isEmpty() && steps.isEmpty() && pulse.isEmpty() && waists.isEmpty()
 }
@@ -92,6 +97,8 @@ class BodyView(val raw: BodyData, val today: LocalDate, chosen: Map<Source, Stri
         Source.SLEEP to Sources.rank(raw.sleeps.groupBy { it.source }.mapValues { (_, l) -> l.map { Instant.ofEpochMilli(it.end).atZone(zone).toLocalDate() }.toSet() }, today, chosen[Source.SLEEP]),
     )
 
+    fun effort(w: Workout): Effort? = raw.efforts[w.start]
+
     fun workoutsOn(day: LocalDate, zone: ZoneId = ZoneId.systemDefault()) = workouts.filter { Instant.ofEpochMilli(it.start).atZone(zone).toLocalDate() == day }
 }
 
@@ -116,6 +123,16 @@ class BodyStore(context: Context, scope: CoroutineScope) :
 
     /** Everything Hevy's service has, in place of what it had given before. */
     fun hevy(all: List<Workout>) = change { it.copy(workouts = (it.workouts.filter { w -> w.source != From.HEVY } + all).sortedBy { w -> w.start }) }
+
+    /** What was read of some sessions. Where there is nothing to read any more, what was known stays. */
+    fun efforts(read: Map<Long, Effort>) = change { b ->
+        b.copy(efforts = b.efforts + read.mapValues { (start, new) ->
+            val old = b.efforts[start] ?: return@mapValues new
+            (if (new.pulse.count { it > 0 } >= old.pulse.count { it > 0 }) new else old).copy(kcal = new.kcal ?: old.kcal)
+        })
+    }
+
+    fun muscles(known: Map<String, Works>) = change { it.copy(muscles = it.muscles + known) }
 
     /** Only what changed there: new and corrected ones, and the ids of the deleted ones. */
     fun hevy(updated: List<Workout>, deleted: List<String>) {

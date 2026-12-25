@@ -2,7 +2,7 @@
 
 Inventario del 2026-12-24. Mirarlo antes de programar algo que quizá ya exista; actualizarlo en el mismo commit que cambie una función. Nada personal aquí.
 
-Qué es: app de salud y ejercicio (Android, Kotlin + Compose) que **acompaña y no examina** (norma en `Ce/docs/CEFIT.md`; `WordsTest` la vigila en los tres idiomas). Pestañas: Hoy, Comida, Recetas, Gimnasio y Cuerpo. En el menú ☰, además: Plan y compra, Tu semana, Mis datos y Ajustes.
+Qué es: app de salud y ejercicio (Android, Kotlin + Compose) que **acompaña y no examina** (norma en `Ce/docs/CEFIT.md`; `WordsTest` la vigila en los tres idiomas). Pestañas: Hoy, Comida, Recetas, Actividad y Cuerpo. En el menú ☰, además: Plan y compra, Tu semana, Sobre ti y Ajustes. **Es la app más personal de la familia** (César, 25-dic-2026): saluda por el nombre y se diseña pensando en eso.
 
 | Función | Dónde | Notas |
 |---|---|---|
@@ -19,13 +19,21 @@ Qué es: app de salud y ejercicio (Android, Kotlin + Compose) que **acompaña y 
 | Plan de los próximos días y lista de la compra | `ui/PlanPage.kt`, `think/Planning.kt` | «Enviar» la comparte con casillas `- [ ]` (Cenotes) |
 | Tu semana: solo lo que se hizo | `think/WeekReview.kt`, `ui/ReviewPage.kt` | Sin subidas de peso ni lo que faltó. Se puede compartir |
 | Relaciones entre datos (gimnasio, pasos, sueño, pulso) | `think/Relations.kt` | Últimos 120 días, 10 por lado como mínimo; se calla si puede ser casualidad |
-| Hevy con clave propia (Hevy Pro) | `hevy/` | Solo lee. Clave cifrada y fuera del registro |
+| Hevy con clave propia (Hevy Pro) | `hevy/` | Solo lee. Clave cifrada y fuera del registro. También trae qué músculos trabaja cada ejercicio |
+| Actividad: mes con los días de ejercicio, semanas por zonas de pulso, músculos de las 8 últimas sesiones de gimnasio y lista de todo el ejercicio | `ui/ActivityViews.kt`, `think/Efforts.kt`, `think/Muscles.kt` | Enfocada a la salud: los kilos y las series una a una son cosa de Hevy (decisión de César) |
+| Pulso minuto a minuto y calorías de cada sesión | `HealthConnect.efforts`, `HealthSync.efforts`, `BodyData.efforts` | Leído sesión a sesión, nunca del resumen del día. Las 200 más nuevas en cada lectura hasta tenerlas todas; los 3 últimos días, siempre |
+| Zonas de pulso (suave, moderado, intenso) | `think/Efforts.kt` | Con la edad: máximo 208 − 0,7 × edad; límites en 64 % y 77 %. Sin cumpleaños no hay zonas |
+| Sobre ti: nombre, foto, cumpleaños y altura; saludo en Hoy | `ui/ProfilePage.kt`, `data/Portrait.kt` | Todo opcional. Se ve lo guardado y la caja solo sale al tocar, con «Guardar». La foto es un ajuste más (JPEG pequeño en base64): va en la copia y a los otros dispositivos |
 | Guarda todo lo que lee, para siempre, en `body.json`; Health Connect vacío o una app quitada no borran nada aquí | `data/BodyStore.kt` (`BodyData.with`) | Lo corregido o borrado allí sí cambia, desde el primer dato que esa app aún tenga |
 | Copia automática: 7 últimos días y una al mes del último año; la tarjeta «Guárdalo bien» de Hoy la ofrece hasta que se enciende o se dice «Ahora no» | CeKit `AutoBackup`, `CefitApp.kt`, `ui/TodayTab.kt` | Los datos no se mezclan entre dispositivos: restaurar sustituye |
 | Copia de seguridad, aviso diario, seis diseños, tableta, en/es/de | CeKit y `ui/SettingsScreen.kt` | |
 | Otros dispositivos: uno escribe, los demás son espejo de solo lectura; código QR, cifrado de punta a punta, fotos incluidas | `share/Share.kt`, `share/ShareWorker.kt`, `ui/SharePage.kt`; `Box` de CeKit; servidor en `Ce/sync-worker` | Envía a los 4 s de un cambio, al salir y cada hora. El espejo mira al abrir y cada minuto. Dirección y clave en `local.properties` (`SYNC_URL`, `SYNC_APP_KEY`) |
 
 ## Parece un fallo y no lo es
+- **Una sesión sin pulso o sin calorías**: el reloj no estaba puesto, o su app no las apuntó. En «Tus semanas» sale como «Sin pulso».
+- **Las sesiones antiguas van teniendo pulso poco a poco**: se miran 200 en cada lectura.
+- **La semana empieza en domingo** con el móvil en inglés de Estados Unidos: sigue al idioma y región.
+- **Un número que se escribe se guarda con su botón**: no hay cajas de texto siempre abiertas en Ajustes (César, 25-dic-2026). Lo nuevo sigue esto.
 - **En un dispositivo que enseña no hay botones para apuntar, ni «De dónde llegan tus datos»**: es a propósito, se apunta en el que escribe. El diseño y «Tranquila / Con números» sí son de cada uno.
 - **Una clave de Hevy puesta en un dispositivo que enseña no se usa** mientras enseña: todo llega del que escribe.
 - **Cefit dice menos sueño que Samsung Health**: Samsung suma las siestas (a veces inventadas) al total del día; Cefit solo cuenta la noche.

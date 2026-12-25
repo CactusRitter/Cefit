@@ -29,7 +29,7 @@ public class S extends Activity {
         String me = getPackageName();
         if (me.contains("renpho")) { mine.add(WeightRecord.class); mine.add(BodyFatRecord.class); weights(records, plan); }
         else if (me.contains("hevy")) { mine.add(ExerciseSessionRecord.class); gym(records); }
-        else { mine.add(StepsRecord.class); mine.add(SleepSessionRecord.class); mine.add(HeartRateRecord.class); mine.add(ExerciseSessionRecord.class); watch(records); }
+        else { mine.add(StepsRecord.class); mine.add(SleepSessionRecord.class); mine.add(HeartRateRecord.class); mine.add(ExerciseSessionRecord.class); mine.add(TotalCaloriesBurnedRecord.class); watch(records); }
         clean(mine, 0, records);
     }
 
@@ -111,11 +111,22 @@ public class S extends Activity {
             }
             DayOfWeek w = day.getDayOfWeek();
             Instant walk = i == 0 ? Instant.now().minusSeconds(3 * 3600) : at(day, 17, 0);
-            if (i == 0 || random.nextInt(3) == 0) out.add(new ExerciseSessionRecord.Builder(meta, walk, walk.plusSeconds(60 * (20 + random.nextInt(30))), ExerciseSessionType.EXERCISE_SESSION_TYPE_WALKING).build());
+            if (i == 0 || random.nextInt(3) == 0) { Instant z = walk.plusSeconds(60 * (20 + random.nextInt(30))); out.add(new ExerciseSessionRecord.Builder(meta, walk, z, ExerciseSessionType.EXERCISE_SESSION_TYPE_WALKING).build()); effort(out, walk, z, 105, 4.5); }
             // The watch writes the gym too: Cefit must not count it twice.
+            if (w == DayOfWeek.MONDAY && i > 0) effort(out, at(day, 18, 14), at(day, 19, 5), 122, 7);
+            if (w == DayOfWeek.SATURDAY && i > 0) effort(out, at(day, 21, 0), at(day, 22, 50), 128, 6);
             if (w == DayOfWeek.MONDAY && i > 0) out.add(new ExerciseSessionRecord.Builder(meta, at(day, 18, 14), at(day, 19, 5), ExerciseSessionType.EXERCISE_SESSION_TYPE_STRENGTH_TRAINING).build());
             if (w == DayOfWeek.SATURDAY && i > 0) out.add(new ExerciseSessionRecord.Builder(meta, at(day, 21, 0), at(day, 22, 50), ExerciseSessionType.EXERCISE_SESSION_TYPE_DANCING).build());
         }
+    }
+
+    /** What a watch sees in an exercise: a beat every fifteen seconds, up and down as with sets, and the calories. */
+    void effort(List<Record> out, Instant a, Instant z, int middle, double perMinute) {
+        List<HeartRateRecord.HeartRateSample> samples = new ArrayList<>();
+        long all = Duration.between(a, z).getSeconds();
+        for (long s = 0; s < all; s += 15) samples.add(new HeartRateRecord.HeartRateSample((long) (middle - 25 * Math.exp(-s / 240.0) + 18 * Math.sin(s / 95.0) + random.nextInt(8)), a.plusSeconds(s)));
+        out.add(new HeartRateRecord.Builder(meta, a, z, samples).build());
+        out.add(new TotalCaloriesBurnedRecord.Builder(meta, a, z, Energy.fromCalories(perMinute * all / 60 * 1000)).build());
     }
 
     void sleep(List<Record> out, Instant a, Instant z) {

@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 enum class Version { CALM, NUMBERS }
 
 /** What the calm version may show besides what it always does (Settings → What you want to see). */
-enum class See { WEIGHT_WAY, WEIGHT_NUMBER, PLATE_TAGS, KCAL, PROTEIN }
+enum class See { WEIGHT_WAY, WEIGHT_NUMBER, PLATE_TAGS, KCAL, PROTEIN, EXERCISE_KCAL }
 
 data class AppSettings(
     override val accent: Accent = Accent.INDIGO,
@@ -33,7 +33,12 @@ data class AppSettings(
     val checkUpdates: Boolean = true,
     val settingsDock: Int = 0,
     val version: Version = Version.CALM,
-    val see: Set<See> = setOf(See.WEIGHT_WAY, See.PLATE_TAGS),
+    val see: Set<See> = setOf(See.WEIGHT_WAY, See.PLATE_TAGS, See.EXERCISE_KCAL),
+    /** Who this Cefit belongs to: all of it only if they want to say it. */
+    val name: String? = null,
+    val born: LocalDate? = null,
+    /** A small square JPEG in base64 (see [portrait]). */
+    val portrait: String? = null,
     /** A weight chosen by the person, only shown if they switched it on. */
     val goalOn: Boolean = false,
     val goalKg: Float? = null,
@@ -83,6 +88,7 @@ class SettingsRepository(context: Context) {
             c.accent, c.customHue, c.themeMode, c.themeStyle, c.skin, c.depth3d, c.transparency, c.checkUpdates, c.settingsDock,
             version = enumOr(prefs.getString(VERSION, null), first.version),
             see = See.entries.filter { prefs.getBoolean(SEE + it.name, it in first.see) }.toSet(),
+            name = prefs.getString(NAME, null)?.ifBlank { null }, born = day(BORN), portrait = prefs.getString(PORTRAIT, null)?.ifEmpty { null },
             goalOn = prefs.getBoolean(GOAL_ON, false),
             goalKg = prefs.getFloat(GOAL_KG, 0f).takeIf { it > 0 },
             dayKcal = number(DAY_KCAL), dayProtein = number(DAY_PROTEIN), weekGym = number(WEEK_GYM),
@@ -122,6 +128,9 @@ class SettingsRepository(context: Context) {
     fun setReminder(on: Boolean, at: Int = _state.value.reminderAt) = save { putBoolean(REMINDER, on); putInt(REMINDER_AT, at) }
     fun rest(day: LocalDate?) = save { putString(REST_DAY, day?.toString()) }
     fun restWeight(until: LocalDate?) = save { putString(WEIGHT_RESTS, until?.toString()) }
+    fun setName(value: String) = save { putString(NAME, value.trim().ifEmpty { null }) }
+    fun setBorn(day: LocalDate?) = save { putString(BORN, day?.toString()) }
+    fun setPortrait(photo: String?) = save { putString(PORTRAIT, photo) }
     fun setHeight(cm: Int?) = save { putInt(HEIGHT, cm ?: 0) }
     fun setIdea(index: Int, day: LocalDate) = save { putInt(IDEA, index); putString(IDEA_DAY, day.toString()) }
     fun setSource(what: Source, app: String?) = save { putString(SOURCE + what.name, app) }
@@ -152,6 +161,9 @@ class SettingsRepository(context: Context) {
     private companion object {
         const val VERSION = "version"
         const val SEE = "see_"
+        const val NAME = "person_name"
+        const val BORN = "birthday"
+        const val PORTRAIT = "portrait"
         const val GOAL_ON = "goal_on"
         const val GOAL_KG = "goal_kg"
         const val DAY_KCAL = "day_kcal"
@@ -167,6 +179,6 @@ class SettingsRepository(context: Context) {
         const val SOURCE = "source_"
         const val WELCOMED = "welcomed"
         const val BACKUP_LATER = "backup_later"
-        val sharedKeys = setOf(GOAL_ON, GOAL_KG, DAY_KCAL, DAY_PROTEIN, WEEK_GYM, REST_DAY, WEIGHT_RESTS, HEIGHT, IDEA, IDEA_DAY)
+        val sharedKeys = setOf(NAME, BORN, PORTRAIT, GOAL_ON, GOAL_KG, DAY_KCAL, DAY_PROTEIN, WEEK_GYM, REST_DAY, WEIGHT_RESTS, HEIGHT, IDEA, IDEA_DAY)
     }
 }

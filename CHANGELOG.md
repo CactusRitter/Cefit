@@ -1,6 +1,10 @@
 # Cambios de Cefit
 
 ## Sin publicar
+- **Actividad (25-dic-2026).** La pestaña Gimnasio pasa a ser Actividad, con todo el ejercicio y mirando a la salud: el mes con los días marcados, las semanas por zonas de pulso, los músculos trabajados y, en cada sesión, pulso minuto a minuto, calorías y músculos. Fuera la gráfica de kilos: eso ya lo hace Hevy.
+- Permiso nuevo en Health Connect: calorías (activas y totales). Hay que aceptarlo en Ajustes → De dónde llegan tus datos → Permitir más.
+- **Sobre ti.** Nombre, foto, cumpleaños y altura en su propia página, con lo guardado a la vista y «Guardar» al cambiarlo. Hoy saluda por el nombre.
+- «De dónde llegan tus datos» ya solo trata de eso; la clave de Hevy se pide al tocar «Conectar», y dos contadores con el mismo nombre se distinguen por su último día.
 
 ## 1.0.0 — 2026-12-24
 - **Primera parte (24-dic-2026).** Hoy, Comida, Recetas, Gimnasio y Cuerpo, con dos versiones: Tranquila (de serie) y Con números, mismos datos.

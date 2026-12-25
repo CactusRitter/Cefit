@@ -15,12 +15,14 @@ import androidx.annotation.RequiresApi
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.HealthConnectFeatures
 import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BodyFatRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.request.AggregateGroupByPeriodRequest
 import androidx.health.connect.client.request.AggregateRequest
@@ -28,12 +30,15 @@ import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import com.ce.kit.log.AppLog
 import com.cefit.app.data.DayPulse
+import com.cefit.app.data.Effort
 import com.cefit.app.data.Fresh
 import com.cefit.app.data.Kind
 import com.cefit.app.data.Sleep
 import com.cefit.app.data.WeighIn
 import com.cefit.app.data.Workout
 import com.cefit.app.files.Hevy
+import com.cefit.app.think.Burn
+import com.cefit.app.think.Efforts
 import com.cefit.app.think.Night
 import java.time.Duration
 import java.time.Instant
@@ -63,7 +68,7 @@ class HealthConnect(private val context: Context) {
 
     private val client by lazy { HealthConnectClient.getOrCreate(context) }
 
-    /** What is asked for: the six kinds of data and, where this phone has it, what is older than 30 days. */
+    /** What is asked for: the kinds of data and, where this phone has it, what is older than 30 days. */
     fun wanted(): Set<String> = kinds + setOfNotNull(HISTORY.takeIf { hasHistory() })
 
     /** To read with Cefit closed, for the device that sends to the others. Null where Android does not have it. */
@@ -128,6 +133,36 @@ class HealthConnect(private val context: Context) {
                 break
             }
             if (average != null) found[night.day] = average.toInt()
+        }
+        return found
+    }
+
+    /**
+     * Pulse and calories of [sessions], one by one and beat by beat: the totals of a day mix the exercise with everything else.
+     * Stops at the first that fails (Health Connect only answers so many questions in a while); the next reading goes on from there.
+     */
+    suspend fun efforts(sessions: List<Workout>): Map<Long, Effort> {
+        val allowed = granted()
+        fun may(type: KClass<out Record>) = HealthPermission.getReadPermission(type) in allowed
+        val found = linkedMapOf<Long, Effort>()
+        for (w in sessions) {
+            val from = Instant.ofEpochMilli(w.start); val to = Instant.ofEpochMilli(w.end)
+            try {
+                val beats = if (!may(HeartRateRecord::class)) emptyList()
+                else all(HeartRateRecord::class, from, to).flatMap { r -> r.samples.map { it.time.toEpochMilli() to it.beatsPerMinute.toInt() } }.filter { it.first in w.start until w.end }
+                val burns = buildList {
+                    if (may(ActiveCaloriesBurnedRecord::class)) all(ActiveCaloriesBurnedRecord::class, from, to).forEach { add(Burn(it.startTime.toEpochMilli(), it.endTime.toEpochMilli(), it.energy.inKilocalories, it.metadata.dataOrigin.packageName, true)) }
+                    if (may(TotalCaloriesBurnedRecord::class)) all(TotalCaloriesBurnedRecord::class, from, to).forEach { add(Burn(it.startTime.toEpochMilli(), it.endTime.toEpochMilli(), it.energy.inKilocalories, it.metadata.dataOrigin.packageName, false)) }
+                }
+                val pulse = Efforts.minutes(w.start, w.end, beats)
+                val kcal = Efforts.kcal(w.start, w.end, burns)
+                found[w.start] = if (pulse.all { it == 0 }) Effort(kcal = kcal) else Effort(pulse, beats.maxOf { it.second }, kcal)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                AppLog.e("health", "a session could not be read", e)
+                break
+            }
         }
         return found
     }
@@ -258,6 +293,7 @@ class HealthConnect(private val context: Context) {
         const val HISTORY = HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY
         val kinds: Set<String> = listOf(
             WeightRecord::class, BodyFatRecord::class, StepsRecord::class, SleepSessionRecord::class, HeartRateRecord::class, ExerciseSessionRecord::class,
+            ActiveCaloriesBurnedRecord::class, TotalCaloriesBurnedRecord::class,
         ).map { HealthPermission.getReadPermission(it) }.toSet()
 
         internal fun kind(type: Int): Kind = when (type) {

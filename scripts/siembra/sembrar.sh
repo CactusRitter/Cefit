@@ -10,7 +10,7 @@ for P in com.sec.android.app.shealth com.renpho.health com.hevy; do
   "$BT/aapt2.exe" link -I "$PL/android.jar" --manifest out/AndroidManifest.xml -o out/p.apk 2>&1 | head -4
   "$JB/jar" uf out/p.apk -C out classes.dex; "$BT/zipalign.exe" -f 4 out/p.apk "out/$P.apk"; "$JB/java" -jar "$BT/lib/apksigner.jar" sign --ks k.jks --ks-pass pass:probando "out/$P.apk" 2>/dev/null
   $ADB install -r "out/$P.apk" 2>&1 | tail -1
-  for W in WEIGHT BODY_FAT STEPS SLEEP HEART_RATE EXERCISE; do $ADB shell pm grant $P android.permission.health.WRITE_$W < /dev/null; done
+  for W in WEIGHT BODY_FAT STEPS SLEEP HEART_RATE EXERCISE TOTAL_CALORIES_BURNED; do $ADB shell pm grant $P android.permission.health.WRITE_$W < /dev/null; done
   $ADB logcat -c; $ADB shell am start -n "$P/com.ce.siembra.S" --es plan "$PLAN" < /dev/null > /dev/null
   for i in $(seq 30); do sleep 1; R=$($ADB logcat -d -s SIEMBRA < /dev/null | grep -E "listo|solo en|Exception" | tail -1); [ -n "$R" ] && break; done; echo "$P: ${R:-sin respuesta}"
 done

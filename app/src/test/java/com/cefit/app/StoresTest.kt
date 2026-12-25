@@ -7,6 +7,7 @@ import com.cefit.app.data.Backup
 import com.cefit.app.data.BodyStore
 import com.cefit.app.data.Brought
 import com.cefit.app.data.DayPulse
+import com.cefit.app.data.Effort
 import com.cefit.app.data.Exercise
 import com.cefit.app.data.From
 import com.cefit.app.data.Kind
@@ -22,8 +23,10 @@ import com.cefit.app.data.Version
 import com.cefit.app.data.Waist
 import com.cefit.app.data.WeighIn
 import com.cefit.app.data.Workout
+import com.cefit.app.think.Muscle
 import com.cefit.app.think.Part
 import com.cefit.app.think.ScaleFit
+import com.cefit.app.think.Works
 import java.io.File
 import java.time.LocalDate
 import java.util.zip.ZipEntry
@@ -59,6 +62,7 @@ class StoresTest {
                 workouts = listOf(Workout(1, 2, Kind.GYM, "Legs", listOf(Exercise("Squat", listOf(SetDone(50.0, 10, warmUp = true), SetDone(seconds = 45), SetDone(meters = 2500.0)))), From.HEVY, "abc-1"), Workout(5, 6, Kind.WALK, null, emptyList(), "watch")),
                 steps = mapOf("watch" to mapOf(day to 5000)), pulse = mapOf(day to DayPulse(50, 70, 120)), nightPulse = mapOf(day to 54),
                 waists = listOf(Waist(day, 90.5)), fit = ScaleFit(mapOf(Part.WATER to listOf(1.0, 2.0, 3.0))),
+                efforts = mapOf(1L to Effort(listOf(90, 0, 120), 131, 250), 5L to Effort()), muscles = mapOf("Squat" to Works(Muscle.LEGS, setOf(Muscle.GLUTES)), "Treadmill" to Works(null)),
             )
         }
         app.meals.photo("a.jpg").writeText("picture")
@@ -66,6 +70,7 @@ class StoresTest {
         app.recipes.change { listOf(Recipe("r", "Soup", Look.SOUP, 30, 4, "water\nsalt", "Boil", setOf(Tag.VEG), 300, 12, quick = true, left = 2, toTry = true, link = "https://example.org/soup", made = listOf(day), note = "Better the next day")) }
         app.plan.change { Plan(mapOf(day to "r"), listOf(ShopItem("s", "2 leeks", true)), setOf("r")) }
         app.settings.setVersion(Version.NUMBERS); app.settings.setGoal(true, 72.5f); app.settings.setDayKcal(2000)
+        app.settings.setName(" Alex "); app.settings.setBorn(LocalDate.of(1990, 5, 2)); app.settings.setPortrait("AAAA")
     }
 
     @Test fun aBackupBringsEverythingBack() = runBlocking {
@@ -77,10 +82,21 @@ class StoresTest {
         assertEquals(all, app.backup.inspect(file))
         app.body.change { com.cefit.app.data.BodyData() }; app.meals.change { emptyList() }; app.recipes.change { emptyList() }; app.plan.change { Plan() }
         app.meals.photo("a.jpg").delete(); app.settings.setVersion(Version.CALM); app.settings.setGoal(false)
+        app.settings.setName(""); app.settings.setBorn(null); app.settings.setPortrait(null)
+        assertNull(app.settings.state.value.name)
         val result = app.backup.import(file, all)
         assertEquals(Backup.Result(true, 2, 1, true, true), result)
         assertEquals(body, app.body.state.value); assertEquals(meals, app.meals.state.value); assertEquals(recipes, app.recipes.state.value); assertEquals(plan, app.plan.state.value); assertEquals(settings, app.settings.state.value)
         assertEquals("picture", app.meals.photo("a.jpg").readText())
+    }
+
+    /** Health Connect emptied, or a watch that no longer has that day: what was already known of a session stays. */
+    @Test fun aSessionIsNotForgotten() {
+        fill()
+        app.body.efforts(mapOf(1L to Effort(), 5L to Effort(listOf(100), 100)))
+        assertEquals(mapOf(1L to Effort(listOf(90, 0, 120), 131, 250), 5L to Effort(listOf(100), 100)), app.body.state.value.efforts)
+        app.body.efforts(mapOf(1L to Effort(listOf(95, 100, 121), 140)))
+        assertEquals(Effort(listOf(95, 100, 121), 140, 250), app.body.state.value.efforts[1L])
     }
 
     /** A recipe book made elsewhere: it comes in and touches nothing else. */

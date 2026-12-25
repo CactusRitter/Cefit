@@ -37,7 +37,7 @@ class WordsTest {
         "values-es" to listOf(
             "te falta", "faltan", "te queda(n)? por", "deberías", "tienes que", "debes", "fracas", "racha", "te has pasado", "por debajo", "por encima", "demasiad", "insuficiente",
             "\\bcasi\\b(?! en el mismo peso)", "\\bjusto\\b", "solo es agua", "no cuenta", "lo difícil", "lo fácil", "esfuérzate", "ánimo", "quemar", "quemad", "trampa", "culpa",
-            "sobrepeso", "obes", "dieta", "déficit", "\\balto\\b", "\\bbajo\\b", "cumpl", "conseguir(?! health)", "objetivo", "aún no", "todavía no",
+            "sobrepeso", "obes", "dieta", "déficit", "\\balto\\b", "\\bbajo\\b", "cumpl(?!eaños)", "conseguir(?! health)", "objetivo", "aún no", "todavía no",
         ),
         "values-de" to listOf(
             "fehl(t|en) (dir )?noch", "dir fehl", "noch \\d", "du sollt", "du musst", "gescheitert", "versag", "serie", "zu viel", "zu wenig", "\\bfast geschafft", "nicht genug",

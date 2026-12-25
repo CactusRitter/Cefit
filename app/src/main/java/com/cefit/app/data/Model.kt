@@ -44,6 +44,14 @@ data class DayPulse(val low: Int, val average: Int, val high: Int)
 
 data class Waist(val day: LocalDate, val cm: Double)
 
+/**
+ * What the body did in a session: the average pulse of each of its minutes (0 where the watch saw nothing), the highest beat
+ * and the calories an app gave it. All empty when there is nothing, so that it is not looked for again and again.
+ */
+data class Effort(val pulse: List<Int> = emptyList(), val top: Int = 0, val kcal: Int? = null) {
+    val average: Int? get() = pulse.filter { it > 0 }.takeIf { it.isNotEmpty() }?.average()?.let { Math.round(it).toInt() }
+}
+
 /** What a plate had, in words. Nothing here is good or bad. */
 enum class Tag { PROTEIN, VEG, CARB, SWEET, FULL }
 
