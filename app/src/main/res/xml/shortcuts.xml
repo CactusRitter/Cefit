@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press menu of the app icon. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_eat"
+        android:shortcutId="eat"
+        android:shortcutLongLabel="@string/shortcut_eat"
+        android:shortcutShortLabel="@string/shortcut_eat">
+        <intent
+            android:action="com.cefit.app.EAT"
+            android:targetClass="com.cefit.app.MainActivity"
+            android:targetPackage="com.cefit.app" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_plan"
+        android:shortcutId="plan"
+        android:shortcutLongLabel="@string/plan_title"
+        android:shortcutShortLabel="@string/plan_title">
+        <intent
+            android:action="com.cefit.app.PLAN"
+            android:targetClass="com.cefit.app.MainActivity"
+            android:targetPackage="com.cefit.app" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_activity"
+        android:shortcutId="activity"
+        android:shortcutLongLabel="@string/tab_activity"
+        android:shortcutShortLabel="@string/tab_activity">
+        <intent
+            android:action="com.cefit.app.ACTIVITY"
+            android:targetClass="com.cefit.app.MainActivity"
+            android:targetPackage="com.cefit.app" />
+    </shortcut>
+</shortcuts>

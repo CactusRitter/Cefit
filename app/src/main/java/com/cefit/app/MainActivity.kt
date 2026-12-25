@@ -2,7 +2,14 @@ package com.cefit.app
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import android.content.Context
+import android.os.Build
+import android.view.WindowManager
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.fragment.app.FragmentActivity
+import com.ce.kit.security.Unlock
+import com.cefit.app.ui.LockedPage
+import com.cefit.app.ui.Tab
 import androidx.activity.compose.setContent
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -34,7 +41,7 @@ import com.cefit.app.ui.SettingsRoute
 import com.cefit.app.ui.SettingsScreen
 import kotlinx.coroutines.launch
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
     /** What was asked for from outside: a notice that was tapped, a recipe that was shared. */
     private var asked by mutableStateOf<Asked?>(null)
     /** Android asks why Cefit wants health data: the page that says it. */
@@ -50,8 +57,23 @@ class MainActivity : ComponentActivity() {
             CeSystemBars(settings)
             // Once or twice a day (Updates skips earlier asks by itself): is there a newer Cefit on GitHub?
             LaunchedEffect(settings.checkUpdates) { if (settings.checkUpdates) runCatching { CeKit.updates.check() } }
-            CeTheme(settings) { Screens(app, settings) }
+            LaunchedEffect(settings.lock) { hideFromRecents(settings.lock) }
+            val open by app.lock.open.collectAsStateWithLifecycle()
+            val kept = rememberSaveableStateHolder()
+            CeTheme(settings) {
+                // Without a lock on the phone (taken away later, or a backup brought here) nobody could open it.
+                if (settings.lock && !open && Unlock.available(this)) LockedPage(settings, ::unlock)
+                else kept.SaveableStateProvider("screens") { Screens(app, settings) }
+            }
         }
+    }
+
+    private fun unlock() = Unlock.ask(this, getString(R.string.lock_ask), getString(R.string.lock_ask_body)) { (application as CefitApp).lock.opened() }
+
+    /** The picture of the recent apps shows nothing. Screenshots are still the person's business where Android tells them apart (13 on). */
+    private fun hideFromRecents(hide: Boolean) {
+        if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!hide)
+        else if (hide) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
 
     @Composable
@@ -90,7 +112,9 @@ class MainActivity : ComponentActivity() {
     private fun read(intent: Intent?) {
         // Opened again from the recent apps, maybe days later: Android repeats the intent, nobody tapped the notice.
         if (intent == null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
-        if (intent.getBooleanExtra(LOG, false)) asked = Asked.Log
+        if (intent.getBooleanExtra(LOG, false) || intent.action == EAT) asked = Asked.Log
+        if (intent.action == PLAN) asked = Asked.Page("plan")
+        if (intent.action == ACTIVITY) asked = Asked.Go(Tab.ACTIVITY)
         intent.getStringExtra(COOK)?.let { asked = Asked.Cook(it) }
         if (intent.action == Intent.ACTION_SEND) intent.getStringExtra(Intent.EXTRA_TEXT)?.let { (application as CefitApp).incoming.bring(it); asked = Asked.Arrival }
         if (intent.action == Intent.ACTION_VIEW_PERMISSION_USAGE || intent.action == RATIONALE) reasonAsked = true
@@ -99,6 +123,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         val app = application as CefitApp
+        app.lock.back()
         app.dayChanged()
         app.scope.launch { app.refresh() }
     }
@@ -106,12 +131,18 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         val app = application as CefitApp
+        app.lock.left()
         if (app.share.state.value.role == Role.WRITES) ShareWorker.soon(app)
     }
 
     companion object {
         const val LOG = "log"
         const val COOK = "cook"
+        /** What the menu of the icon asks for (res/xml/shortcuts.xml), and the "+" of the widget. */
+        const val EAT = "com.cefit.app.EAT"
+        const val PLAN = "com.cefit.app.PLAN"
+        const val ACTIVITY = "com.cefit.app.ACTIVITY"
+        fun shortcut(context: Context, action: String): Intent = Intent(context, MainActivity::class.java).setAction(action)
         private const val RATIONALE = "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"
     }
 }

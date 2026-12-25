@@ -50,6 +50,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <!-- A recipe shared from the browser. -->
             <intent-filter android:label="@string/share_recipe">
                 <action android:name="android.intent.action.SEND" />
@@ -75,6 +76,15 @@
         </activity-alias>
 
         <receiver android:name=".notify.CookTimerReceiver" android:exported="false" />
+        <receiver
+            android:name=".widget.TodayWidgetReceiver"
+            android:exported="false"
+            android:label="@string/tab_today">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today_info" />
+        </receiver>
 
         <!-- They come with the kit's sign-in module, of which Cefit only uses the encrypted store. -->
         <activity android:name="net.openid.appauth.AuthorizationManagementActivity" tools:node="remove" />

@@ -112,6 +112,8 @@ sealed interface Asked {
     data object Log : Asked
     data class Cook(val recipe: String) : Asked
     data object Arrival : Asked
+    data class Page(val name: String) : Asked
+    data class Go(val tab: Tab) : Asked
 }
 
 /** What the screens show right now, for a sheet that stays open while something changes under it. */
@@ -139,6 +141,8 @@ fun MainScreen(c: Now, asked: Asked?, onAnswered: () -> Unit, onSettings: (Strin
             Asked.Log -> if (!c.reads) nav.sheet { close -> LogSheet(close) }
             // Already cooking it, the notice only brings Cefit to the front.
             is Asked.Cook -> if (pages.value.none { it.startsWith("cook:${asked.recipe}") }) nav.open("cook:${asked.recipe}")
+            is Asked.Page -> nav.open(asked.name)
+            is Asked.Go -> nav.go(asked.tab)
             Asked.Arrival -> if (!c.reads) nav.open("web") else nav.settings(SettingsRoute.SHARE)
             null -> return@LaunchedEffect
         }

@@ -650,4 +650,16 @@
     <string name="session_kcal_own">No app gave calories that fit this session, so Cefit works them out from the kind of exercise, the time and your weight.</string>
     <string name="relation_lively_sleep_more">After a day with a lively heart you sleep %1$d min more</string>
     <string name="relation_lively_sleep_same">With a lively heart by day or without it, you sleep the same</string>
+    <string name="lock_title">Lock Cefit</string>
+    <string name="lock_body">Asks for your fingerprint or the lock of this device to open it</string>
+    <string name="lock_none">First set a screen lock on this device</string>
+    <string name="lock_ask">Your Cefit</string>
+    <string name="lock_ask_body">Only you can look at it</string>
+    <string name="lock_open">Unlock</string>
+    <string name="lock_section">Privacy</string>
+    <string name="shortcut_eat">Note a meal</string>
+    <string name="widget_description">What you already have today</string>
+    <string name="widget_quiet">Tap to open Cefit</string>
+    <string name="widget_locked">Cefit is locked</string>
+    <string name="session_kcal_usual">No app gave calories that fit this session, so Cefit works them out from your other sessions like it, the time and your weight.</string>
 </resources>

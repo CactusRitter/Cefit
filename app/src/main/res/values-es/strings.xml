@@ -6,7 +6,7 @@
     <string name="tab_recipes">Recetas</string>
     <string name="gym">Gimnasio</string>
     <string name="tab_body">Cuerpo</string>
-    <string name="back">Volver</string>
+    <string name="back">Atrás</string>
     <string name="menu_open">Abrir menú</string>
     <string name="settings">Ajustes</string>
     <string name="save">Guardar</string>
@@ -674,4 +674,16 @@
     <string name="session_kcal_own">Ninguna app dio unas calorías que encajen con esta sesión, así que Cefit las calcula con el tipo de ejercicio, el tiempo y tu peso.</string>
     <string name="relation_lively_sleep_more">Tras un día con el corazón animado duermes %1$d min más</string>
     <string name="relation_lively_sleep_same">Con el corazón animado de día o sin ello, duermes lo mismo</string>
+    <string name="lock_title">Bloquear Cefit</string>
+    <string name="lock_body">Pide tu huella o el bloqueo de este dispositivo para abrirla</string>
+    <string name="lock_none">Pon antes un bloqueo de pantalla en este dispositivo</string>
+    <string name="lock_ask">Tu Cefit</string>
+    <string name="lock_ask_body">Solo tú puedes verla</string>
+    <string name="lock_open">Desbloquear</string>
+    <string name="lock_section">Privacidad</string>
+    <string name="shortcut_eat">Apuntar comida</string>
+    <string name="widget_description">Lo que ya tienes hoy</string>
+    <string name="widget_quiet">Toca para abrir Cefit</string>
+    <string name="widget_locked">Cefit está bloqueada</string>
+    <string name="session_kcal_usual">Ninguna app dio unas calorías que encajen con esta sesión, así que Cefit las calcula con tus otras sesiones parecidas, el tiempo y tu peso.</string>
 </resources>

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
@@ -34,6 +35,7 @@ import com.ce.kit.ui.glass.glass
 import com.ce.kit.ui.update.UpdateBanner
 import com.cefit.app.R
 import com.cefit.app.data.Kind
+import com.cefit.app.data.Meal
 import com.cefit.app.data.See
 import com.cefit.app.data.Version
 import com.cefit.app.data.Workout
@@ -135,17 +137,23 @@ private fun KeepSafe(c: Now, nav: Nav) = WelcomeCard(
 
 /** What was eaten today, in numbers. The amount of the day is only there if the person wrote one. */
 @Composable
-private fun FoodNumbers(c: Now, nav: Nav, say: Say) = GlassCard {
+private fun FoodNumbers(c: Now, nav: Nav, say: Say) {
     val today = c.meals.filter { it.at.day() == c.today }
+    // Nothing noted is not "0 kcal": then there is only the way to note it.
+    if (today.isNotEmpty() || !c.reads) GlassCard { FoodAmounts(today, c, nav, say) }
+}
+
+@Composable
+private fun FoodAmounts(today: List<Meal>, c: Now, nav: Nav, say: Say) {
     val kcal = today.sumOf { it.kcal ?: 0 }
     val protein = today.sumOf { it.protein ?: 0 }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.tab_food), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
         if (!c.reads) TextAction(stringResource(R.string.log_add), { nav.sheet { close -> LogSheet(close) } })
     }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Amount(kcal, c.settings.dayKcal, { stringResource(R.string.kcal, say.whole(it)) }) { stringResource(R.string.kcal_of, say.whole(kcal), say.whole(it)) }
-        Amount(protein, c.settings.dayProtein, { stringResource(R.string.protein_grams, say.whole(it)) }) { stringResource(R.string.protein_of, say.whole(protein), say.whole(it)) }
+    if (today.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (today.any { it.kcal != null }) Amount(kcal, c.settings.dayKcal, { stringResource(R.string.kcal, say.whole(it)) }) { stringResource(R.string.kcal_of, say.whole(kcal), say.whole(it)) }
+        if (today.any { it.protein != null }) Amount(protein, c.settings.dayProtein, { stringResource(R.string.protein_grams, say.whole(it)) }) { stringResource(R.string.protein_of, say.whole(protein), say.whole(it)) }
         if (today.any { it.kcal == null }) Text(stringResource(R.string.kcal_only_known), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -162,10 +170,10 @@ private fun Amounts(c: Now, nav: Nav, say: Say) = Column(verticalArrangement = A
     val gym = c.body.gym.count { it.start.day() >= weekStart(c.today, say) }
     val night = c.body.nights.lastOrNull()?.takeIf { it.day == c.today }
     val steps = c.body.steps[c.today]
-    Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-        Stat(c.settings.weekGym?.let { stringResource(R.string.count_of, gym, it) } ?: say.whole(gym), stringResource(R.string.gym_this_week), Modifier.weight(1f), GymIcon) { nav.go(Tab.ACTIVITY) }
-        if (night != null) Stat(say.length(night.asleep), stringResource(R.string.night_last), Modifier.weight(1f), MoonIcon) { nav.open("sleep") }
-        else if (steps != null) Stat(say.whole(steps), stringResource(R.string.steps_today), Modifier.weight(1f), MoveIcon)
+    StatRow {
+        Stat(c.settings.weekGym?.let { stringResource(R.string.count_of, gym, it) } ?: say.whole(gym), stringResource(R.string.gym_this_week), Modifier.weight(1f).fillMaxHeight(), GymIcon) { nav.go(Tab.ACTIVITY) }
+        if (night != null) Stat(say.length(night.asleep), stringResource(R.string.night_last), Modifier.weight(1f).fillMaxHeight(), MoonIcon) { nav.open("sleep") }
+        else if (steps != null) Stat(say.whole(steps), stringResource(R.string.steps_today), Modifier.weight(1f).fillMaxHeight(), MoveIcon)
     }
     if (night != null && steps != null) Stat(say.whole(steps), stringResource(R.string.steps_today), icon = MoveIcon)
 }
@@ -176,7 +184,10 @@ private class Done(val title: String, val below: String?, val icon: ImageVector?
 fun kindIcon(kind: Kind): ImageVector = if (kind == Kind.GYM) GymIcon else MoveIcon
 
 @Composable
-fun kindDone(kind: Kind, length: String): String = stringResource(when (kind) {
+fun kindDone(kind: Kind, length: String): String = stringResource(kindName(kind), length)
+
+/** "A walk, 30 min": the words of each kind of exercise, which take how long it was. */
+fun kindName(kind: Kind): Int = when (kind) {
     Kind.GYM -> R.string.done_gym
     Kind.WALK -> R.string.done_walk
     Kind.RUN -> R.string.done_run
@@ -186,7 +197,7 @@ fun kindDone(kind: Kind, length: String): String = stringResource(when (kind) {
     Kind.HIKE -> R.string.done_hike
     Kind.STRETCH -> R.string.done_stretch
     Kind.SPORT -> R.string.done_sport
-}, length)
+}
 
 /** "Today you already have": only what happened. With nothing yet, there is no such part. */
 @Composable

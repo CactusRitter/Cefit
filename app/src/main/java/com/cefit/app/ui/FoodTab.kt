@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -93,9 +94,9 @@ fun FoodTab(c: Now, nav: Nav, top: Dp, week: MutableState<Int>) {
         val protein = meals.count { Tag.PROTEIN in it.tags }
         val veg = meals.count { Tag.VEG in it.tags }
         if (c.settings.shows(See.PLATE_TAGS) && protein + veg > 0) card("tags") {
-            Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-                if (protein > 0) Stat(pluralStringResource(R.plurals.meals_count, protein, protein), stringResource(R.string.with_protein), Modifier.weight(1f))
-                if (veg > 0) Stat(pluralStringResource(R.plurals.meals_count, veg, veg), stringResource(R.string.with_veg), Modifier.weight(1f))
+            StatRow {
+                if (protein > 0) Stat(pluralStringResource(R.plurals.meals_count, protein, protein), stringResource(R.string.with_protein), Modifier.weight(1f).fillMaxHeight())
+                if (veg > 0) Stat(pluralStringResource(R.plurals.meals_count, veg, veg), stringResource(R.string.with_veg), Modifier.weight(1f).fillMaxHeight())
             }
         }
         if (days.isNotEmpty()) card("calm") { Tip(HeartIcon, stringResource(R.string.food_calm)) }

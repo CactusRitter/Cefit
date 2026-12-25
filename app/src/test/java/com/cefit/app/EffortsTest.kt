@@ -56,13 +56,17 @@ class EffortsTest {
     @Test fun whatIsSpentLyingDownIsNotAnExercise() {
         fun gym(minutes: Int, kind: Kind = Kind.GYM) = Workout(0, minutes * minute, kind, null, emptyList(), "h")
         // A hundred minutes of weights, 80 kg and 125 kcal: that is the body at rest.
-        assertEquals(Spent(465, true), Efforts.spent(gym(100), Effort(List(100) { 122 }, 145, 125), 80.0, 40))
+        assertEquals(Spent(665, true), Efforts.spent(gym(100), Effort(List(100) { 122 }, 145, 125), 80.0, 40))
         assertEquals("what can be is believed", Spent(430, false), Efforts.spent(gym(100), Effort(kcal = 430), 80.0, 40))
         assertEquals("nor can it be a whole day", Spent(280, true), Efforts.spent(gym(60), Effort(kcal = 2400), 80.0, 40))
         assertEquals("vigorous minutes count as more", Spent(380, true), Efforts.spent(gym(60), Effort(List(60) { if (it < 30) 160 else 110 }, 160), 80.0, 40))
         assertEquals(Spent(50, true), Efforts.spent(gym(11, Kind.WALK), null, 80.0, null))
         assertNull("without a weight nothing is made up", Efforts.spent(gym(60), Effort(kcal = 60), null, 40))
         assertEquals(Spent(300, false), Efforts.spent(gym(60), Effort(kcal = 300), null, 40))
+        assertEquals("as in the other sessions", Spent(800, true, true), Efforts.spent(gym(100), Effort(kcal = 125), 80.0, 40, 6.0))
+        val mine = listOf(480, 500, 90, 440, 520).mapIndexed { i, kcal -> gym(60).copy(start = i * 86_400_000L, end = i * 86_400_000L + 60 * minute) to Effort(kcal = kcal) }.toMap()
+        assertEquals("the one at rest teaches nothing", mapOf(Kind.GYM to 500 / 80.0), Efforts.usual(mine.keys.toList(), mine::get) { 80.0 })
+        assertTrue("two are few", Efforts.usual(mine.keys.take(2), mine::get) { 80.0 }.isEmpty())
         val hour = 60 * minute
         val both = listOf(Burn(0, hour, 300.0, watch, false), Burn(0, hour, 410.0, "com.hevy", false))
         assertEquals("the app of the session first", 410, Efforts.kcal(0, hour, both, "com.hevy")); assertEquals(300, Efforts.kcal(0, hour, both, watch))

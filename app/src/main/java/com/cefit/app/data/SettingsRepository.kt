@@ -64,6 +64,8 @@ data class AppSettings(
     val backupLater: Boolean = false,
     /** "Not now" to the calories that Health Connect does not let read yet. */
     val caloriesLater: Boolean = false,
+    /** Cefit opens with the fingerprint or the lock of this device. Of each device: it does not go to the others. */
+    val lock: Boolean = false,
 ) : CeAppearance {
     override val accentPalette: AccentPalette
         get() = customHue?.let { customPalette(it) } ?: accent.palette
@@ -103,6 +105,7 @@ class SettingsRepository(context: Context) {
             welcomed = prefs.getBoolean(WELCOMED, false),
             backupLater = prefs.getBoolean(BACKUP_LATER, false),
             caloriesLater = prefs.getBoolean(CALORIES_LATER, false),
+            lock = prefs.getBoolean(LOCK, false),
         )
     }
 
@@ -140,6 +143,7 @@ class SettingsRepository(context: Context) {
     fun welcomed() = save { putBoolean(WELCOMED, true) }
     fun backupLater() = save { putBoolean(BACKUP_LATER, true) }
     fun caloriesLater() = save { putBoolean(CALORIES_LATER, true) }
+    fun setLock(on: Boolean) = save { putBoolean(LOCK, on) }
 
     /** The settings as typed JSON; keys that look like secrets are never included. */
     fun exportValues(): org.json.JSONObject = PrefsBackup.export(prefs)
@@ -184,6 +188,7 @@ class SettingsRepository(context: Context) {
         const val WELCOMED = "welcomed"
         const val BACKUP_LATER = "backup_later"
         const val CALORIES_LATER = "calories_later"
+        const val LOCK = "lock"
         val sharedKeys = setOf(NAME, BORN, PORTRAIT, GOAL_ON, GOAL_KG, DAY_KCAL, DAY_PROTEIN, WEEK_GYM, REST_DAY, WEIGHT_RESTS, HEIGHT, IDEA, IDEA_DAY)
     }
 }

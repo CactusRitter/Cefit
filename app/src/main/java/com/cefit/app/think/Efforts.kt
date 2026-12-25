@@ -9,8 +9,8 @@ import java.time.temporal.ChronoUnit
 /** How lively the heart was, from quiet to vigorous. Said with words: there is no zone one ought to be in. */
 enum class Zone { GENTLE, MODERATE, STRONG }
 
-/** The calories of a session; [own] when Cefit worked them out because no app gave an amount that can be. */
-data class Spent(val kcal: Int, val own: Boolean)
+/** The calories of a session; [own] when Cefit worked them out because no app gave an amount that can be, and [learned] if it was from other sessions of the same person. */
+data class Spent(val kcal: Int, val own: Boolean, val learned: Boolean = false)
 
 /** Calories an app wrote for a stretch of time; [active] when what the body spends at rest is left out. */
 data class Burn(val start: Long, val end: Long, val kcal: Double, val source: String, val active: Boolean)
@@ -79,8 +79,8 @@ object Efforts {
     }
 
     /**
-     * How many times what is spent at rest, from the Compendium of Physical Activities (2011), always the calmer of its values.
-     * With weights the pulse goes up more than what is spent, so only the vigorous minutes count as more.
+     * How many times what is spent at rest, from the Compendium of Physical Activities (2011). With weights it goes from 3.5
+     * to 6 with how hard one works, which the pulse says.
      */
     private fun times(kind: Kind): Double = when (kind) {
         Kind.GYM, Kind.WALK -> 3.5; Kind.RUN -> 8.0; Kind.BIKE, Kind.SWIM -> 5.8; Kind.DANCE, Kind.SPORT -> 5.0; Kind.HIKE -> 6.0; Kind.STRETCH -> 2.3
@@ -88,18 +88,31 @@ object Efforts {
 
     /**
      * What an app wrote, if it can be: some write what the body spends lying down. If not, or if nobody wrote anything,
-     * it is worked out from the kind of exercise, the time and the weight (one kcal for each kilo and hour at rest).
+     * it is worked out from the time, the weight (one kcal for each kilo and hour at rest) and [usual], what this person
+     * spends in that kind of exercise, or else what people do.
      */
-    fun spent(w: Workout, effort: Effort?, kg: Double?, age: Int?): Spent? {
-        val hours = (w.end - w.start) / 3_600_000.0
-        val rest = (kg ?: 60.0) * hours
-        val written = effort?.kcal?.takeIf { rest > 0 && it / rest in 1.5..20.0 }
-        if (written != null) return Spent(written, false)
+    fun spent(w: Workout, effort: Effort?, kg: Double?, age: Int?, usual: Double? = null): Spent? {
+        written(w, effort, kg ?: 60.0)?.let { return Spent(it, false) }
+        val hours = hours(w)
         if (kg == null || hours <= 0 || hours > 12) return null
-        val strong = if (w.kind != Kind.GYM || age == null) 0 else zones(effort, age)[Zone.STRONG] ?: 0
-        val kcal = kg * (times(w.kind) * hours + (6.0 - 3.5) * minOf(strong / 60.0, hours))
-        return if (kcal < 5) null else Spent((Math.round(kcal / 5) * 5).toInt(), true)
+        val zones = if (w.kind != Kind.GYM || age == null) emptyMap() else zones(effort, age)
+        val seen = zones.values.sum()
+        val many = usual ?: if (seen == 0) times(w.kind) else ((zones[Zone.GENTLE] ?: 0) * 3.5 + (zones[Zone.MODERATE] ?: 0) * 5.0 + (zones[Zone.STRONG] ?: 0) * 6.0) / seen
+        val kcal = kg * many * hours
+        return if (kcal < 5) null else Spent((Math.round(kcal / 5) * 5).toInt(), true, usual != null)
     }
+
+    private fun hours(w: Workout) = (w.end - w.start) / 3_600_000.0
+
+    /** What an app wrote, if somebody of [kg] can have spent it. */
+    private fun written(w: Workout, effort: Effort?, kg: Double): Int? = effort?.kcal?.takeIf { hours(w) > 0 && it / (kg * hours(w)) in 1.5..20.0 }
+
+    /** What this person spends in each kind of exercise, in times what is spent at rest: the middle of their last sessions with an amount that can be. */
+    fun usual(all: List<Workout>, effort: (Workout) -> Effort?, kg: (Workout) -> Double?): Map<Kind, Double> = all.groupBy { it.kind }.mapNotNull { (kind, list) ->
+        val times = list.filter { it.minutes >= 15 }.sortedByDescending { it.start }.asSequence()
+            .mapNotNull { w -> kg(w)?.let { weight -> written(w, effort(w), weight)?.let { it / (weight * hours(w)) } } }.take(20).sorted().toList()
+        if (times.size < 3) null else kind to times[times.size / 2]
+    }.toMap()
 }
 
 /** One week of moving: minutes in each zone and those without a pulse. */

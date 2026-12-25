@@ -57,7 +57,16 @@ import com.ce.kit.ui.ImageIcon
 import com.ce.kit.ui.SoftButton
 import com.ce.kit.ui.TextAction
 import com.ce.kit.ui.DeleteForeverIcon
+import android.content.ContextWrapper
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import com.ce.kit.security.Unlock
+import com.ce.kit.ui.AccentButton
 import com.ce.kit.ui.WheelPicker
+import com.ce.kit.ui.glass.GlassBackground
+import com.ce.kit.ui.settings.SwitchRow
 import com.ce.kit.ui.glass.onBackdrop
 import com.ce.kit.ui.springClickable
 import com.cefit.app.R
@@ -132,7 +141,34 @@ fun ProfilePage(c: Now, ask: (ProfileAsk) -> Unit, askHeight: () -> Unit) {
         }
     }
     Foot(stringResource(R.string.profile_note))
+    BackdropTitle(stringResource(R.string.lock_section))
+    LockRow(c)
     Foot(stringResource(R.string.data_private))
+}
+
+/** Asked for once when it is switched on: whoever does it can open it again. */
+@Composable
+private fun LockRow(c: Now) {
+    val context = LocalContext.current
+    val can = Unlock.available(context)
+    val title = stringResource(R.string.lock_ask); val body = stringResource(R.string.lock_ask_body)
+    SwitchRow(stringResource(R.string.lock_title), stringResource(if (can || c.settings.lock) R.string.lock_body else R.string.lock_none), c.settings.lock) { on ->
+        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<FragmentActivity>().firstOrNull()
+        if (!on) c.app.settings.setLock(false)
+        else if (can && activity != null) Unlock.ask(activity, title, body) { c.app.lock.opened(); c.app.settings.setLock(true) }
+    }
+}
+
+/** What there is until the phone's lock is given. It asks by itself each time it comes up; the button is for whoever put it away. */
+@Composable
+fun LockedPage(settings: AppSettings, ask: () -> Unit) = GlassBackground {
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(owner) { owner.repeatOnLifecycle(Lifecycle.State.RESUMED) { ask() } }
+    Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
+        Avatar(settings, 96.dp)
+        Text(stringResource(R.string.lock_ask), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, color = onBackdrop(MaterialTheme.colorScheme.onSurface))
+        AccentButton(stringResource(R.string.lock_open), ask)
+    }
 }
 
 @Composable

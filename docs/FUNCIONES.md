@@ -22,7 +22,11 @@ Qué es: app de salud y ejercicio (Android, Kotlin + Compose) que **acompaña y 
 | Hevy con clave propia (Hevy Pro) | `hevy/` | Solo lee. Clave cifrada y fuera del registro. También trae qué músculos trabaja cada ejercicio |
 | Actividad: mes con los días de ejercicio, semanas por zonas de pulso, músculos de las 8 últimas sesiones de gimnasio y lista de todo el ejercicio | `ui/ActivityViews.kt`, `think/Efforts.kt`, `think/Muscles.kt` | Enfocada a la salud: los kilos y las series una a una son cosa de Hevy (decisión de César) |
 | Pulso minuto a minuto y calorías de cada sesión | `HealthConnect.efforts`, `HealthSync.efforts`, `BodyData.efforts` | Leído sesión a sesión, nunca del resumen del día. Las 200 más nuevas en cada lectura hasta tenerlas todas; los 3 últimos días, siempre |
-| Qué calorías se enseñan | `Efforts.kcal`, `Efforts.spent` | Primero las de la app que apuntó la sesión (en las de Hevy, las que su app deja en Health Connect), luego las del reloj. Si son menos de 1,5 veces lo que se gasta en reposo, no se creen: las calcula Cefit con el tipo de ejercicio (Compendio de 2011, sus valores bajos), el tiempo y el peso, y lo dice en la sesión |
+| Qué calorías se enseñan | `Efforts.kcal`, `Efforts.spent` | Primero las de la app que apuntó la sesión (en las de Hevy, las que su app deja en Health Connect), luego las del reloj. Si son menos de 1,5 veces lo que se gasta en reposo, no se creen: las calcula Cefit con el tiempo, el peso y lo que gasta esa persona en sus otras sesiones de ese tipo (`Efforts.usual`, la mitad de las 20 últimas creíbles, con 3 como mínimo); sin ellas, con el Compendio de 2011 y, en pesas, las zonas de pulso. Lo dice en la sesión |
+| Bloquear Cefit con la huella o el bloqueo del móvil | `Lock.kt`, `LockedPage` y `LockRow` en `ui/ProfilePage.kt`; `security/Unlock` de CeKit | En «Sobre ti», apagado de serie y de cada dispositivo. Vuelve a pedirlo tras un minuto fuera. Tapa la miniatura de apps recientes (antes de Android 13, también las capturas) y vacía el widget |
+| Widget «Hoy» con «+» para apuntar | `widget/TodayWidget.kt` | Lo hecho hoy: ejercicio, noche y platos. Nunca el peso ni lo que no hay |
+| Al mantener pulsado el icono: Apuntar comida, Plan y compra, Actividad | `res/xml/shortcuts.xml`, `MainActivity` | |
+| Pruebas que abren todas las pantallas | `test/.../ui/ScreensTest.kt` | Vacía y con meses de datos, las dos versiones, tres idiomas, letra grande, tableta y dispositivo que solo enseña. Página o ajuste nuevo: añadirlo a sus listas |
 | Aviso para permitir las calorías | `AllowCalories` en `ui/ActivityViews.kt` | Solo si falta ese permiso; «Ahora no» lo quita para siempre en ese dispositivo |
 | Zonas de pulso (suave, moderado, intenso) | `think/Efforts.kt` | Con la edad: máximo 208 − 0,7 × edad; límites en 64 % y 77 %. Sin cumpleaños no hay zonas |
 | Sobre ti: nombre, foto, cumpleaños y altura; saludo en Hoy | `ui/ProfilePage.kt`, `data/Portrait.kt` | Todo opcional. Se ve lo guardado y la caja solo sale al tocar, con «Guardar». La foto es un ajuste más (JPEG pequeño en base64): va en la copia y a los otros dispositivos |
@@ -32,6 +36,8 @@ Qué es: app de salud y ejercicio (Android, Kotlin + Compose) que **acompaña y 
 | Otros dispositivos: uno escribe, los demás son espejo de solo lectura; código QR, cifrado de punta a punta, fotos incluidas | `share/Share.kt`, `share/ShareWorker.kt`, `ui/SharePage.kt`; `Box` de CeKit; servidor en `Ce/sync-worker` | Envía a los 4 s de un cambio, al salir y cada hora. El espejo mira al abrir y cada minuto. Dirección y clave en `local.properties` (`SYNC_URL`, `SYNC_APP_KEY`) |
 
 ## Parece un fallo y no lo es
+- **El widget no enseña nada con el bloqueo puesto**: es a propósito, la pantalla de inicio la ve cualquiera.
+- **El widget no se entera de la noche hasta abrir Cefit**: Health Connect solo se lee con la app abierta (salvo en el dispositivo que envía a los otros).
 - **Una sesión sin pulso o sin calorías**: el reloj no estaba puesto, o su app no las apuntó. En «Tus semanas» sale como «Sin pulso».
 - **Las sesiones antiguas van teniendo pulso poco a poco**: se miran 200 en cada lectura.
 - **La semana empieza en domingo** con el móvil en inglés de Estados Unidos: sigue al idioma y región.

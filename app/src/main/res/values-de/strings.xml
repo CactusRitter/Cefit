@@ -650,4 +650,16 @@
     <string name="session_kcal_own">Keine App gab Kalorien an, die zu dieser Einheit passen. Deshalb berechnet Cefit sie aus Art, Dauer und deinem Gewicht.</string>
     <string name="relation_lively_sleep_more">Nach einem Tag mit lebhaftem Herzen schläfst du %1$d Min. länger</string>
     <string name="relation_lively_sleep_same">Mit oder ohne lebhaftes Herz am Tag schläfst du gleich lang</string>
+    <string name="lock_title">Cefit sperren</string>
+    <string name="lock_body">Fragt beim Öffnen nach deinem Fingerabdruck oder der Sperre dieses Geräts</string>
+    <string name="lock_none">Richte zuerst eine Displaysperre auf diesem Gerät ein</string>
+    <string name="lock_ask">Dein Cefit</string>
+    <string name="lock_ask_body">Nur du kannst es ansehen</string>
+    <string name="lock_open">Entsperren</string>
+    <string name="lock_section">Privatsphäre</string>
+    <string name="shortcut_eat">Essen notieren</string>
+    <string name="widget_description">Was du heute schon hast</string>
+    <string name="widget_quiet">Tippe, um Cefit zu öffnen</string>
+    <string name="widget_locked">Cefit ist gesperrt</string>
+    <string name="session_kcal_usual">Keine App gab Kalorien an, die zu dieser Einheit passen. Deshalb berechnet Cefit sie aus deinen anderen ähnlichen Einheiten, der Dauer und deinem Gewicht.</string>
 </resources>

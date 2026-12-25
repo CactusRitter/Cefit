@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -312,11 +313,11 @@ fun WorkoutPage(c: Now, nav: Nav, start: Long) {
     val hevy = remember { context.packageManager.getLaunchIntentForPackage(HEVY) }
     Page(sessionName(w, say), say.near(w.start.day(), c.today) + ", " + stringResource(R.string.from_to, say.time(w.start), say.time(w.end)), nav::back) {
         val spent = c.body.spent(w, ageOf(c))?.takeIf { c.settings.shows(See.EXERCISE_KCAL) }
-        Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-            Stat(say.length(w.minutes), stringResource(R.string.session_length), Modifier.weight(1f), TimerIcon)
-            if (spent != null) Stat(about(spent.kcal, say), stringResource(R.string.session_kcal), Modifier.weight(1f), PulseIcon)
+        StatRow {
+            Stat(say.length(w.minutes), stringResource(R.string.session_length), Modifier.weight(1f).fillMaxHeight(), TimerIcon)
+            if (spent != null) Stat(about(spent.kcal, say), stringResource(R.string.session_kcal), Modifier.weight(1f).fillMaxHeight(), PulseIcon)
         }
-        if (spent?.own == true) Foot(stringResource(R.string.session_kcal_own))
+        if (spent?.own == true) Foot(stringResource(if (spent.learned) R.string.session_kcal_usual else R.string.session_kcal_own))
         if (effort != null && effort.top > 0) HeartCard(c, nav, w, effort, say)
         val muscles = remember(w, c.body.raw.muscles) { Muscles.work(listOf(w), c.body.raw.muscles) }
         if (muscles.isNotEmpty()) GlassCard {

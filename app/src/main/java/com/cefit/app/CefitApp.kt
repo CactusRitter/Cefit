@@ -24,6 +24,7 @@ import com.cefit.app.notify.Reminder
 import com.cefit.app.share.Role
 import com.cefit.app.share.Share
 import com.cefit.app.web.Incoming
+import com.cefit.app.widget.TodayWidget
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -60,6 +61,7 @@ class CefitApp : Application() {
     val health by lazy { HealthConnect(this) }
     val sync by lazy { HealthSync(this, health, body) }
     val backup by lazy { Backup(this) }
+    val lock = Lock()
     val share by lazy { Share(this, CeHttp.client, BuildConfig.SYNC_URL, BuildConfig.SYNC_APP_KEY) }
 
     /** The day it is; the screens that say "today" follow it. */
@@ -132,6 +134,11 @@ class CefitApp : Application() {
                 delay(4_000)
                 if (share.state.value.role == Role.WRITES) share.sync()
             }
+        }
+        // The widget shows what the screens do, a moment later.
+        scope.launch {
+            awaitReady()
+            merge(view, meals.state, settings.state, share.state.map { it.role }.distinctUntilChanged()).conflate().collect { runCatching { TodayWidget.refresh(this@CefitApp) }; delay(2_000) }
         }
         // The planned notice survives a restart of the phone by itself; it is only planned again when it changes.
         scope.launch { settings.state.map { it.reminder to it.reminderAt }.distinctUntilChanged().drop(1).collect { Reminder.plan(this@CefitApp, settings.state.value) } }

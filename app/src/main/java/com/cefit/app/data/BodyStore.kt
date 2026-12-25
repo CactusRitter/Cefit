@@ -102,9 +102,13 @@ class BodyView(val raw: BodyData, val today: LocalDate, chosen: Map<Source, Stri
     fun effort(w: Workout): Effort? = raw.efforts[w.start]
 
     /** The calories of a session, with what one weighed then. */
-    fun spent(w: Workout, age: Int?, zone: ZoneId = ZoneId.systemDefault()): Spent? {
+    fun spent(w: Workout, age: Int?): Spent? = Efforts.spent(w, effort(w), kilos(w), age, usual[w.kind])
+
+    private val zone = zone
+    private val usual: Map<Kind, Double> by lazy { Efforts.usual(workouts, ::effort, ::kilos) }
+    private fun kilos(w: Workout): Double? {
         val day = Instant.ofEpochMilli(w.start).atZone(zone).toLocalDate()
-        return Efforts.spent(w, effort(w), (weights.lastOrNull { it.day <= day } ?: weights.firstOrNull())?.kg, age)
+        return (weights.lastOrNull { it.day <= day } ?: weights.firstOrNull())?.kg
     }
 
     fun workoutsOn(day: LocalDate, zone: ZoneId = ZoneId.systemDefault()) = workouts.filter { Instant.ofEpochMilli(it.start).atZone(zone).toLocalDate() == day }

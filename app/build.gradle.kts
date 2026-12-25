@@ -64,7 +64,11 @@ android {
     // The translator brings big native libraries: compressed in the APK, the download is half.
     packaging { jniLibs.useLegacyPackaging = true }
 
-    testOptions { unitTests.isIncludeAndroidResources = true }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        // The tests of the screens are slow one after the other: three classes at a time.
+        unitTests.all { it.maxParallelForks = 3; it.maxHeapSize = "1500m" }
+    }
 
     androidResources {
         generateLocaleConfig = true
@@ -75,6 +79,8 @@ dependencies {
     implementation(project(":kit"))
     implementation(project(":kitshare"))
     implementation(project(":kitauth"))
+    implementation(kitLibs.androidx.biometric)
+    implementation(kitLibs.glance.appwidget)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -96,5 +102,8 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.org.json)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.ui.test.junit4)
+    debugImplementation(libs.androidx.ui.test.manifest)
     testImplementation(libs.okhttp.mockwebserver)
 }
