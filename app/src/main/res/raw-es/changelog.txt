@@ -1,3 +1,10 @@
+## 1.2.0
+- **Calorías creíbles**: primero las de la app que apuntó la sesión y, si no pueden ser, Cefit las calcula con tus otras sesiones parecidas, el tiempo y tu peso.
+- **Bloquear Cefit** con tu huella o el bloqueo de tu dispositivo: Sobre ti → Privacidad. Viene apagado.
+- **Widget Hoy**, con lo que ya tienes hoy y un «+» para apuntar una comida. Mantén pulsado el icono de la app para ver los accesos rápidos.
+- Sueño puede decirte si duermes más después de un día activo.
+- Las recetas, a dos columnas en pantallas anchas.
+
 ## 1.1.0
 - **Actividad**, en lugar de Gimnasio: un mes con tus días marcados, tus semanas por zonas de pulso, los músculos que has trabajado y todo tu ejercicio, paseos incluidos.
 - Cada sesión enseña su pulso minuto a minuto, sus calorías aproximadas y sus músculos.

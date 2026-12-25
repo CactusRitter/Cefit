@@ -1,3 +1,10 @@
+## 1.2.0
+- **Calories that make sense**: those of the app that noted the session come first and, if they cannot be right, Cefit works them out from your other sessions like it, the time and your weight.
+- **Lock Cefit** with your fingerprint or the lock of your device: About you → Privacy. It is off until you switch it on.
+- **Today widget**, with what you already have today and a "+" to note a meal. Hold the app icon for shortcuts.
+- Sleep can now tell you whether you sleep longer after an active day.
+- Recipes in two columns on wide screens.
+
 ## 1.1.0
 - **Activity**, instead of Gym: a month with your days marked, your weeks by pulse zones, the muscles you worked and all your exercise, walks included.
 - Every session shows its pulse minute by minute, its approximate calories and its muscles.

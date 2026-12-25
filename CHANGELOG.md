@@ -1,6 +1,8 @@
 # Cambios de Cefit
 
 ## Sin publicar
+
+## 1.2.0 — 2026-12-25
 - **Calorías creíbles.** Una sesión de pesas de 1 h 39 min salía con 125 kcal: era poco más que lo que se gasta en reposo. Ahora se prefieren las de la app que apuntó la sesión (Hevy en las suyas) y, si ninguna cifra puede ser, las calcula Cefit con el tiempo, el peso y lo que se gasta en las otras sesiones parecidas de la misma persona, y lo dice. Diagnóstico apunta qué app da calorías y cuántas por hora.
 - Actividad avisa si falta el permiso de las calorías, con «Permitir» y «Ahora no».
 - Una relación más en Sueño: si duermes más tras un día con el corazón animado (20 min o más en moderado o intenso). Solo sale si los datos lo dejan decir.

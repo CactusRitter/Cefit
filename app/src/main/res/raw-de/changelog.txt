@@ -1,3 +1,10 @@
+## 1.2.0
+- **Glaubwürdige Kalorien**: zuerst die der App, die die Einheit notiert hat. Wenn sie nicht stimmen können, berechnet Cefit sie aus deinen ähnlichen Einheiten, der Dauer und deinem Gewicht.
+- **Cefit sperren** mit deinem Fingerabdruck oder der Sperre deines Geräts: Über dich → Privatsphäre. Anfangs ausgeschaltet.
+- **Widget Heute** mit dem, was du heute schon hast, und einem „+“, um Essen zu notieren. Halte das App-Symbol gedrückt, um die Schnellzugriffe zu sehen.
+- Schlaf kann dir sagen, ob du nach einem aktiven Tag länger schläfst.
+- Rezepte in zwei Spalten auf breiten Bildschirmen.
+
 ## 1.1.0
 - **Aktivität** statt Training: ein Monat mit deinen markierten Tagen, deine Wochen nach Pulszonen, die trainierten Muskeln und deine ganze Bewegung, auch Spaziergänge.
 - Jede Einheit zeigt ihren Puls Minute für Minute, ungefähre Kalorien und Muskeln.
