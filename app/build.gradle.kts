@@ -13,8 +13,8 @@ android {
         applicationId = "com.cefit.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.1.0"
         // The kit's sign-in module needs it to build. Cefit signs in nowhere: it only uses its encrypted store (see the manifest).
         // The server that passes sealed data between devices, and the word it asks for; in local.properties, not in git.
         val local = Properties().apply { rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }

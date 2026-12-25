@@ -1,3 +1,9 @@
+## 1.1.0
+- **Actividad**, en lugar de Gimnasio: un mes con tus días marcados, tus semanas por zonas de pulso, los músculos que has trabajado y todo tu ejercicio, paseos incluidos.
+- Cada sesión enseña su pulso minuto a minuto, sus calorías aproximadas y sus músculos.
+- **Sobre ti**: tu nombre, una foto, tu cumpleaños y tu altura, todo opcional. Hoy te saluda por tu nombre.
+- Para ver las calorías, acepta el permiso nuevo en Ajustes → De dónde llegan tus datos.
+
 ## 1.0.0
 - Comida, recetas, gimnasio y cuerpo en un solo sitio. Cefit acompaña: sin metas, sin rachas y sin regañar.
 - Dos formas de verlo, con los mismos datos: Tranquila y Con números.

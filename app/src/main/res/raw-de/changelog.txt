@@ -1,3 +1,9 @@
+## 1.1.0
+- **Aktivität** statt Training: ein Monat mit deinen markierten Tagen, deine Wochen nach Pulszonen, die trainierten Muskeln und deine ganze Bewegung, auch Spaziergänge.
+- Jede Einheit zeigt ihren Puls Minute für Minute, ungefähre Kalorien und Muskeln.
+- **Über dich**: dein Name, ein Foto, dein Geburtstag und deine Größe, alles freiwillig. Heute begrüßt dich mit deinem Namen.
+- Für die Kalorien erlaube den neuen Zugriff unter Einstellungen → Woher deine Daten kommen.
+
 ## 1.0.0
 - Essen, Rezepte, Training und Körper an einem Ort. Cefit begleitet dich: keine Ziele, keine Serien, kein Schimpfen.
 - Zwei Ansichten mit denselben Daten: Ruhig und Mit Zahlen.
