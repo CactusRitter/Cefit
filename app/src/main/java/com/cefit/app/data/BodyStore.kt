@@ -5,8 +5,10 @@ import com.cefit.app.files.Csv
 import com.cefit.app.files.Hevy
 import com.cefit.app.files.Renpho
 import com.cefit.app.think.DayWeight
+import com.cefit.app.think.Efforts
 import com.cefit.app.think.Night
 import com.cefit.app.think.ScaleFit
+import com.cefit.app.think.Spent
 import com.cefit.app.think.Sources
 import com.cefit.app.think.Weights
 import com.cefit.app.think.Works
@@ -98,6 +100,12 @@ class BodyView(val raw: BodyData, val today: LocalDate, chosen: Map<Source, Stri
     )
 
     fun effort(w: Workout): Effort? = raw.efforts[w.start]
+
+    /** The calories of a session, with what one weighed then. */
+    fun spent(w: Workout, age: Int?, zone: ZoneId = ZoneId.systemDefault()): Spent? {
+        val day = Instant.ofEpochMilli(w.start).atZone(zone).toLocalDate()
+        return Efforts.spent(w, effort(w), (weights.lastOrNull { it.day <= day } ?: weights.firstOrNull())?.kg, age)
+    }
 
     fun workoutsOn(day: LocalDate, zone: ZoneId = ZoneId.systemDefault()) = workouts.filter { Instant.ofEpochMilli(it.start).atZone(zone).toLocalDate() == day }
 }

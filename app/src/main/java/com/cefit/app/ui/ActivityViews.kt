@@ -40,7 +40,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.health.connect.client.PermissionController
+import com.ce.kit.ui.AccentButton
 import com.ce.kit.ui.CeSizes
+import com.ce.kit.ui.TextAction
 import com.ce.kit.ui.ChevronRightIcon
 import com.ce.kit.ui.SoftButton
 import com.ce.kit.ui.glass.GlassProgressBar
@@ -57,6 +61,7 @@ import com.cefit.app.think.Muscles
 import com.cefit.app.think.Zone
 import java.time.LocalDate
 import java.time.YearMonth
+import kotlinx.coroutines.launch
 
 private const val HEVY = "com.hevy"
 private const val WEEKS = 8
@@ -82,6 +87,7 @@ fun ActivityTab(c: Now, nav: Nav, top: Dp) {
             }
         }
         if (all.isNotEmpty()) {
+            if (c.sync.connected && !c.sync.calories && !c.reads && !c.settings.caloriesLater && c.settings.shows(See.EXERCISE_KCAL)) card("allow") { AllowCalories(c) }
             card("month") { MonthCard(c, nav, say) }
             card("weeks") { WeeksCard(c, nav, say) }
         }
@@ -97,6 +103,20 @@ fun ActivityTab(c: Now, nav: Nav, top: Dp) {
     }
 }
 
+/** An update may read something more, and Android says nothing of it: said here once, until it is allowed or put away. */
+@Composable
+private fun AllowCalories(c: Now) {
+    val permissions = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) { c.app.scope.launch { c.app.read() } }
+    GlassCard {
+        Text(stringResource(R.string.calories_allow_title), style = MaterialTheme.typography.titleMedium)
+        Quiet(stringResource(R.string.calories_allow_body), Modifier.padding(top = 4.dp, bottom = 10.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            AccentButton(stringResource(R.string.calories_allow), { permissions.launch(c.app.health.wanted()) })
+            TextAction(stringResource(R.string.welcome_later), c.app.settings::caloriesLater)
+        }
+    }
+}
+
 /** The word goes with every amount: a watch only guesses them. */
 @Composable
 fun about(kcal: Int, say: Say): String = stringResource(R.string.about_kcal, say.whole(kcal))
@@ -106,7 +126,7 @@ private fun sessionName(w: Workout, say: Say): String = w.title ?: kindDone(w.ki
 
 @Composable
 private fun Sessions(c: Now, nav: Nav, list: List<Workout>, say: Say) = RowsCard(list) { w ->
-    val kcal = c.body.effort(w)?.kcal?.takeIf { c.settings.shows(See.EXERCISE_KCAL) }
+    val kcal = c.body.spent(w, ageOf(c))?.kcal?.takeIf { c.settings.shows(See.EXERCISE_KCAL) }
     // Without a title of its own, its name already says how long it was.
     val below = listOfNotNull(say.near(w.start.day(), c.today), if (w.title != null) say.length(w.minutes) else null, kcal?.let { about(it, say) }).joinToString(" · ")
     Line(sessionName(w, say), below, { nav.open("workout:${w.start}") }) { Bubble(kindIcon(w.kind)) }
@@ -144,7 +164,7 @@ private fun MonthCard(c: Now, nav: Nav, say: Say) {
         val mine = days.filterKeys { YearMonth.from(it) == month }
         if (mine.isNotEmpty()) {
             val done = mine.values.flatten()
-            val kcal = if (c.settings.shows(See.EXERCISE_KCAL)) done.mapNotNull { c.body.effort(it)?.kcal }.sum() else 0
+            val kcal = if (c.settings.shows(See.EXERCISE_KCAL)) done.sumOf { c.body.spent(it, ageOf(c))?.kcal ?: 0 } else 0
             Text(
                 listOfNotNull(pluralStringResource(R.plurals.active_days, mine.size, mine.size), say.length(done.sumOf { it.minutes }), if (kcal > 0) about(kcal, say) else null).joinToString(" · "),
                 Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyMedium,
@@ -291,11 +311,12 @@ fun WorkoutPage(c: Now, nav: Nav, start: Long) {
     val context = LocalContext.current
     val hevy = remember { context.packageManager.getLaunchIntentForPackage(HEVY) }
     Page(sessionName(w, say), say.near(w.start.day(), c.today) + ", " + stringResource(R.string.from_to, say.time(w.start), say.time(w.end)), nav::back) {
-        val kcal = effort?.kcal?.takeIf { c.settings.shows(See.EXERCISE_KCAL) }
+        val spent = c.body.spent(w, ageOf(c))?.takeIf { c.settings.shows(See.EXERCISE_KCAL) }
         Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
             Stat(say.length(w.minutes), stringResource(R.string.session_length), Modifier.weight(1f), TimerIcon)
-            if (kcal != null) Stat(about(kcal, say), stringResource(R.string.session_kcal), Modifier.weight(1f), PulseIcon)
+            if (spent != null) Stat(about(spent.kcal, say), stringResource(R.string.session_kcal), Modifier.weight(1f), PulseIcon)
         }
+        if (spent?.own == true) Foot(stringResource(R.string.session_kcal_own))
         if (effort != null && effort.top > 0) HeartCard(c, nav, w, effort, say)
         val muscles = remember(w, c.body.raw.muscles) { Muscles.work(listOf(w), c.body.raw.muscles) }
         if (muscles.isNotEmpty()) GlassCard {

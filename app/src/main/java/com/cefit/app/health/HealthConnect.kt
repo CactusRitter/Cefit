@@ -32,6 +32,7 @@ import com.ce.kit.log.AppLog
 import com.cefit.app.data.DayPulse
 import com.cefit.app.data.Effort
 import com.cefit.app.data.Fresh
+import com.cefit.app.data.From
 import com.cefit.app.data.Kind
 import com.cefit.app.data.Sleep
 import com.cefit.app.data.WeighIn
@@ -145,6 +146,8 @@ class HealthConnect(private val context: Context) {
         val allowed = granted()
         fun may(type: KClass<out Record>) = HealthPermission.getReadPermission(type) in allowed
         val found = linkedMapOf<Long, Effort>()
+        // Who writes calories and how many in an hour: without it nobody could tell where an odd amount comes from.
+        val rates = sortedMapOf<String, MutableList<Double>>()
         for (w in sessions) {
             val from = Instant.ofEpochMilli(w.start); val to = Instant.ofEpochMilli(w.end)
             try {
@@ -155,7 +158,8 @@ class HealthConnect(private val context: Context) {
                     if (may(TotalCaloriesBurnedRecord::class)) all(TotalCaloriesBurnedRecord::class, from, to).forEach { add(Burn(it.startTime.toEpochMilli(), it.endTime.toEpochMilli(), it.energy.inKilocalories, it.metadata.dataOrigin.packageName, false)) }
                 }
                 val pulse = Efforts.minutes(w.start, w.end, beats)
-                val kcal = Efforts.kcal(w.start, w.end, burns)
+                val kcal = Efforts.kcal(w.start, w.end, burns, if (w.source == From.HEVY || w.source == From.HEVY_FILE) HEVY else w.source)
+                burns.filter { it.end > it.start }.forEach { rates.getOrPut("${it.source} ${if (it.active) "active" else "total"}, pieces of ${if (it.end - it.start > (w.end - w.start) * 3) "a longer time" else "the session"}") { mutableListOf() } += it.kcal * 3_600_000 / (it.end - it.start) }
                 found[w.start] = if (pulse.all { it == 0 }) Effort(kcal = kcal) else Effort(pulse, beats.maxOf { it.second }, kcal)
             } catch (e: CancellationException) {
                 throw e
@@ -164,6 +168,7 @@ class HealthConnect(private val context: Context) {
                 break
             }
         }
+        rates.forEach { (who, all) -> AppLog.i("health", "calories by $who: ${all.size}, ${all.sorted()[all.size / 2].roundToInt()} kcal/h in the middle") }
         return found
     }
 
@@ -291,6 +296,8 @@ class HealthConnect(private val context: Context) {
     companion object {
         const val BACKGROUND = HealthPermission.PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND
         const val HISTORY = HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY
+        /** The calories of what Hevy's service or its file brought are the ones its app writes here. */
+        private const val HEVY = "com.hevy"
         val kinds: Set<String> = listOf(
             WeightRecord::class, BodyFatRecord::class, StepsRecord::class, SleepSessionRecord::class, HeartRateRecord::class, ExerciseSessionRecord::class,
             ActiveCaloriesBurnedRecord::class, TotalCaloriesBurnedRecord::class,

@@ -647,7 +647,7 @@
     <string name="hello_name">%1$s, %2$s</string>
     <string name="see_activity">En «Actividad»</string>
     <string name="see_exercise_kcal">Calorías del ejercicio</string>
-    <string name="see_exercise_kcal_body">Lo que calcula tu reloj, aproximado</string>
+    <string name="see_exercise_kcal_body">Lo que apuntó tu reloj o, si no, lo que calcula Cefit</string>
     <plurals name="active_days">
         <item quantity="one">%1$d día</item>
         <item quantity="other">%1$d días</item>
@@ -668,4 +668,10 @@
         <item quantity="other">En tus últimas %1$d sesiones de gimnasio, desde el %2$s</item>
         <item quantity="many">En tus últimas %1$d sesiones de gimnasio, desde el %2$s</item>
     </plurals>
+    <string name="calories_allow_title">Cefit puede enseñar también las calorías</string>
+    <string name="calories_allow_body">Las de cada sesión, con lo que apuntó tu reloj. Android te pregunta antes.</string>
+    <string name="calories_allow">Permitir</string>
+    <string name="session_kcal_own">Ninguna app dio unas calorías que encajen con esta sesión, así que Cefit las calcula con el tipo de ejercicio, el tiempo y tu peso.</string>
+    <string name="relation_lively_sleep_more">Tras un día con el corazón animado duermes %1$d min más</string>
+    <string name="relation_lively_sleep_same">Con el corazón animado de día o sin ello, duermes lo mismo</string>
 </resources>

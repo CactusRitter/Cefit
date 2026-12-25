@@ -627,7 +627,7 @@
     <string name="hello_name">%1$s, %2$s</string>
     <string name="see_activity">In “Activity”</string>
     <string name="see_exercise_kcal">Calories of the exercise</string>
-    <string name="see_exercise_kcal_body">What your watch works out, approximate</string>
+    <string name="see_exercise_kcal_body">What your watch noted or, without it, what Cefit works out</string>
     <plurals name="active_days">
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
@@ -644,4 +644,10 @@
         <item quantity="one">In one session, on %2$s</item>
         <item quantity="other">In your last %1$d gym sessions, since %2$s</item>
     </plurals>
+    <string name="calories_allow_title">Cefit can also show the calories</string>
+    <string name="calories_allow_body">Of each session, from what your watch noted. Android asks you first.</string>
+    <string name="calories_allow">Allow</string>
+    <string name="session_kcal_own">No app gave calories that fit this session, so Cefit works them out from the kind of exercise, the time and your weight.</string>
+    <string name="relation_lively_sleep_more">After a day with a lively heart you sleep %1$d min more</string>
+    <string name="relation_lively_sleep_same">With a lively heart by day or without it, you sleep the same</string>
 </resources>

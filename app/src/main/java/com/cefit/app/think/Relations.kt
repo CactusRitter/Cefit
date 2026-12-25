@@ -21,6 +21,8 @@ enum class RelationKind {
     SLEEP_STEPS,
     /** Beats less while asleep after the days that one walks more than usual. */
     WALK_PULSE,
+    /** Minutes more of sleep after the days with a lively heart for a while, whatever the exercise was. */
+    LIVELY_SLEEP,
 }
 
 /**
@@ -33,6 +35,8 @@ object Relations {
     private const val DAYS = 120L
     private const val LEAST = 10
     private const val SHUFFLES = 2000
+    /** Minutes of moderate or vigorous pulse that make a day a lively one. */
+    private const val LIVELY = 20
     /** Several relations are tried at once: each one alone has to be this unlikely to be chance for all together to stay under one in twenty. */
     private const val CHANCE = 0.008
 
@@ -40,7 +44,7 @@ object Relations {
     private class Sample(val block: String, var on: Boolean, var value: Double)
 
     /** What can honestly be said, the clearest first. Empty with few days or when nothing stands out from chance. */
-    fun find(body: BodyView, meals: List<Meal>, zone: ZoneId = ZoneId.systemDefault()): List<Relation> {
+    fun find(body: BodyView, meals: List<Meal>, zone: ZoneId = ZoneId.systemDefault(), age: Int? = null): List<Relation> {
         val since = body.today.minusDays(DAYS)
         val nights = body.nights.filter { it.day > since }
         // Weekdays with weekdays and only within the same four weeks: people go to bed later on Fridays, and everything drifts with the seasons.
@@ -52,7 +56,12 @@ object Relations {
             val steps = body.steps[n.day.minusDays(1)] ?: return@mapNotNull null
             Triple(block(n.day.minusDays(1), lateNights), steps.toDouble(), value(n) ?: return@mapNotNull null)
         }.split()
+        // Which days were lively is only known with the age, and since the first session with a pulse.
+        val lively = if (age == null) emptyMap() else body.workouts.filter { (body.effort(it)?.top ?: 0) > 0 }.groupBy { Instant.ofEpochMilli(it.start).atZone(zone).toLocalDate() }
+            .mapValues { (_, all) -> all.sumOf { w -> Efforts.zones(body.effort(w), age!!).filterKeys { it != Zone.GENTLE }.values.sum() } }
+        val afterLively = lively.keys.minOrNull()?.let { first -> nights.filter { it.day > first }.map { Sample(block(it.day.minusDays(1), lateNights), (lively[it.day.minusDays(1)] ?: 0) >= LIVELY, it.asleep.toDouble()) } }.orEmpty()
         return listOfNotNull(
+            tell(RelationKind.LIVELY_SLEEP, afterLively, 10.0, 12.0, 5),
             tell(RelationKind.GYM_BEDTIME, afterGym { (it.start - it.day.minusDays(1).atTime(18, 0).atZone(zone).toInstant().toEpochMilli()) / 60_000.0 }, 10.0, 12.0, 5),
             tell(RelationKind.GYM_SLEEP, afterGym { it.asleep.toDouble() }, 10.0, 12.0, 5),
             tell(RelationKind.WALK_SLEEP, afterWalking { it.asleep.toDouble() }, 10.0, 12.0, 5),

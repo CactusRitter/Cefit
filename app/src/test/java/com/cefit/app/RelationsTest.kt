@@ -45,6 +45,22 @@ class RelationsTest {
     }
     private fun find(body: BodyView) = Relations.find(body, emptyList(), zone)
 
+    /** With the age there is one more thing to look for, and it must invent no more. */
+    @Test fun livelyDays() {
+        fun with(seed: Int, longer: Int): BodyView {
+            val b = person(seed, 120, noise = 25.0); val r = Random(seed + 1000L)
+            val days = (1..120).map { today.minusDays(it.toLong()) }.filter { it.dayOfWeek.value in 1..4 && r.nextInt(10) < 5 }.toSet()
+            val runs = days.map { Workout(at(it, 600), at(it, 640), Kind.RUN, null, emptyList(), "w") }
+            val sleeps = b.raw.sleeps.map { s -> if (days.any { at(it, 1200) < s.start && s.start < at(it, 1800) }) s.copy(end = s.end + longer * 60_000L) else s }
+            return BodyView(b.raw.copy(sleeps = sleeps, workouts = runs, efforts = runs.associate { it.start to com.cefit.app.data.Effort(List(40) { 140 }, 150) }), today, emptyMap(), zone)
+        }
+        fun lively(b: BodyView) = Relations.find(b, emptyList(), zone, 40).firstOrNull { it.kind == RelationKind.LIVELY_SLEEP }
+        val found = (1..30).mapNotNull { lively(with(it, 35)) }.filter { it.difference > 0 }
+        val wrong = (1..100).count { (lively(with(it, 0))?.difference ?: 0) != 0 }
+        println("lively: ${found.size} of 30, ${found.map { it.difference }.average()}, false $wrong of 100")
+        assertTrue("${found.size}", found.size >= 22); assertTrue("$wrong", wrong <= 4)
+    }
+
     /** The worst thing this could do is to tell somebody something about their body that is not true. */
     @Test fun inventsAlmostNothing() {
         val wrong = (1..200).count { seed -> find(person(seed, 120)).any { it.difference != 0 } }

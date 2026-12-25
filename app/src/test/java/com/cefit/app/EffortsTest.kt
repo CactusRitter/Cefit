@@ -10,6 +10,7 @@ import com.cefit.app.think.Burn
 import com.cefit.app.think.Efforts
 import com.cefit.app.think.Muscle
 import com.cefit.app.think.Muscles
+import com.cefit.app.think.Spent
 import com.cefit.app.think.Works
 import com.cefit.app.think.Zone
 import java.time.LocalDate
@@ -50,6 +51,23 @@ class EffortsTest {
         assertEquals("what is spent at rest, better left out", 250, Efforts.kcal(0, end, listOf(Burn(0, end, 320.0, watch, false), Burn(0, end, 250.0, watch, true))))
         assertNull("the whole day", Efforts.kcal(0, end, listOf(Burn(-600 * minute, 800 * minute, 2400.0, watch, false))))
         assertNull("a corner of it", Efforts.kcal(0, end, listOf(Burn(0, 10 * minute, 60.0, watch, true))))
+    }
+
+    @Test fun whatIsSpentLyingDownIsNotAnExercise() {
+        fun gym(minutes: Int, kind: Kind = Kind.GYM) = Workout(0, minutes * minute, kind, null, emptyList(), "h")
+        // A hundred minutes of weights, 80 kg and 125 kcal: that is the body at rest.
+        assertEquals(Spent(465, true), Efforts.spent(gym(100), Effort(List(100) { 122 }, 145, 125), 80.0, 40))
+        assertEquals("what can be is believed", Spent(430, false), Efforts.spent(gym(100), Effort(kcal = 430), 80.0, 40))
+        assertEquals("nor can it be a whole day", Spent(280, true), Efforts.spent(gym(60), Effort(kcal = 2400), 80.0, 40))
+        assertEquals("vigorous minutes count as more", Spent(380, true), Efforts.spent(gym(60), Effort(List(60) { if (it < 30) 160 else 110 }, 160), 80.0, 40))
+        assertEquals(Spent(50, true), Efforts.spent(gym(11, Kind.WALK), null, 80.0, null))
+        assertNull("without a weight nothing is made up", Efforts.spent(gym(60), Effort(kcal = 60), null, 40))
+        assertEquals(Spent(300, false), Efforts.spent(gym(60), Effort(kcal = 300), null, 40))
+        val hour = 60 * minute
+        val both = listOf(Burn(0, hour, 300.0, watch, false), Burn(0, hour, 410.0, "com.hevy", false))
+        assertEquals("the app of the session first", 410, Efforts.kcal(0, hour, both, "com.hevy")); assertEquals(300, Efforts.kcal(0, hour, both, watch))
+        assertEquals("unless it is only the rest", 300, Efforts.kcal(0, hour, listOf(both[0], Burn(0, hour, 75.0, "com.hevy", false)), "com.hevy"))
+        assertEquals("the watch wrote only the rest", 380, Efforts.kcal(0, hour, listOf(Burn(0, hour, 75.0, watch, false), Burn(0, hour, 380.0, "a", false))))
     }
 
     @Test fun weeksAddUpZonesAndWhatWasNotSeen() {

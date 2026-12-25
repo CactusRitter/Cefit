@@ -1,6 +1,7 @@
 package com.cefit.app.think
 
 import com.cefit.app.data.Effort
+import com.cefit.app.data.Kind
 import com.cefit.app.data.Workout
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -8,12 +9,17 @@ import java.time.temporal.ChronoUnit
 /** How lively the heart was, from quiet to vigorous. Said with words: there is no zone one ought to be in. */
 enum class Zone { GENTLE, MODERATE, STRONG }
 
+/** The calories of a session; [own] when Cefit worked them out because no app gave an amount that can be. */
+data class Spent(val kcal: Int, val own: Boolean)
+
 /** Calories an app wrote for a stretch of time; [active] when what the body spends at rest is left out. */
 data class Burn(val start: Long, val end: Long, val kcal: Double, val source: String, val active: Boolean)
 
 object Efforts {
     /** A gap between two beats seen that is still taken for one stretch: out of an exercise, watches look every ten minutes. */
     private const val GAP = 12
+    /** Less than this in an hour is what anybody spends sitting down: it says nothing of an exercise. */
+    private const val SITTING = 90
     private val watches = setOf("com.sec.android.app.shealth", "com.fitbit.FitbitMobile", "com.garmin.android.apps.connectmobile", "com.google.android.apps.fitness")
 
     fun age(born: LocalDate, today: LocalDate): Int = ChronoUnit.YEARS.between(born, today).toInt()
@@ -57,10 +63,10 @@ object Efforts {
 
     /**
      * The calories of a session. Apps cut time as they like (one record for the session, one every quarter of an hour, one
-     * for the day): each gives the part that falls inside, and only one app is believed, the one of a watch first. A record
+     * for the day): each gives the part that falls inside, and only one app is believed: [own], the one that wrote the session, and then the one of a watch. A record
      * far longer than the session says nothing of it.
      */
-    fun kcal(start: Long, end: Long, all: List<Burn>): Int? {
+    fun kcal(start: Long, end: Long, all: List<Burn>, own: String? = null): Int? {
         val length = (end - start).coerceAtLeast(1)
         fun Burn.inside() = (minOf(end, this.end) - maxOf(start, this.start)).coerceAtLeast(0)
         val options = all.filter { it.end > it.start && it.inside() > 0 && it.end - it.start <= length * 3 }.groupBy { it.source to it.active }.mapValues { (_, list) ->
@@ -68,8 +74,31 @@ object Efforts {
             val once = list.distinctBy { it.start to it.end }
             once.sumOf { it.kcal * it.inside() / (it.end - it.start) } to once.sumOf { it.inside() }
         }.filterValues { (kcal, covered) -> kcal >= 1 && covered * 10 >= length * 6 }
-        val best = options.entries.sortedWith(compareByDescending<Map.Entry<Pair<String, Boolean>, Pair<Double, Long>>> { it.key.first in watches }.thenByDescending { it.key.second }.thenByDescending { it.value.second }).firstOrNull()
+        val best = options.entries.sortedWith(compareByDescending<Map.Entry<Pair<String, Boolean>, Pair<Double, Long>>> { it.value.first * 3_600_000 / length >= SITTING }.thenByDescending { it.key.first == own }.thenByDescending { it.key.first in watches }.thenByDescending { it.key.second }.thenByDescending { it.value.second }).firstOrNull()
         return best?.value?.first?.let { Math.round(it).toInt() }
+    }
+
+    /**
+     * How many times what is spent at rest, from the Compendium of Physical Activities (2011), always the calmer of its values.
+     * With weights the pulse goes up more than what is spent, so only the vigorous minutes count as more.
+     */
+    private fun times(kind: Kind): Double = when (kind) {
+        Kind.GYM, Kind.WALK -> 3.5; Kind.RUN -> 8.0; Kind.BIKE, Kind.SWIM -> 5.8; Kind.DANCE, Kind.SPORT -> 5.0; Kind.HIKE -> 6.0; Kind.STRETCH -> 2.3
+    }
+
+    /**
+     * What an app wrote, if it can be: some write what the body spends lying down. If not, or if nobody wrote anything,
+     * it is worked out from the kind of exercise, the time and the weight (one kcal for each kilo and hour at rest).
+     */
+    fun spent(w: Workout, effort: Effort?, kg: Double?, age: Int?): Spent? {
+        val hours = (w.end - w.start) / 3_600_000.0
+        val rest = (kg ?: 60.0) * hours
+        val written = effort?.kcal?.takeIf { rest > 0 && it / rest in 1.5..20.0 }
+        if (written != null) return Spent(written, false)
+        if (kg == null || hours <= 0 || hours > 12) return null
+        val strong = if (w.kind != Kind.GYM || age == null) 0 else zones(effort, age)[Zone.STRONG] ?: 0
+        val kcal = kg * (times(w.kind) * hours + (6.0 - 3.5) * minOf(strong / 60.0, hours))
+        return if (kcal < 5) null else Spent((Math.round(kcal / 5) * 5).toInt(), true)
     }
 }
 

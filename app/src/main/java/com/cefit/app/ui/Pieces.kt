@@ -197,7 +197,7 @@ fun Quiet(text: String, modifier: Modifier = Modifier, color: Color = MaterialTh
 @Composable
 fun Page(
     title: String, subtitle: String?, onBack: () -> Unit, end: @Composable () -> Unit = {}, actions: (@Composable RowScope.() -> Unit)? = null,
-    scroll: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit,
+    scroll: ScrollState = rememberScrollState(), width: Dp = CeSizes.maxFormWidth, content: @Composable ColumnScope.() -> Unit,
 ) {
     val haze = rememberHazeState()
     // It covers the tab below for the finger too, not only for the eye.
@@ -207,7 +207,7 @@ fun Page(
             header = { CeBackHeader(onBack, stringResource(R.string.back), title, Modifier.padding(horizontal = 12.dp), subtitle = subtitle, end = end) },
         ) { top ->
             Column(
-                Modifier.centeredContent(CeSizes.maxFormWidth).verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = top + 8.dp).navigationBarsPadding(),
+                Modifier.centeredContent(width).verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = top + 8.dp).navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(11.dp),
             ) {
                 content()

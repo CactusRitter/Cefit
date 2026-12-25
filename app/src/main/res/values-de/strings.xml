@@ -627,7 +627,7 @@
     <string name="hello_name">%1$s, %2$s</string>
     <string name="see_activity">In „Aktivität“</string>
     <string name="see_exercise_kcal">Kalorien der Bewegung</string>
-    <string name="see_exercise_kcal_body">Was deine Uhr berechnet, ungefähr</string>
+    <string name="see_exercise_kcal_body">Was deine Uhr notiert hat, sonst was Cefit berechnet</string>
     <plurals name="active_days">
         <item quantity="one">%1$d Tag</item>
         <item quantity="other">%1$d Tage</item>
@@ -644,4 +644,10 @@
         <item quantity="one">In einer Einheit am %2$s</item>
         <item quantity="other">In deinen letzten %1$d Trainings seit dem %2$s</item>
     </plurals>
+    <string name="calories_allow_title">Cefit kann auch die Kalorien zeigen</string>
+    <string name="calories_allow_body">Die jeder Einheit, so wie deine Uhr sie notiert hat. Android fragt dich vorher.</string>
+    <string name="calories_allow">Erlauben</string>
+    <string name="session_kcal_own">Keine App gab Kalorien an, die zu dieser Einheit passen. Deshalb berechnet Cefit sie aus Art, Dauer und deinem Gewicht.</string>
+    <string name="relation_lively_sleep_more">Nach einem Tag mit lebhaftem Herzen schläfst du %1$d Min. länger</string>
+    <string name="relation_lively_sleep_same">Mit oder ohne lebhaftes Herz am Tag schläfst du gleich lang</string>
 </resources>

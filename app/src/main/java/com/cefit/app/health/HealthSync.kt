@@ -15,7 +15,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /** [allowed]: how many of the kinds of data Cefit may read. */
-data class SyncState(val status: HealthStatus = HealthStatus.READY, val allowed: Int = 0, val history: Boolean = false, val background: Boolean = false, val reading: Boolean = false, val lastAt: Long = 0) {
+data class SyncState(val status: HealthStatus = HealthStatus.READY, val allowed: Int = 0, val history: Boolean = false, val background: Boolean = false, val calories: Boolean = false, val reading: Boolean = false, val lastAt: Long = 0) {
     val connected: Boolean get() = status == HealthStatus.READY && allowed > 0
 }
 
@@ -32,7 +32,7 @@ class HealthSync(context: Context, private val health: HealthConnect, private va
         val granted = runCatching { health.granted() }.getOrDefault(emptySet())
         val history = HealthConnect.HISTORY in granted
         val allowed = granted.intersect(HealthConnect.kinds)
-        _state.value = _state.value.copy(status = status, allowed = allowed.size, history = history, background = HealthConnect.BACKGROUND in granted)
+        _state.value = _state.value.copy(status = status, allowed = allowed.size, history = history, background = HealthConnect.BACKGROUND in granted, calories = allowed.any { it.endsWith("CALORIES_BURNED") })
         if (status != HealthStatus.READY || allowed.isEmpty()) return@withLock
         _state.value = _state.value.copy(reading = true)
         try {
@@ -77,7 +77,7 @@ class HealthSync(context: Context, private val health: HealthConnect, private va
             val granted = health.granted().filter { it.endsWith("HEART_RATE") || it.endsWith("CALORIES_BURNED") || it == HealthConnect.HISTORY }
             if (granted.none { it != HealthConnect.HISTORY }) return@withLock
             // With something more allowed, all are looked at again.
-            val key = granted.sorted().joinToString()
+            val key = granted.sorted().joinToString() + CHOOSING
             if (prefs.getString(EFFORTS, null) != key) prefs.edit().putString(EFFORTS, key).remove(BACK_TO).apply()
             val backTo = prefs.getLong(BACK_TO, Long.MAX_VALUE)
             val recent = System.currentTimeMillis() - 3 * 86_400_000L
@@ -107,6 +107,8 @@ class HealthSync(context: Context, private val health: HealthConnect, private va
         const val FIRST_NIGHTS = 120L
         const val AT_ONCE = 200
         const val EFFORTS = "efforts"
+        /** Changes with the way of choosing among what the apps wrote, so that all is looked at again. */
+        const val CHOOSING = " 2"
         /** The start of the oldest session already looked at. */
         const val BACK_TO = "efforts_back_to"
         const val KEPT = "kept"

@@ -133,7 +133,8 @@ private fun OneIdea(c: Now) = if (c.reads) Unit else GlassCard {
 /** "What shows when the data is put together": only what the days really allow to say. Worked out off the main thread. */
 @Composable
 fun RelationsCard(c: Now, kinds: Set<RelationKind>) {
-    val found by produceState(emptyList<Relation>(), c.body, c.meals.size) { value = withContext(Dispatchers.Default) { Relations.find(c.body, c.meals) } }
+    val age = ageOf(c)
+    val found by produceState(emptyList<Relation>(), c.body, c.meals.size, age) { value = withContext(Dispatchers.Default) { Relations.find(c.body, c.meals, age = age) } }
     val shown = found.filter { it.kind in kinds }
     if (shown.isNotEmpty()) Titled(stringResource(R.string.relations_title)) {
         RowsCard(shown) { r -> Line(relationWords(r), stringResource(R.string.relations_days, r.days + r.others)) { Bubble(if (r.kind == RelationKind.GYM_BEDTIME || r.kind == RelationKind.GYM_SLEEP) GymIcon else MoveIcon) } }
@@ -149,6 +150,7 @@ private fun relationWords(r: Relation): String {
         RelationKind.GYM_SLEEP -> if (r.difference == 0) stringResource(R.string.relation_gym_sleep_same) else stringResource(R.string.relation_gym_sleep_more, much)
         RelationKind.WALK_SLEEP -> if (r.difference == 0) stringResource(R.string.relation_walk_sleep_same) else stringResource(R.string.relation_walk_sleep_more, much)
         RelationKind.SLEEP_STEPS -> if (r.difference == 0) stringResource(R.string.relation_sleep_steps_same) else stringResource(R.string.relation_sleep_steps_more, say.whole(much))
+        RelationKind.LIVELY_SLEEP -> if (r.difference == 0) stringResource(R.string.relation_lively_sleep_same) else stringResource(R.string.relation_lively_sleep_more, much)
         RelationKind.WALK_PULSE -> if (r.difference == 0) stringResource(R.string.relation_walk_pulse_same) else stringResource(R.string.relation_walk_pulse_less, much)
     }
 }

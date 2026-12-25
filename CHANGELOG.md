@@ -1,6 +1,10 @@
 # Cambios de Cefit
 
 ## Sin publicar
+- **Calorías creíbles.** Una sesión de pesas de 1 h 39 min salía con 125 kcal: era poco más que lo que se gasta en reposo. Ahora se prefieren las de la app que apuntó la sesión (Hevy en las suyas) y, si ninguna cifra puede ser, las calcula Cefit con el tipo de ejercicio, el tiempo y el peso, y lo dice. Diagnóstico apunta qué app da calorías y cuántas por hora.
+- Actividad avisa si falta el permiso de las calorías, con «Permitir» y «Ahora no».
+- Una relación más en Sueño: si duermes más tras un día con el corazón animado (20 min o más en moderado o intenso). Solo sale si los datos lo dejan decir.
+- La receta, a dos columnas en pantallas anchas: ingredientes a un lado y pasos al otro.
 
 ## 1.1.0 — 2026-12-25
 - **Actividad (25-dic-2026).** La pestaña Gimnasio pasa a ser Actividad, con todo el ejercicio y mirando a la salud: el mes con los días marcados, las semanas por zonas de pulso, los músculos trabajados y, en cada sesión, pulso minuto a minuto, calorías y músculos. Fuera la gráfica de kilos: eso ya lo hace Hevy.

@@ -7,6 +7,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -32,6 +33,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -165,6 +167,8 @@ fun RecipePage(c: Now, nav: Nav, id: String) {
     val steps = remember(recipe.steps) { Cooking.steps(recipe.steps) }
     val factor = portions / recipe.portions.toDouble()
     fun edit() = nav.sheet { close -> RecipeSheet(recipe, close) }
+    // With room, what goes in it on one side and what to do on the other: nobody scrolls back with floury hands.
+    val two = LocalConfiguration.current.screenWidthDp >= 840 && lines.isNotEmpty() && steps.isNotEmpty()
     Page(recipe.name, madeWords(recipe, c.today, say), { nav.back("recipe:$id") }, end = { if (!c.reads) GlassIconButton(Icons.Filled.Edit, stringResource(R.string.recipe_edit), ::edit) }, actions = {
         if (steps.isNotEmpty()) PillAction(PotIcon, stringResource(R.string.recipe_cook), { nav.open("cook:$id:$portions") }, iconTint = MaterialTheme.colorScheme.primary)
         if (!c.reads) PillAction(FoodIcon, stringResource(R.string.recipe_eat), { nav.sheet { close -> LogSheet(close, recipe.dish()) } })
@@ -174,7 +178,8 @@ fun RecipePage(c: Now, nav: Nav, id: String) {
             c.app.plan.buy(wanted, say.locale, setOf(recipe.id).takeIf { have.isEmpty() }.orEmpty())
             snack.show(context.resources.getQuantityString(R.plurals.shop_added, wanted.size, wanted.size))
         })
-    }) {
+    }, width = if (two) 1100.dp else CeSizes.maxFormWidth) {
+        val inside: @Composable ColumnScope.() -> Unit = {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             PlateView(recipe.look, 156.dp)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -200,6 +205,8 @@ fun RecipePage(c: Now, nav: Nav, id: String) {
             }
             if (!c.reads) Foot(stringResource(R.string.recipe_tick))
         }
+        }
+        val todo: @Composable ColumnScope.() -> Unit = {
         if (steps.isNotEmpty()) Titled(stringResource(R.string.recipe_steps)) {
             GlassCard {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -217,6 +224,13 @@ fun RecipePage(c: Now, nav: Nav, id: String) {
         }
         recipe.link?.let { link ->
             TextAction(stringResource(R.string.recipe_page, host(link)), { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link))) } }, Modifier.align(Alignment.CenterHorizontally))
+        }
+        }
+        if (two) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(Modifier.weight(0.8f), verticalArrangement = Arrangement.spacedBy(11.dp), content = inside)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(11.dp), content = todo)
+        } else {
+            inside(); todo()
         }
     }
 }

@@ -97,7 +97,7 @@ fun SleepPage(c: Now, nav: Nav) {
                 }
             }
         }
-        RelationsCard(c, setOf(RelationKind.GYM_BEDTIME, RelationKind.GYM_SLEEP, RelationKind.WALK_SLEEP, RelationKind.SLEEP_STEPS))
+        RelationsCard(c, setOf(RelationKind.GYM_BEDTIME, RelationKind.GYM_SLEEP, RelationKind.LIVELY_SLEEP, RelationKind.WALK_SLEEP, RelationKind.SLEEP_STEPS))
         if (!c.settings.numbers) Foot(stringResource(R.string.sleep_note))
     }
 }
