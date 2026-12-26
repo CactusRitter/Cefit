@@ -1,3 +1,6 @@
+## 1.2.1
+- Con Cefit cerrada, solo se leen tus datos de salud si has permitido leer en segundo plano. Antes lo intentaba cada hora en vano y la hora de la última lectura podía no ser la de verdad.
+
 ## 1.2.0
 - **Calorías creíbles**: primero las de la app que apuntó la sesión y, si no pueden ser, Cefit las calcula con tus otras sesiones parecidas, el tiempo y tu peso.
 - **Bloquear Cefit** con tu huella o el bloqueo de tu dispositivo: Sobre ti → Privacidad. Viene apagado.

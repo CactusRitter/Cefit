@@ -1,3 +1,6 @@
+## 1.2.1
+- While Cefit is closed, it only reads your health data if you allowed it to do so in the background. Before, it tried every hour in vain, and the time of the last reading could be wrong.
+
 ## 1.2.0
 - **Calories that make sense**: those of the app that noted the session come first and, if they cannot be right, Cefit works them out from your other sessions like it, the time and your weight.
 - **Lock Cefit** with your fingerprint or the lock of your device: About you → Privacy. It is off until you switch it on.

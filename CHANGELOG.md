@@ -1,6 +1,8 @@
 # Cambios de Cefit
 
 ## Sin publicar
+
+## 1.2.1 — 2026-12-26
 - Con Cefit cerrada y sin el permiso de leer en segundo plano, ya no intenta leer los datos de salud (fallaba cada hora) ni da por hecha una lectura que no trajo nada: la hora de «última lectura» es la de verdad.
 
 ## 1.2.0 — 2026-12-25

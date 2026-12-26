@@ -1,3 +1,6 @@
+## 1.2.1
+- Wenn Cefit geschlossen ist, liest es deine Gesundheitsdaten nur, wenn du das Lesen im Hintergrund erlaubt hast. Vorher versuchte es das jede Stunde vergeblich, und die Zeit der letzten Abfrage konnte falsch sein.
+
 ## 1.2.0
 - **Glaubwürdige Kalorien**: zuerst die der App, die die Einheit notiert hat. Wenn sie nicht stimmen können, berechnet Cefit sie aus deinen ähnlichen Einheiten, der Dauer und deinem Gewicht.
 - **Cefit sperren** mit deinem Fingerabdruck oder der Sperre deines Geräts: Über dich → Privatsphäre. Anfangs ausgeschaltet.
