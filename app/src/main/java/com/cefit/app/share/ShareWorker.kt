@@ -18,7 +18,7 @@ class ShareWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     override suspend fun doWork(): Result {
         val app = applicationContext as CefitApp
         if (app.share.state.value.role != Role.WRITES) return Result.success()
-        app.read()
+        app.read(closed = true)
         return if (app.share.sync()) Result.success() else Result.retry()
     }
 

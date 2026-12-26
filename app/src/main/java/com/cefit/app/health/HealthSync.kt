@@ -27,13 +27,17 @@ class HealthSync(context: Context, private val health: HealthConnect, private va
     val state: StateFlow<SyncState> = _state
     private val one = Mutex()
 
-    suspend fun run() = one.withLock {
+    /** Android only lets Health Connect be read with Cefit on screen, unless it was allowed to do so in the background. */
+    private fun mayRead(closed: Boolean, granted: Set<String>) = !closed || HealthConnect.BACKGROUND in granted
+
+    /** [closed]: asked for without Cefit on screen. */
+    suspend fun run(closed: Boolean = false) = one.withLock {
         val status = health.status()
         val granted = runCatching { health.granted() }.getOrDefault(emptySet())
         val history = HealthConnect.HISTORY in granted
         val allowed = granted.intersect(HealthConnect.kinds)
         _state.value = _state.value.copy(status = status, allowed = allowed.size, history = history, background = HealthConnect.BACKGROUND in granted, calories = allowed.any { it.endsWith("CALORIES_BURNED") })
-        if (status != HealthStatus.READY || allowed.isEmpty()) return@withLock
+        if (status != HealthStatus.READY || allowed.isEmpty() || !mayRead(closed, granted)) return@withLock
         _state.value = _state.value.copy(reading = true)
         try {
             val today = LocalDate.now()
@@ -55,8 +59,9 @@ class HealthSync(context: Context, private val health: HealthConnect, private va
             // Fat goes with the weight and calories with each session: they are not readings of their own.
             val asked = allowed.count { !it.endsWith("BODY_FAT") && !it.endsWith("CALORIES_BURNED") }
             val now = System.currentTimeMillis()
-            prefs.edit().putLong(LAST, now).apply { if (whole && read >= asked) putString(WHOLE, key) }.apply()
-            _state.value = _state.value.copy(lastAt = now)
+            // Nothing could be read: the last time is still the one before, or the days between would be left out.
+            if (read > 0) prefs.edit().putLong(LAST, now).apply { if (whole && read >= asked) putString(WHOLE, key) }.apply()
+            if (read > 0) _state.value = _state.value.copy(lastAt = now)
             AppLog.i("health", "read from $from: ${fresh.weights?.size} weights, ${fresh.sleeps?.size} sleeps, ${fresh.workouts?.size} workouts, ${fresh.steps?.size} step sources, ${fresh.pulse?.size} days of pulse")
         } catch (e: CancellationException) {
             throw e
@@ -71,10 +76,12 @@ class HealthSync(context: Context, private val health: HealthConnect, private va
      * Pulse and calories of the sessions, once it is known which there are (Hevy's too). The last days every time, because the
      * watch may arrive late; the rest once, from the newest back, some at each reading.
      */
-    suspend fun efforts() = one.withLock {
+    suspend fun efforts(closed: Boolean = false) = one.withLock {
         try {
             if (health.status() != HealthStatus.READY) return@withLock
-            val granted = health.granted().filter { it.endsWith("HEART_RATE") || it.endsWith("CALORIES_BURNED") || it == HealthConnect.HISTORY }
+            val all = health.granted()
+            if (!mayRead(closed, all)) return@withLock
+            val granted = all.filter { it.endsWith("HEART_RATE") || it.endsWith("CALORIES_BURNED") || it == HealthConnect.HISTORY }
             if (granted.none { it != HealthConnect.HISTORY }) return@withLock
             // With something more allowed, all are looked at again.
             val key = granted.sorted().joinToString() + CHOOSING

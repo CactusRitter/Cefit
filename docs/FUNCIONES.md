@@ -37,7 +37,7 @@ Qué es: app de salud y ejercicio (Android, Kotlin + Compose) que **acompaña y 
 
 ## Parece un fallo y no lo es
 - **El widget no enseña nada con el bloqueo puesto**: es a propósito, la pantalla de inicio la ve cualquiera.
-- **El widget no se entera de la noche hasta abrir Cefit**: Health Connect solo se lee con la app abierta (salvo en el dispositivo que envía a los otros).
+- **El widget no se entera de la noche hasta abrir Cefit**: Health Connect solo se lee con la app abierta (salvo en el dispositivo que envía a los otros, si tiene el permiso de leer en segundo plano; sin él ni lo intenta).
 - **Una sesión sin pulso o sin calorías**: el reloj no estaba puesto, o su app no las apuntó. En «Tus semanas» sale como «Sin pulso».
 - **Las sesiones antiguas van teniendo pulso poco a poco**: se miran 200 en cada lectura.
 - **La semana empieza en domingo** con el móvil en inglés de Estados Unidos: sigue al idioma y región.

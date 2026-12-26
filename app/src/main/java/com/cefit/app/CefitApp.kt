@@ -75,11 +75,12 @@ class CefitApp : Application() {
     suspend fun awaitReady() = loaded.await()
 
     /** What is new in the other apps of this device: Health Connect and, with a key, Hevy. A mirror has nothing to read. */
-    suspend fun read() {
+    /** [closed]: without Cefit on screen. */
+    suspend fun read(closed: Boolean = false) {
         awaitReady()
         if (share.reads) return
-        coroutineScope { launch { sync.run() }; launch { hevy.run() } }
-        sync.efforts()
+        coroutineScope { launch { sync.run(closed) }; launch { hevy.run() } }
+        sync.efforts(closed)
     }
 
     /** Everything new: from the other apps here, and to or from the other devices. */

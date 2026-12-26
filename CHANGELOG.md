@@ -1,6 +1,7 @@
 # Cambios de Cefit
 
 ## Sin publicar
+- Con Cefit cerrada y sin el permiso de leer en segundo plano, ya no intenta leer los datos de salud (fallaba cada hora) ni da por hecha una lectura que no trajo nada: la hora de «última lectura» es la de verdad.
 
 ## 1.2.0 — 2026-12-25
 - **Calorías creíbles.** Una sesión de pesas de 1 h 39 min salía con 125 kcal: era poco más que lo que se gasta en reposo. Ahora se prefieren las de la app que apuntó la sesión (Hevy en las suyas) y, si ninguna cifra puede ser, las calcula Cefit con el tiempo, el peso y lo que se gasta en las otras sesiones parecidas de la misma persona, y lo dice. Diagnóstico apunta qué app da calorías y cuántas por hora.
