@@ -1,6 +1,5 @@
 package com.cefit.app.ui
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -31,7 +30,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ce.kit.ui.AccentButton
 import com.ce.kit.ui.TextAction
-import com.ce.kit.ui.fadingSides
+import com.ce.kit.ui.sideScroll
 import com.ce.kit.ui.springClickable
 import com.cefit.app.R
 import com.cefit.app.data.See
@@ -103,7 +102,7 @@ fun FoodTab(c: Now, nav: Nav, top: Dp, week: MutableState<Int>) {
         if (c.recipes.isNotEmpty()) card("ideas") {
             Titled(stringResource(R.string.food_ideas)) {
                 val scroll = rememberScrollState()
-                Row(Modifier.fadingSides(scroll).horizontalScroll(scroll), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(Modifier.sideScroll(scroll, side = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     c.recipes.sortedWith(compareByDescending<com.cefit.app.data.Recipe> { it.left > 0 }.thenBy { it.minutes ?: 999 }).take(8).forEach { recipe ->
                         GlassCard(Modifier.width(138.dp), { nav.open("recipe:${recipe.id}") }, PaddingValues(12.dp)) {
                             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
