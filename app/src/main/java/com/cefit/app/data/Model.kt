@@ -64,6 +64,9 @@ data class Meal(
     val kcal: Int? = null, val protein: Int? = null, val recipe: String? = null,
 )
 
+/** What a recipe says, in one language. A part that is empty is not known in it. */
+data class Words(val name: String, val ingredients: String = "", val steps: String = "", val note: String = "")
+
 /**
  * [ingredients] and [steps] have one per line, as they are written (see think/Ingredients and think/Cooking for how they are
  * read). [kcal] and [protein] are per portion; [left] is how many portions are already cooked and waiting.
@@ -80,7 +83,36 @@ data class Recipe(
     val made: List<LocalDate> = emptyList(),
     /** Whatever is worth remembering of it: "better the next day". */
     val note: String = "",
-)
+    /** The language its words are in ("es"), when it is known, and the same words in [others]. */
+    val language: String? = null,
+    val others: Map<String, Words> = emptyMap(),
+) {
+    val words: Words get() = Words(name, ingredients, steps, note)
+
+    /** The same recipe said in [wanted], if it knows how. What it said before goes to [others], so it can be kept like this and nothing is lost. */
+    fun saidIn(wanted: String): Recipe {
+        val now = language ?: return this
+        val w = others[wanted]?.takeIf { wanted != now } ?: return this
+        return copy(
+            name = w.name.ifBlank { name }, ingredients = w.ingredients.ifBlank { ingredients }, steps = w.steps.ifBlank { steps }, note = w.note.ifBlank { note },
+            language = wanted, others = others - wanted + (now to words),
+        )
+    }
+
+    /** After changing [before] by hand: what was changed no longer holds in the other languages, and is said there as it was written here. */
+    fun changedFrom(before: Recipe): Recipe = copy(others = others.mapValues { (_, w) ->
+        Words(
+            if (name == before.name) w.name else "", if (ingredients == before.ingredients) w.ingredients else "",
+            if (steps == before.steps) w.steps else "", if (note == before.note) w.note else "",
+        )
+    })
+}
+
+/** A plate that came from a recipe is called as the recipe is now, unless it was given another name. */
+fun Meal.saidWith(recipes: Map<String, Recipe>): Meal {
+    val from = recipes[recipe ?: return this] ?: return this
+    return if (from.name != name && from.others.values.any { it.name == name }) copy(name = from.name) else this
+}
 
 /** One thing to buy, as a line of a recipe ("800 g de pechuga de pollo") or as it was typed. */
 data class ShopItem(val id: String, val text: String, val done: Boolean = false)

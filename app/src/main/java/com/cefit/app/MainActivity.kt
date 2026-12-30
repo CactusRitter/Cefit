@@ -30,6 +30,9 @@ import com.ce.kit.ui.theme.CeTheme
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import com.cefit.app.data.saidWith
 import com.cefit.app.data.AppSettings
 import com.cefit.app.share.Role
 import com.cefit.app.share.ShareWorker
@@ -92,7 +95,11 @@ class MainActivity : FragmentActivity() {
         LaunchedEffect(asked) { if (asked != null) inSettings = null }
         val view = body
         if (view == null) { GlassBackground {}; return }
-        val now = Now(app, settings, view, meals, recipes, plan, sync, hevy, share)
+        // The book is read in the language of the app, as far as it knows it.
+        val language = LocalConfiguration.current.locales[0].language
+        val book = remember(recipes, language) { recipes.map { it.saidIn(language) } }
+        val eaten = remember(meals, book) { book.associateBy { it.id }.let { all -> meals.map { it.saidWith(all) } } }
+        val now = Now(app, settings, view, eaten, book, plan, sync, hevy, share)
         // A mirror asks now and then while it is being looked at.
         if (now.reads) {
             val owner = LocalLifecycleOwner.current

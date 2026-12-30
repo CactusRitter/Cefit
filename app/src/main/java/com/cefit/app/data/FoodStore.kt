@@ -97,6 +97,20 @@ class RecipeStore(context: Context, scope: CoroutineScope) :
     /** It was cooked on [day] and [left] portions of it wait for another one. */
     fun cooked(id: String, day: LocalDate, left: Int) = change { list -> list.map { if (it.id == id) it.copy(left = left, toTry = false, made = (it.made + day).distinct().sorted()) else it } }
 
+    /**
+     * Teaches the recipes that are here the languages [book] knows them in, and touches nothing else of them. One whose words were
+     * changed here is left alone: the translation would no longer be of it. An empty book takes them all.
+     */
+    fun teach(book: List<Recipe>) = change { list ->
+        if (list.isEmpty()) return@change book
+        list.map { mine ->
+            val known = book.firstOrNull { it.id == mine.id } ?: return@map mine
+            val same = (listOfNotNull(known.language) + known.others.keys).map { known.saidIn(it) }.firstOrNull { it.words.copy(note = "") == mine.words.copy(note = "") } ?: return@map mine
+            // The note is the person's own: it stays as it is written, in every language.
+            mine.copy(language = same.language, others = same.others.mapValues { (_, w) -> w.copy(note = "") })
+        }
+    }
+
     /** A portion of what was cooked is eaten. */
     fun eat(id: String) = change { list -> list.map { if (it.id == id) it.copy(left = (it.left - 1).coerceAtLeast(0)) else it } }
 }

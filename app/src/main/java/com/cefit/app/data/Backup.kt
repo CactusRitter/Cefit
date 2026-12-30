@@ -72,7 +72,7 @@ class Backup(private val app: CefitApp) {
             files[Section.PLAN]?.let { Json.plan(it) }
             files[Section.SETTINGS]?.let(app.settings::importValues)
             files[Section.BODY]?.let { app.sync.restoring { app.body.restore(it) }; app.hevy.again() }
-            files[Section.RECIPES]?.let(app.recipes::restore)
+            files[Section.RECIPES]?.let { if (it.optBoolean(TEACHES)) app.recipes.teach(Json.recipes(it)) else app.recipes.restore(it) }
             files[Section.PLAN]?.let(app.plan::restore)
             files[Section.MEALS]?.let { json ->
                 photos.listFiles()?.forEach { it.copyTo(app.meals.photo(it.name), overwrite = true) }
@@ -136,5 +136,8 @@ class Backup(private val app: CefitApp) {
     companion object {
         const val APP = "Cefit"
         private const val PHOTOS = "photos/"
+
+        /** Marks a file that only brings recipes in other languages: it adds to the book instead of taking its place. */
+        const val TEACHES = "teaches"
     }
 }

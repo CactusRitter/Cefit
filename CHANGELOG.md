@@ -1,6 +1,7 @@
 # Cambios de Cefit
 
 ## Sin publicar
+- **Recetas en varios idiomas.** Una receta puede llevar sus palabras en más de un idioma y se lee en el de la app. Los idiomas llegan con un archivo por «Restaurar copia», que solo los añade: no toca raciones hechas, notas ni recetas cambiadas.
 - **Comida, «Ideas para cenar»:** con la «Sombra 3D» puesta, la sombra de las tarjetas ya no sale cortada en recto por los bordes.
 
 ## 1.2.1 — 2026-12-26

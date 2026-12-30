@@ -84,12 +84,20 @@ internal object Json {
             .put("ingredients", r.ingredients).put("steps", r.steps).put("tags", r.tags.joinToString(" ") { it.name })
             .putOpt("kcal", r.kcal).putOpt("protein", r.protein).put("quick", r.quick).put("left", r.left)
             .put("toTry", r.toTry).putOpt("link", r.link).put("made", JSONArray(r.made.map { it.toString() })).put("note", r.note)
+            .putOpt("language", r.language).also { o ->
+                if (r.others.isNotEmpty()) o.put("others", JSONObject().also { all ->
+                    r.others.forEach { (language, w) -> all.put(language, JSONObject().put("name", w.name).put("ingredients", w.ingredients).put("steps", w.steps).put("note", w.note)) }
+                })
+            }
     })
 
     fun recipes(o: JSONObject): List<Recipe> = o.list("recipes").map {
         Recipe(it.getString("id"), it.getString("name"), enumOr(it.optString("look"), Look.SALAD), it.intOrNull("minutes"), it.optInt("portions", 2).coerceIn(1, 20),
             it.optString("ingredients"), it.optString("steps"), it.tags(), it.intOrNull("kcal"), it.intOrNull("protein"), it.optBoolean("quick"), it.optInt("left").coerceIn(0, 20),
-            it.optBoolean("toTry"), it.textOrNull("link"), it.days("made"), it.optString("note"))
+            it.optBoolean("toTry"), it.textOrNull("link"), it.days("made"), it.optString("note"), it.textOrNull("language"),
+            it.optJSONObject("others")?.let { all ->
+                all.keys().asSequence().associateWith { key -> all.getJSONObject(key).let { w -> Words(w.optString("name"), w.optString("ingredients"), w.optString("steps"), w.optString("note")) } }
+            }.orEmpty())
     }
 
     fun plan(p: Plan): JSONObject = JSONObject()

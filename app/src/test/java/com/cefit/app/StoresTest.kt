@@ -22,7 +22,9 @@ import com.cefit.app.data.Tag
 import com.cefit.app.data.Version
 import com.cefit.app.data.Waist
 import com.cefit.app.data.WeighIn
+import com.cefit.app.data.Words
 import com.cefit.app.data.Workout
+import com.cefit.app.data.saidWith
 import com.cefit.app.think.Muscle
 import com.cefit.app.think.Part
 import com.cefit.app.think.ScaleFit
@@ -113,6 +115,39 @@ class StoresTest {
         val recipe = app.recipes.state.value.single()
         assertEquals("Stew", recipe.name); assertEquals(setOf(Tag.VEG), recipe.tags); assertEquals(2, recipe.portions)
         assertEquals(2, app.meals.state.value.size)
+    }
+
+    private val soup = Recipe("r", "Soup", Look.SOUP, ingredients = "water\nsalt", steps = "Boil", language = "en", others = mapOf("es" to Words("Sopa", "agua\nsal", "Hervir")))
+
+    @Test fun aRecipeIsSaidInAnotherLanguageAndBack() {
+        val said = soup.saidIn("es")
+        assertEquals(Words("Sopa", "agua\nsal", "Hervir"), said.words)
+        assertEquals(soup, said.saidIn("en")); assertEquals(soup, soup.saidIn("de"))
+        // What is changed in one language is not left old in the other.
+        val changed = said.copy(ingredients = "agua").changedFrom(said).saidIn("en")
+        assertEquals("Soup", changed.name); assertEquals("agua", changed.ingredients); assertEquals("Boil", changed.steps)
+        val meal = Meal("1", 10, "Soup", Look.SOUP, recipe = "r")
+        assertEquals("Sopa", meal.saidWith(mapOf("r" to said)).name)
+        assertEquals("My soup", meal.copy(name = "My soup").saidWith(mapOf("r" to said)).name)
+    }
+
+    /** The languages of a book reach the recipes that are here; what the person wrote or cooked is not touched. */
+    @Test fun aBookTeachesLanguages() = runBlocking {
+        fill()
+        val before = app.recipes.state.value.single()
+        app.recipes.change { it + before.copy(id = "mine", name = "Changed") }
+        val file = File(app.cacheDir, "words.zip")
+        ZipOutputStream(file.outputStream()).use { zip ->
+            fun put(name: String, text: String) { zip.putNextEntry(ZipEntry(name)); zip.write(text.toByteArray()); zip.closeEntry() }
+            put("manifest.json", """{"app":"Cefit","container":1}""")
+            val book = com.cefit.app.data.Json.recipes(listOf(soup, soup.copy(id = "mine"), soup.copy(id = "deleted"))).put(Backup.TEACHES, true)
+            put("recipes.json", org.json.JSONObject().put("app", "Cefit").put("data", book).toString())
+        }
+        repeat(2) { app.backup.import(Uri.fromFile(file), setOf(Backup.Section.RECIPES)) }
+        val (one, other) = app.recipes.state.value
+        assertEquals(before.copy(language = "en", others = soup.others), one)
+        assertEquals(before.note, one.saidIn("es").note)
+        assertEquals(before.copy(id = "mine", name = "Changed"), other)
     }
 
     @Test fun whatIsNotABackupChangesNothing() {

@@ -15,6 +15,7 @@ Qué es: app de salud y ejercicio (Android, Kotlin + Compose) que **acompaña y 
 | Libro de recetas, con ingredientes que cambian con las raciones | `ui/RecipeViews.kt`, `think/Ingredients.kt` | Una línea que no se entiende se deja como está |
 | Cocinar paso a paso, con lo que toca en cada paso y temporizador | `ui/CookPage.kt`, `think/Cooking.kt`, `notify/CookTimer.kt` | Suena con la app cerrada; recuerda el paso |
 | Receta de internet: compartir una página con Cefit | `web/WebRecipes.kt`, `web/Incoming.kt`, `ui/WebRecipePage.kt` | Lee los datos de receta que publica la página |
+| Recetas en varios idiomas: se leen en el de la app | `data/Model.kt` (`Recipe.saidIn`), `RecipeStore.teach` | Los idiomas llegan en un .zip de recetas con `teaches: true`, que añade y no reemplaza. Al editar, lo cambiado queda igual en todos |
 | Traducir la receta en el propio móvil (ML Kit) | `web/Translator.kt` | Baja cada idioma una vez. Si una línea pierde un número, se queda en el original |
 | Plan de los próximos días y lista de la compra | `ui/PlanPage.kt`, `think/Planning.kt` | «Enviar» la comparte con casillas `- [ ]` (Cenotes) |
 | Tu semana: solo lo que se hizo | `think/WeekReview.kt`, `ui/ReviewPage.kt` | Sin subidas de peso ni lo que faltó. Se puede compartir |
@@ -50,6 +51,7 @@ Qué es: app de salud y ejercicio (Android, Kotlin + Compose) que **acompaña y 
 - **Relaciones vacías**: con pocos días, o si nada se distingue de la casualidad, no se dice nada.
 - **«Tu semana» no habla del peso** si ha subido: es a propósito.
 - **«Hoy» y «Tu semana» pueden decir cosas distintas del peso**: la semana mira hasta su domingo.
+- **Una receta sale en otro idioma que la app**: no lleva sus palabras en ese idioma (escrita a mano, traída de internet o cambiada después). La lista de la compra se queda en el idioma en que se apuntó.
 - **Al volver a cocinar una receta** se sigue por el paso en que se dejó.
 - **La app pesa unos 30 MB**: es el traductor; sin él eran 2,5.
 - **La traducción suena a máquina** y el título puede salir en inglés: se corrige con el lápiz.
