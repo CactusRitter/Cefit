@@ -1,3 +1,7 @@
+## 1.3.0
+- Rezepte in mehreren Sprachen: Ein Rezept kann jetzt Namen, Zutaten und Schritte in mehr als einer Sprache enthalten, und du siehst es in der Sprache der App. Die Sprachen kommen über eine Datei mit „Sicherung wiederherstellen“, und nichts, was du geschrieben hast, geht verloren.
+- Essen: Mit eingeschaltetem 3D-Schatten wird der Schatten der Karten bei den Ideen fürs Abendessen nicht mehr abgeschnitten.
+
 ## 1.2.1
 - Wenn Cefit geschlossen ist, liest es deine Gesundheitsdaten nur, wenn du das Lesen im Hintergrund erlaubt hast. Vorher versuchte es das jede Stunde vergeblich, und die Zeit der letzten Abfrage konnte falsch sein.
 

@@ -1,3 +1,7 @@
+## 1.3.0
+- Recipes in several languages: a recipe can now carry its name, ingredients and steps in more than one language, and you see it in the language of the app. The languages come in a file, through “Restore backup”, and nothing you wrote is lost.
+- Food: with “3D shadow” on, the shadow of the cards in “Ideas for dinner” is no longer cut off.
+
 ## 1.2.1
 - While Cefit is closed, it only reads your health data if you allowed it to do so in the background. Before, it tried every hour in vain, and the time of the last reading could be wrong.
 
